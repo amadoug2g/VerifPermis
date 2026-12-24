@@ -141,8 +141,8 @@ struct ReaderView: View {
                 if shown {
                     VStack(alignment: .leading, spacing: 8) {
                         Text(question.answer).font(.body.weight(.semibold))
-                        Text(question.why).foregroundStyle(Color.softText)
                         if let note = question.note { Text(note).font(.footnote).foregroundStyle(Color.softText) }
+                        Text(question.why).foregroundStyle(Color.softText)
                     }
                     .accessibilityElement(children: .combine)
                     .accessibilityIdentifier("answer")

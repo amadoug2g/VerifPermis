@@ -64,6 +64,17 @@ extension AppModel {
     func show(_ screen: String) {
         debugScreen = screen
         if screen == "home-launch" { launchAgain = true }
+        if screen.hasPrefix("scene-") {
+            // A gesture on a given drawing, to check its zones by eye: scene-capot, scene-capot-right.
+            let name = screen.split(separator: "-")[1]
+            let question = library.questions.values.filter { $0.kind == .tap && $0.scene == String(name) }
+                .min { $0.id < $1.id }
+            guard let question else { return }
+            edit { $0.session = ExamSession(review: [question.id], cards: [:]) }
+            inSession = true
+            if screen.hasSuffix("-right") { act { s, q in s.tap(q.targets?.first ?? "", on: q) } }
+            return
+        }
         guard screen.hasPrefix("exam-") || screen.hasPrefix("result") || screen == "review" else { return }
         if screen == "review" { startReview(); return }
 

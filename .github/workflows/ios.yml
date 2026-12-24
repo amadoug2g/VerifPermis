@@ -103,7 +103,7 @@ jobs:
           xcodebuild build -project ios/TroisPoints.xcodeproj -scheme TroisPoints -configuration Debug \
             -destination "id=$UDID" -derivedDataPath build CODE_SIGNING_ALLOWED=NO > build.log 2>&1
           STATUS=$?
-          grep -E "error:|warning: .*\.swift|warning: content|\*\* BUILD" build.log | sort -u | head -80
+          grep -E "error:|warning: .*\.swift|\*\* BUILD" build.log | sort -u | head -80
           exit $STATUS
       - name: Capture every screen
         run: ios/Scripts/screenshots.sh "$UDID" build/Build/Products/Debug-iphonesimulator/TroisPoints.app shots/${{ matrix.set }}

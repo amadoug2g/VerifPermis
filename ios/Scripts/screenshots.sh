@@ -44,3 +44,9 @@ shoot 21-reader-answer mid reader-answer 3.5 -still
 shoot 22-settings mid settings 3.5 -still
 shoot 23-settings-end mid settings-end 6
 shoot 24-sources mid sources 3.5 -still
+
+# A gesture on every drawing, before and after the right touch.
+for scene in poste voyants console capot avant arriere cote habitacle; do
+    shoot "scene-$scene-1" mid "scene-$scene" 2.5 -still
+    shoot "scene-$scene-2" mid "scene-$scene-right" 2.5 -still
+done

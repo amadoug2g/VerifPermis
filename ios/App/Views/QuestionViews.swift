@@ -112,6 +112,7 @@ struct TapView: View {
                 Verdict(title: outcome.point ? "Oui, un point" : outcome.found ? "Trouvé, sans le point" : "C’était ici", point: outcome.point)
                 Text("C’est \(targets.map(\.name).joined(separator: " et ")).").font(.headline)
                 Text(question.why).foregroundStyle(Color.softText)
+                if let note = question.note { Text(note).font(.footnote).foregroundStyle(Color.softText) }
             }
         default:
             Text(item.isRetry ? "Touche la pièce. C’est pour t’entraîner." : "Touche la pièce. Le premier essai compte.")
@@ -151,6 +152,7 @@ struct ChoiceView: View {
                 Verdict(title: outcome.point ? "Oui, un point" : "Pas cette fois", point: outcome.point)
                     .padding(.top, 8)
                 Text(question.answer).font(.headline)
+                if let note = question.note { Text(note).font(.footnote).foregroundStyle(Color.softText) }
                 Text(question.why).foregroundStyle(Color.softText)
             }
         } actions: {
@@ -364,6 +366,9 @@ struct RecallView: View {
         VStack(alignment: .leading, spacing: 4) {
             Text("Réponse officielle").font(.subheadline).foregroundStyle(Color.softText)
             Text(question.answer).font(.body.weight(.medium))
+            if let note = question.note {
+                Text(note).font(.footnote).foregroundStyle(Color.softText).padding(.top, 4)
+            }
         }
         .accessibilityElement(children: .combine)
     }
@@ -375,10 +380,6 @@ struct RecallView: View {
                 .padding(.top, 8)
             official
             Text(question.why).foregroundStyle(Color.softText)
-            if let note = question.note {
-                Hairline()
-                Text(note).font(.footnote).foregroundStyle(Color.softText)
-            }
         }
     }
 }

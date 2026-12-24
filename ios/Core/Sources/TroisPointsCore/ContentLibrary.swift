@@ -33,6 +33,9 @@ public struct ContentLibrary: Sendable {
                 let points = q.points ?? []
                 if points.isEmpty { faults.append("recall without points") }
                 if let need = q.need, need < 1 || need > points.count { faults.append("need out of range") }
+                let required = points.contains(where: \.required)
+                if q.need != nil && required { faults.append("need and required points together") }
+                if q.need == nil && !required && !points.isEmpty { faults.append("neither need nor a required point") }
             }
             if faults.isEmpty { good[key] = q }
             issues += faults.map { "question \(key): \($0)" }

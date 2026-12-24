@@ -21,11 +21,11 @@ struct AppTests {
         #expect(library.issues.isEmpty, "\(library.issues.joined(separator: "\n"))")
     }
 
-    @Test("Every drawing a question points at is in the bundle, once the drawings are there")
+    @Test("Every drawing a question points at is in the bundle, ")
     func drawings() {
         let folder = Bundle.main.url(forResource: "scenes", withExtension: nil)
         let present = folder.flatMap { try? FileManager.default.contentsOfDirectory(atPath: $0.path) } ?? []
-        guard !present.isEmpty else { return }
+        #expect(!present.isEmpty)
         let wanted = Set(library.questions.values.compactMap(\.scene))
         for scene in wanted.sorted() {
             #expect(SceneImages.image(scene) != nil, "missing drawing: \(scene)")

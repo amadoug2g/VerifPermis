@@ -37,6 +37,19 @@ struct StoreTests {
         #expect(library.issues.count == 2)
     }
 
+    @Test("A recall question states either required points or a number to reach, not both")
+    func needOrRequired() {
+        var mixed = recallQ
+        mixed.need = 1
+        var empty = severalQ
+        empty.need = nil
+        for q in [mixed, empty] {
+            let library = ContentLibrary(content: Content(version: 1, questions: [q.id: q], scenarios: []), parts: [])
+            #expect(library.questions.isEmpty)
+            #expect(library.issues.count == 1)
+        }
+    }
+
     @Test("A session left in the middle comes back at the same question")
     func resume() throws {
         let store = ProgressStore(url: try folder().appendingPathComponent("progress.json"))

@@ -32,6 +32,7 @@ struct ResultView: View {
                             Caption(theme: q.theme)
                             Text(q.ask).font(.body.weight(.semibold))
                             Text(q.answer)
+                            if let note = q.note { Text(note).font(.footnote).foregroundStyle(Color.softText) }
                             Text(q.why).font(.subheadline).foregroundStyle(Color.softText)
                         }
                         .accessibilityElement(children: .combine)
