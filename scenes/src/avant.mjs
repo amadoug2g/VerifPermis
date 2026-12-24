@@ -123,7 +123,7 @@ export function draw() {
   s += line('M122 1183C300 1193 450 1195 600 1195C750 1195 900 1193 1078 1183', '#aab4c8', 1.4, { o: 0.45 });
 
   // ---- grille: one wide gloss black mouth between the lamps ----
-  const grille = 'M486 872C540 874 660 874 714 872C722 898 748 946 776 966C766 978 744 982 724 982H476C456 982 434 978 424 966C452 946 478 898 486 872Z';
+  const grille = 'M512 878C550 880 650 880 688 878C700 908 728 944 752 964C744 976 724 980 706 980H494C476 980 456 976 448 964C472 944 500 908 512 878Z';
   s += line(grille, '#1a0303', 7);
   s += path(grille, lg(0, 870, 0, 964, [[0, '#15181e'], [1, '#07080b']]));
   let fins = '';
@@ -132,8 +132,8 @@ export function draw() {
     fins += line(`M420 ${y + 3.6}C500 ${y + 6.6} 700 ${y + 6.6} 780 ${y + 3.6}`, lg(440, 0, 760, 0, [[0, '#8f9bb2'], [0.55, '#404755'], [1, '#2a2f39']]), 1.6);
   }
   s += clipped(grille, fins) + inner(grille, '#000', 0, 8, 5, 0.7);
-  s += line('M488 870C540 872 660 872 712 870', lg(486, 0, 714, 0, [[0, '#f3f6fb'], [0.5, '#8a93a5'], [1, '#49515e']]), 3);
-  s += line('M426 968C436 980 456 984 476 984H724C744 984 764 980 774 968', lg(430, 0, 770, 0, [[0, '#aab4c8'], [1, '#3a404c']]), 1.8);
+  s += line('M514 876C552 878 648 878 686 876', lg(512, 0, 688, 0, [[0, '#f3f6fb'], [0.5, '#8a93a5'], [1, '#49515e']]), 3);
+  s += line('M450 966C458 978 476 982 494 982H706C724 982 742 978 750 966', lg(430, 0, 770, 0, [[0, '#aab4c8'], [1, '#3a404c']]), 1.8);
 
   // ---- lower intake ----
   const mesh = k.add('mesh', (id) => `<pattern id="${id}" width="24" height="20" patternUnits="userSpaceOnUse"><path d="M0 10L6 2H18L24 10L18 18H6Z" fill="#020304" stroke="#353c48" stroke-width="2"/></pattern>`);
@@ -156,9 +156,9 @@ export function draw() {
     // indicator strip: amber light guide in the outer third
     const amber = m('M60 840L222 852C214 884 208 914 196 950L60 950Z');
     lamp += path(amber, lg(X(70), 850, X(210), 945, [[0, '#8a4d08'], [0.5, '#5a2e00'], [1, '#2a1500']]));
-    for (const [y, w, c] of [[878, 15, '#ffad1f'], [902, 12, '#e98c00']]) {
-      const g = m(`M86 ${y - 6}C110 ${y} 150 ${y + 3} 198 ${y + 5}`);
-      lamp += line(g, '#ff9f0a', w + 12, { o: 0.3, blur: 7 }) + line(g, c, w) + line(g, '#ffe6b0', w * 0.25, { o: 0.9 });
+    {
+      const g = m('M84 881C112 889 152 893 200 895');
+      lamp += line(g, '#ff9f0a', 26, { o: 0.25, blur: 8 }) + line(g, '#f29400', 15) + line(g, '#ffdf9a', 3.5, { o: 0.85 });
     }
     lamp += line(m('M224 850C216 884 210 914 198 950'), '#04050a', 6) + line(m('M229 851C221 885 215 915 203 950'), '#c6d0e4', 1.6, { o: 0.6 });
     // projector lens in its chrome ring
@@ -167,12 +167,10 @@ export function draw() {
     lamp += path(circle(cx, 902, 30), '#04060a');
     lamp += path(circle(cx, 902, 26), rg(cx - 7, 893, 38, [[0, '#a9c4ee'], [0.33, '#34517f'], [0.72, '#101a2f'], [1, '#05080f']]));
     lamp += line(`M${cx - 17} 893Q${cx - 11} 882 ${cx + 3} 881`, '#fff', 3, { o: 0.8 }) + path(circle(cx + 10, 913, 2.2), '#cfe0ff', 'opacity=".7"');
-    lamp += line(m('M246 870C236 886 232 908 236 930'), '#c6d0e4', 1.3, { o: 0.45 }) + line(m('M332 872C342 890 344 912 338 932'), '#c6d0e4', 1.3, { o: 0.45 });
-    // daytime running signature at the inner end
-    const sig = m('M360 888L462 890Q478 890 476 904L472 916Q470 924 458 924L392 926');
-    lamp += line(sig, '#8fbcff', 24, { o: 0.4, blur: 8 });
-    lamp += line(sig, '#d8e7ff', 9) + line(sig, '#fff', 4);
-    lamp += line(m('M376 907L450 908'), '#d8e7ff', 4, { o: 0.75 });
+    // daytime running light: one line along the lower edge, turning up at the inner end
+    const sig = m('M364 924C410 924 448 921 468 915Q482 910 485 894');
+    lamp += line(sig, '#8fbcff', 20, { o: 0.38, blur: 7 });
+    lamp += line(sig, '#d8e7ff', 7.5) + line(sig, '#fff', 3);
     lamp += path(m('M60 846L330 868L250 878L76 866Z'), '#fff', 'opacity=".09"');
     s += clipped(unit, lamp) + inner(unit, '#000', 0, 8, 5, 0.45);
     s += line(m('M72 855C92 848 150 853 250 861C350 869 440 871 492 873'), '#eef3fc', 2, { o: 0.8 * lit });

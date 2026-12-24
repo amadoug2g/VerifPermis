@@ -828,10 +828,10 @@
     "role": "Elle permet d’ouvrir la portière depuis l’extérieur.",
     "look": "Barre peinte dans un creux, sur la porte avant.",
     "frame": [
-      0.0367,
-      0.4013,
-      0.1967,
-      0.1147
+      0.0467,
+      0.2853,
+      0.15,
+      0.104
     ],
     "corner": 0.4
   },
@@ -842,10 +842,10 @@
     "role": "Elle empêche un enfant d’ouvrir la porte arrière de l’intérieur.",
     "look": "Petite commande ronde sur la tranche de la porte arrière ouverte.",
     "frame": [
-      0.3767,
-      0.536,
-      0.1467,
-      0.1267
+      0.2083,
+      0.3333,
+      0.1317,
+      0.1187
     ],
     "corner": 0.5
   },
@@ -856,10 +856,10 @@
     "role": "Elle indique la pression à mettre selon la charge.",
     "look": "Étiquette avec un tableau, sur le montant dans l’ouverture de porte.",
     "frame": [
-      0.53,
-      0.3707,
-      0.1433,
-      0.1653
+      0.3967,
+      0.2627,
+      0.1217,
+      0.1573
     ],
     "corner": 0.15
   },
@@ -870,10 +870,10 @@
     "role": "Elle protège le bouchon du réservoir.",
     "look": "Volet ouvert sur l’aile arrière, avec un bouchon.",
     "frame": [
-      0.7183,
-      0.3733,
-      0.225,
-      0.1533
+      0.7917,
+      0.5213,
+      0.1883,
+      0.1293
     ],
     "corner": 0.3
   },
@@ -884,26 +884,26 @@
     "role": "Les inscriptions y donnent les dimensions et les caractéristiques du pneu.",
     "look": "Anneau de gomme avec des inscriptions, autour de la jante.",
     "frame": [
-      0.685,
-      0.5653,
-      0.23,
-      0.1
+      0.5417,
+      0.5933,
+      0.2417,
+      0.0947
     ],
     "corner": 0.4
   },
   {
     "id": "tyre_twi",
     "scene": "cote",
-    "name": "le témoin d'usure du pneu",
-    "role": "Quand la gomme arrive à son niveau, le pneu doit être changé.",
-    "look": "Vue agrandie de la bande de roulement, avec une petite barre au fond d’une rainure.",
+    "name": "le repère du témoin d'usure",
+    "role": "Il indique où regarder, dans la rainure, le témoin qui montre l'usure du pneu.",
+    "look": "Petite inscription avec un triangle sur le bord du pneu, reprise en grand à côté.",
     "frame": [
-      0.08,
-      0.752,
-      0.265,
-      0.2093
+      0.0683,
+      0.6933,
+      0.44,
+      0.2373
     ],
-    "corner": 1
+    "corner": 0.3
   },
   {
     "id": "mirror",

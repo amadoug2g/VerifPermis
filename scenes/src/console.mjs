@@ -165,7 +165,7 @@ export function draw() {
     s += text(690, 1350, 'ON', 31, ink, { weight: 800, spacing: 1 });
     // child seat / airbag pictogram
     const px = 732, py = 1378;
-    s += `<g transform="translate(${px - 258} ${py - 6}) scale(1.35)" fill="none" stroke="#aab4c8" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="-8" cy="-17" r="5" fill="#aab4c8"/><path d="M-13 -8L-17 8H0L6 16"/><circle cx="10" cy="-6" r="10"/></g>`;
+    s += `<g transform="translate(459 1384) scale(1)" fill="none" stroke="#aab4c8" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="-8" cy="-17" r="5" fill="#aab4c8"/><path d="M-13 -8L-17 8H0L6 16"/><circle cx="10" cy="-6" r="10"/></g>`;
     s += line('M500 1308L530 1318M700 1308L670 1318', '#8b95a8', 1.5, { o: 0.5 });
   }
 
