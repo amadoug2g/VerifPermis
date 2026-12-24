@@ -8,7 +8,7 @@ struct OnboardingView: View {
     @State private var date = Date()
 
     var body: some View {
-        ScrollView {
+        Page { _ in
             VStack(alignment: .leading, spacing: 24) {
                 HStack {
                     Spacer()
@@ -42,11 +42,8 @@ struct OnboardingView: View {
                 Hairline()
             }
             .foregroundStyle(Color.panelText)
-            .padding(.horizontal, 24)
-            .padding(.bottom, 24)
-        }
-        .scrollBounceBehavior(.basedOnSize)
-        .safeAreaInset(edge: .bottom) {
+            .padding(.horizontal, 4)
+        } actions: {
             Button("Commencer") {
                 model.edit {
                     $0.onboarded = true
@@ -55,8 +52,6 @@ struct OnboardingView: View {
             }
             .buttonStyle(ActionButton())
             .accessibilityIdentifier("start")
-            .padding(.horizontal, 24)
-            .padding(.vertical, 12)
         }
         .onAppear { date = (model.today + 30).date(calendar: model.clock.calendar) }
     }

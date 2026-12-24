@@ -24,7 +24,7 @@ shoot 01-onboarding new home 3 -still
 shoot 02-home-first fresh home 3 -still
 shoot 03-home mid home 3 -still
 shoot 04-home-explain mid home-explain 3 -still
-shoot 05-counter-rolling mid home-launch 1.3
+shoot 05-counter-rolling mid home-launch 1.8
 shoot 06-tap mid exam-tap 3 -still
 shoot 07-tap-wrong mid exam-tap-wrong 3 -still
 shoot 08-tap-right mid exam-tap-right 3 -still

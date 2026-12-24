@@ -36,6 +36,7 @@ struct HundredView: View {
                 .buttonStyle(ActionButton())
                 .disabled(inRange.isEmpty || model.session != nil)
                 .accessibilityIdentifier("launch-range")
+            } secondary: {
                 Button("Lire cette plage") { path = [Reading(numbers: inRange.map(\.number))] }
                     .buttonStyle(BareButton())
                     .disabled(inRange.isEmpty)
@@ -45,6 +46,7 @@ struct HundredView: View {
             .nightBackground()
             .navigationTitle("Les scénarios")
             .navigationBarTitleDisplayMode(.inline)
+            .solidBar()
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Fermer") { dismiss() }.accessibilityIdentifier("close")
@@ -170,6 +172,7 @@ struct ReaderView: View {
         .nightBackground()
         .navigationTitle("Scénario \(scenario?.number ?? "")")
         .navigationBarTitleDisplayMode(.inline)
+        .solidBar()
         .onAppear { if model.debugScreen == "reader-answer" { shown = true } }
     }
 

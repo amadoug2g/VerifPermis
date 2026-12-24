@@ -13,44 +13,28 @@ concurrency:
   group: ios-${{ github.ref }}
   cancel-in-progress: true
 
+# Two macOS jobs only: runners are scarce.
 jobs:
-  core:
-    name: Core package tests
+  tests:
+    name: Tests
     runs-on: macos-26
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - name: Select newest Xcode
         run: |
           XCODE=$(ls -d /Applications/Xcode_*.app | grep -vi beta | sort -V | tail -1)
           sudo xcode-select -s "$XCODE" && xcodebuild -version
-      - name: Test
+      - name: Core package tests
         run: |
           set -o pipefail
           swift test --package-path ios/Core 2>&1 | tee core.log
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: log-core
-          path: core.log
-          retention-days: 7
-
-  app:
-    name: App unit and UI tests
-    runs-on: macos-26
-    timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@v4
-      - name: Select newest Xcode
-        run: |
-          XCODE=$(ls -d /Applications/Xcode_*.app | grep -vi beta | sort -V | tail -1)
-          sudo xcode-select -s "$XCODE" && xcodebuild -version
       - name: Boot a simulator
         run: |
           UDID=$(python3 -I ios/Scripts/simulator.py large)
           xcrun simctl bootstatus "$UDID" -b
           echo "UDID=$UDID" >> "$GITHUB_ENV"
-      - name: Test
+      - name: App unit and UI tests
         run: |
           set +e
           xcodebuild test -project ios/TroisPoints.xcodeproj -scheme TroisPoints \
@@ -63,8 +47,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: log-app
-          path: xcodebuild.log
+          name: log-tests
+          path: |
+            core.log
+            xcodebuild.log
           retention-days: 7
       - uses: actions/upload-artifact@v4
         if: failure()
@@ -74,43 +60,42 @@ jobs:
           retention-days: 3
 
   screenshots:
-    name: Screenshots (${{ matrix.set }})
+    name: Screenshots
     runs-on: macos-26
-    timeout-minutes: 25
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { set: small, size: small, text: large }
-          - { set: large, size: large, text: large }
-          - { set: small-ax3, size: small, text: accessibility-extra-large }
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - name: Select newest Xcode
         run: |
           XCODE=$(ls -d /Applications/Xcode_*.app | grep -vi beta | sort -V | tail -1)
           sudo xcode-select -s "$XCODE" && xcodebuild -version
-      - name: Boot a simulator
-        run: |
-          UDID=$(python3 -I ios/Scripts/simulator.py ${{ matrix.size }})
-          xcrun simctl bootstatus "$UDID" -b
-          xcrun simctl ui "$UDID" appearance dark
-          xcrun simctl ui "$UDID" content_size ${{ matrix.text }}
-          echo "UDID=$UDID" >> "$GITHUB_ENV"
-      - name: Build
+      - name: Build once
         run: |
           set +e
           xcodebuild build -project ios/TroisPoints.xcodeproj -scheme TroisPoints -configuration Debug \
-            -destination "id=$UDID" -derivedDataPath build CODE_SIGNING_ALLOWED=NO > build.log 2>&1
+            -destination "generic/platform=iOS Simulator" -derivedDataPath build CODE_SIGNING_ALLOWED=NO > build.log 2>&1
           STATUS=$?
           grep -E "error:|warning: .*\.swift|\*\* BUILD" build.log | sort -u | head -80
           exit $STATUS
-      - name: Capture every screen
-        run: ios/Scripts/screenshots.sh "$UDID" build/Build/Products/Debug-iphonesimulator/TroisPoints.app shots/${{ matrix.set }}
+      - name: Capture every screen, small, small with very large text, then large
+        run: |
+          APP=build/Build/Products/Debug-iphonesimulator/TroisPoints.app
+          capture() { # size textsize set
+            UDID=$(python3 -I ios/Scripts/simulator.py "$1")
+            xcrun simctl bootstatus "$UDID" -b
+            xcrun simctl ui "$UDID" appearance dark
+            xcrun simctl ui "$UDID" content_size "$2"
+            ios/Scripts/screenshots.sh "$UDID" "$APP" "shots/$3"
+          }
+          capture small large small
+          xcrun simctl ui "$UDID" content_size accessibility-extra-large
+          ios/Scripts/screenshots.sh "$UDID" "$APP" shots/small-ax3
+          xcrun simctl shutdown "$UDID"
+          capture large large large
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: screenshots-${{ matrix.set }}
+          name: screenshots
           path: |
             shots
             build.log

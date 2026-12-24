@@ -67,12 +67,18 @@ extension Theme {
     }
 }
 
-/// A scrolling page with its actions held at the bottom.
-struct Page<Content: View, Actions: View>: View {
-    /// Changes when the page should return to its top.
+/// A scrolling page with its actions held at the bottom, on an opaque ground.
+/// At accessibility sizes the secondary actions scroll with the page instead.
+struct Page<Content: View, Actions: View, Secondary: View>: View {
+    @Environment(\.dynamicTypeSize) private var type
+    /// The page scrolls again each time this changes.
     var top: AnyHashable = 0
+    /// Where it scrolls to: "top", or the id of something in the content.
+    var focus = "top"
+    var bar = true
     @ViewBuilder var content: (CGSize) -> Content
     @ViewBuilder var actions: Actions
+    @ViewBuilder var secondary: Secondary
 
     var body: some View {
         GeometryReader { geo in
@@ -81,23 +87,51 @@ struct Page<Content: View, Actions: View>: View {
                     VStack(alignment: .leading, spacing: 16) {
                         Color.clear.frame(height: 0).id("top")
                         content(geo.size)
+                        if type.isAccessibilitySize {
+                            VStack(spacing: 8) { secondary }.frame(maxWidth: .infinity)
+                        }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, 20)
-                    .padding(.bottom, 16)
+                    .padding(.bottom, bar ? 24 : 8)
                 }
                 .scrollBounceBehavior(.basedOnSize)
                 .scrollDismissesKeyboard(.interactively)
-                .onChange(of: top) { scroll.scrollTo("top", anchor: .top) }
+                .onChange(of: top) { scroll.scrollTo(focus, anchor: .top) }
+                .task {
+                    guard focus != "top" else { return }
+                    try? await Task.sleep(for: .milliseconds(350))
+                    scroll.scrollTo(focus, anchor: .top)
+                }
             }
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            VStack(spacing: 8) { actions }
+            if bar {
+                VStack(spacing: 8) {
+                    actions
+                    if !type.isAccessibilitySize { secondary }
+                }
                 .padding(.horizontal, 20)
                 .padding(.vertical, 10)
                 .frame(maxWidth: .infinity)
-                .background(Color.asphalt.opacity(0.94).ignoresSafeArea())
+                .background(Color.asphalt.ignoresSafeArea(edges: .bottom))
+                // The text fades out before it reaches the bar.
+                .overlay(alignment: .top) {
+                    LinearGradient(colors: [Color.asphalt.opacity(0), Color.asphalt], startPoint: .top, endPoint: .bottom)
+                        .frame(height: 24)
+                        .offset(y: -24)
+                        .allowsHitTesting(false)
+                }
+                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+            }
         }
+    }
+}
+
+extension Page where Secondary == EmptyView {
+    init(top: AnyHashable = 0, focus: String = "top", bar: Bool = true,
+         @ViewBuilder content: @escaping (CGSize) -> Content, @ViewBuilder actions: () -> Actions) {
+        self.init(top: top, focus: focus, bar: bar, content: content, actions: actions, secondary: { EmptyView() })
     }
 }
 

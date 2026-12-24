@@ -31,11 +31,13 @@ struct ActionButton: ButtonStyle {
             .background {
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
                     .fill(Color.actionYellow)
-                    // Light from the top left, as everywhere else.
+                    // One point of light on the top edge, as everywhere else.
                     .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous)
-                        .fill(LinearGradient(colors: [.white.opacity(0.28), .clear, .black.opacity(0.10)], startPoint: .topLeading, endPoint: .bottomTrailing)))
+                        .strokeBorder(LinearGradient(colors: [.white.opacity(0.75), .white.opacity(0)], startPoint: .top, endPoint: .center), lineWidth: 1))
                     .shadow(color: .black.opacity(0.45), radius: c.isPressed ? 3 : 10, y: c.isPressed ? 1 : 5)
             }
+            // A button stays a button: very large text would fill the screen.
+            .dynamicTypeSize(...DynamicTypeSize.accessibility1)
             .scaleEffect(c.isPressed ? 0.98 : 1)
             .opacity(enabled ? 1 : 0.45)
             .animation(.spring(duration: 0.22), value: c.isPressed)
@@ -94,6 +96,13 @@ extension View {
             }
             .ignoresSafeArea()
         }
+    }
+}
+
+extension View {
+    /// An opaque navigation bar, so that nothing shows through behind the title.
+    func solidBar() -> some View {
+        toolbarBackground(Color.asphalt, for: .navigationBar).toolbarBackground(.visible, for: .navigationBar)
     }
 }
 

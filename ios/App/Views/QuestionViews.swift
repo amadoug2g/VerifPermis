@@ -60,27 +60,38 @@ private struct NextButton: View {
 
 struct TapView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var type
     let session: ExamSession
     let item: ExamSession.Item
     let question: Question
+    @State private var textHeight: CGFloat = 0
 
     private var parts: [ScenePart] { model.library.parts(in: question.scene ?? "") }
     private var targets: [ScenePart] { (question.targets ?? []).compactMap { model.library.parts[$0] } }
 
     var body: some View {
-        Page(top: session.phase) { size in
-            Caption(theme: question.theme, retry: item.isRetry)
-            Ask(text: item.text(question))
-            feedback
-            // As large as the screen allows while leaving the question in view.
-            SceneView(parts: parts, scene: question.scene ?? "", lit: revealed ? targets : [], wrong: wrong, still: model.still, touch: revealed ? nil : { touch($0) })
-                .frame(maxWidth: .infinity, maxHeight: max(300, size.height * 0.74))
-                .padding(.horizontal, -20)
-            if revealed {
-                Text("Dans ta voiture, l’emplacement peut varier.")
-                    .font(.footnote)
-                    .foregroundStyle(Color.softText)
+        Page(top: session.phase, focus: type.isAccessibilitySize && session.phase != .asking ? "feedback" : "top", bar: revealed) { size in
+            // On a short screen the answered question makes room for the answer and the drawing.
+            let short = revealed && size.height < 600 && !type.isAccessibilitySize
+            VStack(alignment: .leading, spacing: short ? 8 : 12) {
+                if !short {
+                    Caption(theme: question.theme, retry: item.isRetry)
+                    Ask(text: item.text(question))
+                }
+                feedback.id("feedback")
+                if revealed {
+                    Text("Dans ta voiture, l’emplacement peut varier.")
+                        .font(.footnote)
+                        .foregroundStyle(Color.softText)
+                }
             }
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { textHeight = $0 }
+            // As large as the screen allows with everything in view. With very large text, full width.
+            SceneView(parts: parts, scene: question.scene ?? "", lit: revealed ? targets : [], wrong: wrong, still: model.still, touch: revealed ? nil : { touch($0) })
+                .frame(height: type.isAccessibilitySize ? size.width * 1.25
+                       : min(size.width * 1.25, max(220, size.height - textHeight - (revealed ? 60 : 44))))
+                .frame(maxWidth: .infinity)
+                .padding(.horizontal, -20)
         } actions: {
             if revealed { NextButton(session: session) }
         }
@@ -226,6 +237,13 @@ struct RecallView: View {
             }
         } actions: {
             actions
+        } secondary: {
+            if session.phase == .asking || session.phase == .writing {
+                ViewThatFits {
+                    HStack(spacing: 24) { quiet }
+                    VStack(spacing: 0) { quiet }
+                }
+            }
         }
     }
 
@@ -238,10 +256,6 @@ struct RecallView: View {
             }
             .buttonStyle(ActionButton())
             .accessibilityIdentifier("have-answer")
-            ViewThatFits {
-                HStack(spacing: 24) { quiet }
-                VStack(spacing: 0) { quiet }
-            }
         case .comparing:
             Button("Valider") {
                 let phase = model.act { s, q in s.validate(on: q) }

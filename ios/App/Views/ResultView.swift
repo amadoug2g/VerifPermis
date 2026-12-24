@@ -48,12 +48,15 @@ struct ResultView: View {
                 }
                 .buttonStyle(ActionButton())
                 .accessibilityIdentifier("again")
-                Button("Retour au tableau de bord") { model.leave() }
-                    .buttonStyle(BareButton())
-                    .accessibilityIdentifier("home")
             } else {
                 Button("Retour au tableau de bord") { model.leave() }
                     .buttonStyle(ActionButton())
+                    .accessibilityIdentifier("home")
+            }
+        } secondary: {
+            if exam {
+                Button("Retour au tableau de bord") { model.leave() }
+                    .buttonStyle(BareButton())
                     .accessibilityIdentifier("home")
             }
         }

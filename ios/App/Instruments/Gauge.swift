@@ -69,7 +69,7 @@ struct ReadinessGauge: View {
         for i in 0...5 {
             let angle = Self.start + Self.sweep * Double(i) / 5
             let text = Text("\(i * 20)").font(.system(size: r * 0.11, weight: .semibold).monospacedDigit()).foregroundStyle(Color.softText)
-            context.draw(context.resolve(text), at: point(angle, r - 12 - r * 0.24))
+            context.draw(context.resolve(text), at: point(angle, r - 12 - r * 0.23))
         }
     }
 }
@@ -81,15 +81,22 @@ private struct Needle: View {
         Canvas { context, size in
             let c = CGPoint(x: size.width / 2, y: size.height / 2)
             let r = size.width / 2
-            var blade = Path()
-            blade.move(to: CGPoint(x: c.x + r * 0.86, y: c.y))
-            blade.addLine(to: CGPoint(x: c.x, y: c.y - r * 0.028))
-            blade.addLine(to: CGPoint(x: c.x - r * 0.18, y: c.y - r * 0.02))
-            blade.addLine(to: CGPoint(x: c.x - r * 0.18, y: c.y + r * 0.02))
-            blade.addLine(to: CGPoint(x: c.x, y: c.y + r * 0.028))
-            blade.closeSubpath()
-            context.fill(blade, with: .linearGradient(Gradient(colors: [Color(hex: 0xFF6A5E), .lampRed, .bodyRed]),
-                                                      startPoint: CGPoint(x: c.x, y: c.y - r * 0.03), endPoint: CGPoint(x: c.x, y: c.y + r * 0.03)))
+            // A floating pointer: it stops before the figures and starts again beyond them,
+            // so it never covers one.
+            func band(_ from: CGFloat, _ to: CGFloat) -> Path {
+                func half(_ x: CGFloat) -> CGFloat { r * (0.03 - 0.022 * max(0, x)) }
+                var path = Path()
+                path.move(to: CGPoint(x: c.x + r * from, y: c.y - half(from)))
+                path.addLine(to: CGPoint(x: c.x + r * to, y: c.y - half(to)))
+                path.addLine(to: CGPoint(x: c.x + r * to, y: c.y + half(to)))
+                path.addLine(to: CGPoint(x: c.x + r * from, y: c.y + half(from)))
+                path.closeSubpath()
+                return path
+            }
+            let red = GraphicsContext.Shading.linearGradient(Gradient(colors: [Color(hex: 0xFF6A5E), .lampRed, .bodyRed]),
+                                                            startPoint: CGPoint(x: c.x, y: c.y - r * 0.03), endPoint: CGPoint(x: c.x, y: c.y + r * 0.03))
+            context.fill(band(-0.18, 0.52), with: red)
+            context.fill(band(0.80, 0.91), with: red)
         }
     }
 }

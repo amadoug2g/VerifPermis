@@ -53,10 +53,12 @@ struct HomeView: View {
                 .accessibilityIdentifier("settings")
         }
         .padding(.top, 8)
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
     }
 
     private func cluster(width: CGFloat, height: CGFloat) -> some View {
-        let side = min(width - 48, 340, max(200, height * 0.42))
+        // With very large text the dial gives its room to the words and the button.
+        let side = type.isAccessibilitySize ? min(width - 48, max(140, height * 0.24)) : min(width - 48, 340, max(200, height * 0.42))
         let drum = min(72, (width - 48 - 40) / 4.2)
         return VStack(spacing: 14) {
             ReadinessGauge(value: needle)
@@ -70,6 +72,7 @@ struct HomeView: View {
                 .foregroundStyle(Color.panelText)
             }
             .buttonStyle(BareButton())
+            .dynamicTypeSize(...DynamicTypeSize.accessibility1)
             .accessibilityHint("Explique ce que mesure ce pourcentage")
             .accessibilityIdentifier("readiness")
             Odometer(reels: reels, rolling: rolling, height: drum, number: number)
@@ -79,7 +82,7 @@ struct HomeView: View {
 
     private var actions: some View {
         VStack(spacing: 10) {
-            if let session = model.session {
+            if let session = model.session, !launching {
                 Button(session.scenarioNumber.map { "Reprendre le scénario \($0)" } ?? "Reprendre la révision") { model.resume() }
                     .buttonStyle(ActionButton())
                     .accessibilityIdentifier("resume")

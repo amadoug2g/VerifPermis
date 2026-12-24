@@ -79,6 +79,7 @@ struct SettingsView: View {
             .nightBackground()
             .navigationTitle("Réglages")
             .navigationBarTitleDisplayMode(.inline)
+            .solidBar()
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("OK") { dismiss() }.tint(.panelText).accessibilityIdentifier("close")
@@ -171,5 +172,6 @@ struct SourcesView: View {
         .nightBackground()
         .navigationTitle("Sources")
         .navigationBarTitleDisplayMode(.inline)
+        .solidBar()
     }
 }
