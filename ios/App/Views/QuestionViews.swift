@@ -137,7 +137,7 @@ struct TapView: View {
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.surface.opacity(0.97), in: .rect(cornerRadius: 20, style: .continuous))
+        .background(Color.surface, in: .rect(cornerRadius: 20, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(Color.hairline))
         .shadow(color: .black.opacity(0.5), radius: 16, y: 6)
         .padding(.horizontal, 10)
