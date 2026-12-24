@@ -158,9 +158,9 @@ struct SourcesView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                Text("Les questions et leurs réponses officielles viennent de la banque des vérifications du permis B publiée par la Délégation à la sécurité routière, édition de janvier 2018.")
-                Text("Les explications, les reformulations, les points à cocher et les dessins de la voiture ont été écrits et dessinés pour cette application.")
-                Text("Trois points n’est pas un service de l’État. Une règle peut avoir changé depuis cette édition : en cas de doute, demande à ton moniteur.")
+                Text("Les questions et leurs réponses officielles viennent de la banque des vérifications du permis B publiée par la Délégation à la sécurité routière, édition de janvier 2018. Les reformulations et les explications sont de Trois points. L’app est indépendante de l’administration.")
+                Text("Les points à cocher et les dessins de la voiture ont été faits pour cette application.")
+                Text("Une règle peut avoir changé depuis cette édition : en cas de doute, demande à ton moniteur.")
                 Hairline()
                 Text("Ta progression reste sur ton iPhone. L’application ne collecte rien, ne contient ni publicité ni mesure d’audience, et fonctionne sans connexion.")
                     .foregroundStyle(Color.softText)
