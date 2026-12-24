@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trois points</title>
+<meta name="claude:search" content="Page de présentation de Trois points, une app iPhone gratuite pour préparer les vérifications du permis B. On y tourne la clé d’un tableau de bord dessiné, on joue un vrai scénario et on voit comment les 100 scénarios s’apprennent avant l’examen.">
+<meta name="description" content="L’examinateur lit les deux derniers chiffres du compteur : trois questions, trois points. Une app iPhone gratuite, hors ligne, sans compte, pour les comprendre avant le jour J.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Trois points">
+<meta property="og:description" content="L’examinateur lit ton compteur. Trois questions, trois points.">
+<meta property="og:image" content="og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0E1013">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E1013'/%3E%3Ccircle cx='7' cy='16' r='3.4' fill='%2330D158'/%3E%3Ccircle cx='16' cy='16' r='3.4' fill='%2330D158'/%3E%3Ccircle cx='25' cy='16' r='3.4' fill='%2330D158'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=B612+Mono:wght@400;700&display=swap">
+<style>/*__CSS__*/</style>
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('wake'); document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<main>
+
+<section class="hero" aria-labelledby="h1">
+  <div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <header class="top">
+    <p class="brand"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Trois points</p>
+      </header>
+  <h1 id="h1">L’examinateur lit les deux derniers chiffres de ton compteur.</h1>
+  <p class="pitch">Une app iPhone gratuite pour t’entraîner aux trois questions orales du permis&nbsp;B.</p>
+
+  <div class="car" id="car">
+    <div class="binnacle">
+      <div class="gauge" data-gauge="speed" aria-hidden="true"><!--face:speed--><i class="needle"></i><!--figures:speed--><i class="hub"></i><i class="glass"></i></div>
+      <div class="screen">
+        <div class="lamps" role="group" aria-label="Voyants du tableau de bord"><!--lamps--></div>
+        <div class="trip">
+          <svg class="arrow" viewBox="-48 -38 96 76" aria-hidden="true"><path d="M-44 0L-8 -36V-16H40Q44 -16 44 -12V12Q44 16 40 16H-8V36Z"/></svg>
+          <p class="odo" role="img" aria-label="Compteur kilométrique : 48 515"><!--odo--><span class="km" aria-hidden="true">km</span></p>
+          <svg class="arrow flip" viewBox="-48 -38 96 76" aria-hidden="true"><path d="M-44 0L-8 -36V-16H40Q44 -16 44 -12V12Q44 16 40 16H-8V36Z"/></svg>
+        </div>
+      </div>
+      <div class="gauge" data-gauge="revs" aria-hidden="true"><!--face:revs--><i class="needle"></i><!--figures:revs--><i class="hub"></i><i class="glass"></i></div>
+    </div>
+
+    <div class="column">
+      <div class="ask" id="ask">
+        <p class="scn">Il lit 15. C’est le scénario 15, première question :</p>
+        <p class="official">« Montrez le voyant d’alerte signalant une pression insuffisante d’huile dans le moteur. »</p>
+        <p class="hint js-only" id="hint" aria-live="polite">Touche le bon voyant, juste au-dessus.</p>
+        <noscript><details><summary>Voir la réponse</summary><p>La burette avec une goutte, en rouge. S’il s’allume en roulant, arrête-toi dès que possible et coupe le moteur.</p></details></noscript>
+        <a class="next js-only" id="more" href="#points" hidden>Jouer un scénario en entier</a>
+      </div>
+      <div class="ignition js-only">
+        <button type="button" id="key" aria-describedby="keylabel">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <defs>
+              <linearGradient id="chrome" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#eef2fa"/><stop offset=".25" stop-color="#8e98ab"/><stop offset=".55" stop-color="#2c323d"/><stop offset=".8" stop-color="#1a1e26"/><stop offset="1" stop-color="#7d889d"/></linearGradient>
+              <linearGradient id="chrome2" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#1a1e26"/><stop offset=".55" stop-color="#3b4351"/><stop offset="1" stop-color="#c3cbda"/></linearGradient>
+              <radialGradient id="barrel" cx=".38" cy=".28" r=".85"><stop offset="0" stop-color="#4a5467"/><stop offset=".5" stop-color="#1c222e"/><stop offset="1" stop-color="#07090d"/></radialGradient>
+              <linearGradient id="bow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a8498"/><stop offset=".3" stop-color="#343b49"/><stop offset=".7" stop-color="#161a22"/><stop offset="1" stop-color="#2b313d"/></linearGradient>
+              <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef2fa"/><stop offset=".5" stop-color="#6d7688"/><stop offset="1" stop-color="#c3cbda"/></linearGradient>
+            </defs>
+            <circle cx="60" cy="63" r="47" fill="#000" opacity=".45"/>
+            <circle cx="60" cy="60" r="46" fill="url(#chrome)"/>
+            <path d="M60.0 21.4L60.0 15.6M63.4 21.5L63.9 15.8M66.7 22.0L67.7 16.3M70.0 22.7L71.5 17.1M73.2 23.7L75.2 18.3M76.3 25.0L78.8 19.8M79.3 26.6L82.2 21.5M82.1 28.4L85.5 23.6M84.8 30.4L88.5 26.0M87.3 32.7L91.4 28.6M89.6 35.2L94.0 31.5M91.6 37.9L96.4 34.5M93.4 40.7L98.5 37.8M95.0 43.7L100.2 41.2M96.3 46.8L101.7 44.8M97.3 50.0L102.9 48.5M98.0 53.3L103.7 52.3M98.5 56.6L104.2 56.1M98.6 60.0L104.4 60.0M98.5 63.4L104.2 63.9M98.0 66.7L103.7 67.7M97.3 70.0L102.9 71.5M96.3 73.2L101.7 75.2M95.0 76.3L100.2 78.8M93.4 79.3L98.5 82.2M91.6 82.1L96.4 85.5M89.6 84.8L94.0 88.5M87.3 87.3L91.4 91.4M84.8 89.6L88.5 94.0M82.1 91.6L85.5 96.4M79.3 93.4L82.2 98.5M76.3 95.0L78.8 100.2M73.2 96.3L75.2 101.7M70.0 97.3L71.5 102.9M66.7 98.0L67.7 103.7M63.4 98.5L63.9 104.2M60.0 98.6L60.0 104.4M56.6 98.5L56.1 104.2M53.3 98.0L52.3 103.7M50.0 97.3L48.5 102.9M46.8 96.3L44.8 101.7M43.7 95.0L41.2 100.2M40.7 93.4L37.8 98.5M37.9 91.6L34.5 96.4M35.2 89.6L31.5 94.0M32.7 87.3L28.6 91.4M30.4 84.8L26.0 88.5M28.4 82.1L23.6 85.5M26.6 79.3L21.5 82.2M25.0 76.3L19.8 78.8M23.7 73.2L18.3 75.2M22.7 70.0L17.1 71.5M22.0 66.7L16.3 67.7M21.5 63.4L15.8 63.9M21.4 60.0L15.6 60.0M21.5 56.6L15.8 56.1M22.0 53.3L16.3 52.3M22.7 50.0L17.1 48.5M23.7 46.8L18.3 44.8M25.0 43.7L19.8 41.2M26.6 40.7L21.5 37.8M28.4 37.9L23.6 34.5M30.4 35.2L26.0 31.5M32.7 32.7L28.6 28.6M35.2 30.4L31.5 26.0M37.9 28.4L34.5 23.6M40.7 26.6L37.8 21.5M43.7 25.0L41.2 19.8M46.8 23.7L44.8 18.3M50.0 22.7L48.5 17.1M53.3 22.0L52.3 16.3M56.6 21.5L56.1 15.8" stroke="#05060a" stroke-width="1" opacity=".45"/>
+            <circle cx="60" cy="60" r="38" fill="url(#chrome2)"/>
+            <circle cx="60" cy="60" r="34" fill="#05060a"/>
+            <circle cx="60" cy="60" r="31" fill="url(#barrel)"/>
+            <path d="M38 47A26 26 0 0 1 66 35" fill="none" stroke="#dfe7fa" stroke-opacity=".35" stroke-width="2.5" stroke-linecap="round"/>
+            <path class="ring" d="M60 8A52 52 0 0 1 105 34"/>
+            <g class="ticks"><path d="M60 3V11M105 34L112 30M15 34L8 30"/></g>
+          </svg>
+          <span class="turn" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="112" r="13" fill="none" stroke="url(#steel)" stroke-width="3"/>
+              <path d="M60 14C68 14 72 19 72 27L69 45C68 52 68 68 69 75L73 92C75 102 69 108 60 108C51 108 45 102 47 92L51 75C52 68 52 52 51 45L48 27C48 19 52 14 60 14Z" fill="url(#bow)" stroke="#aab4c8" stroke-width="1"/>
+              <path d="M54 19C57 17 63 17 66 19" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.4" stroke-linecap="round"/>
+              <path d="M56 45V75M64 45V75" stroke="#05060a" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M57.6 46V74M65.6 46V74" stroke="#aab4c8" stroke-opacity=".35" stroke-width=".8"/>
+              <circle cx="60" cy="95" r="5" fill="#05060a" stroke="url(#steel)" stroke-width="1.6"/>
+              <circle cx="60" cy="27" r="3.6" fill="#FFD21F"/>
+            </svg>
+          </span>
+          <span class="pos p0" aria-hidden="true">0</span><span class="pos p1" aria-hidden="true">ON</span>
+        </button>
+        <p id="keylabel">Tourner la clé</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="points" id="points" aria-labelledby="h-points">
+  <div class="play">
+    <figure class="stage" id="stage">
+      <!--stage-->
+    </figure>
+    <div class="side">
+      <h2 id="h-points">Trois questions, trois points.</h2>
+      <p class="lead">Voici le scénario <b id="num">12</b> en entier. Ici, le premier point se gagne avec le doigt, les deux autres de mémoire.</p>
+      <ol class="bulbs" aria-label="Tes points"><li><b aria-hidden="true">Geste</b><span class="vh">Geste : </span><em class="vh">à jouer</em></li><li><b aria-hidden="true">Route</b><span class="vh">Sécurité routière : </span><em class="vh">à jouer</em></li><li><b aria-hidden="true">Secours</b><span class="vh">Premiers secours : </span><em class="vh">à jouer</em></li></ol>
+      <div class="steps" id="steps"><!--steps--></div>
+      <p class="say" id="say" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section class="reask" aria-labelledby="h-reask">
+  <div class="sign">
+    <h2 id="h-reask">Comprendre, pas réciter.</h2>
+    <p class="intro">Une question ratée revient à la fin de la séance, posée autrement, puis dans les révisions.</p>
+    <div class="pair">
+      <div class="first">
+        <p class="who">La première fois, avec les mots officiels</p>
+        <p class="q"><!--q:conditions-niveau-huile:ask--></p>
+      </div>
+      <svg class="turnsign" viewBox="0 0 100 120" aria-hidden="true"><path d="M20 112V66Q20 40 46 40H62V16L96 51L62 86V62H46Q42 62 42 68V112Z"/></svg>
+      <div class="second">
+        <p class="who">Après une erreur, avec la situation</p>
+        <p class="q"><!--q:conditions-niveau-huile:reask--></p>
+      </div>
+    </div>
+    <div class="answer">
+      <p class="plates"><span>Moteur froid</span><span>Terrain plat</span></p>
+      <p class="why"><!--q:conditions-niveau-huile:why--></p>
+    </div>
+  </div>
+</section>
+
+<section class="tour" aria-labelledby="h-tour">
+  <div class="tourhead">
+    <h2 id="h-tour">Une voiture, en entier.</h2>
+    <p><!--count:parts--> pièces dessinées, en huit vues, dont <!--count:asked--> que les questions te demandent de montrer.</p>
+    <div class="arrows js-only">
+      <button type="button" id="prev" aria-label="Vue précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" id="next" aria-label="Vue suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+  <ul class="rail" id="rail" tabindex="0" aria-label="Les huit vues de la voiture, flèches gauche et droite pour défiler"><!--gallery--></ul>
+</section>
+
+<section class="hundred" aria-labelledby="h-hundred">
+  <div class="dates">
+    <h2 id="h-hundred">100 scénarios. Tu peux tous les allumer.</h2>
+    <p>Chaque lampe est un numéro du compteur. Elle est pleine quand ses trois questions sont solides&nbsp;: justes deux jours différents.</p>
+    <p class="count"><strong id="sure"><!--sure--></strong><span>solides la veille de l’examen</span></p>
+    <p class="detail" id="detail" aria-live="polite"><!--detail--></p>
+    <div class="slider js-only">
+      <label for="days">Examen dans <b id="dayn">21</b> jours<span id="when"></span></label>
+      <input type="range" id="days" min="3" max="45" value="21" step="1">
+      <button type="button" class="ghost" id="replay">Revoir les jours défiler</button>
+    </div>
+    <p class="nojs-note">Examen dans 21 jours.</p>
+    <p class="note">Un exemple, calculé avec le calendrier de rappel de l’app&nbsp;: tu lances le compteur deux fois par jour, tu fais toutes les révisions, sans aucune faute. Avec des fautes, c’est plus long.</p>
+  </div>
+  <div class="fieldwrap">
+    <ol class="field" id="field" aria-hidden="true"><!--field--></ol>
+    <p class="legend"><span class="l2">solide</span><span class="l1">entamé</span><span class="l0">pas encore vu</span></p>
+  </div>
+</section>
+
+<!--appshots-->
+
+<section class="facts" aria-labelledby="h-facts">
+  <h2 id="h-facts">Ce qu’il faut savoir.</h2>
+  <dl>
+    <div><dt>Le prix</dt><dd><b>Rien.</b> Pas de publicité, pas de compte, aucune mesure d’audience.</dd></div>
+    <div><dt>Sans réseau</dt><dd><b>Tout est dans l’app.</b> Elle marche dans un parking souterrain.</dd></div>
+    <div><dt>Ce qu’elle ne fait pas</dt><dd><b>Elle ne juge pas tes phrases.</b> Tu découvres les points attendus et tu coches ceux que tu as dits. L’app note seule le geste et les questions à choix, une couleur par exemple.</dd></div>
+    <div><dt>Quel permis</dt><dd><b>La voiture seulement.</b> Ni moto, ni camion, ni bus.</dd></div>
+    <div><dt>Ta voiture</dt><dd><b>Les commandes changent de place d’un modèle à l’autre.</b> Repère-les dans celle avec laquelle tu passeras l’examen.</dd></div>
+    <div><dt>Les questions</dt><dd><b>Banque de questions de la Sécurité routière, édition 2018.</b> Quand nous savons qu’une règle a changé depuis, une note le dit&nbsp;: la carte verte, par exemple, a été supprimée en 2024.</dd></div>
+    <div><dt>Qui la fait</dt><dd><b>Un projet indépendant.</b> Aucun lien avec l’État ni avec la Sécurité routière.</dd></div>
+    <div><dt>Où ça en est</dt><dd><b>App iPhone en cours de fabrication.</b> Elle n’est pas encore dans l’App Store. Il faudra iOS&nbsp;17 ou&nbsp;plus.</dd></div>
+  </dl>
+</section>
+
+<section class="end" aria-labelledby="h-end">
+  <div class="night" id="night">
+    <svg class="lanes" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true"><path d="M520 0L40 400M680 0L1160 400"/></svg>
+    <div class="road" aria-hidden="true"><i></i><i></i></div>
+    <picture class="rear"><!--rear--></picture>
+  </div>
+  <div class="endtext">
+    <h2 id="h-end">Le jour de l’examen, il lira deux chiffres. Tu peux les avoir tous déjà vus.</h2>
+    <p>L’app n’est pas encore sortie. Tu connais quelqu’un qui passe bientôt ? Envoie-lui cette page.</p>
+    <div class="actions js-only">
+      <button type="button" class="primary" id="share">Partager la page</button>
+      <button type="button" class="ghost" id="again">Rejouer un autre scénario</button>
+    </div>
+    <p id="shared" aria-live="polite"></p>
+    <input id="link" type="text" readonly aria-label="Adresse de la page" hidden>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>Trois points est un projet indépendant, sans lien avec l’État.</p>
+  <svg id="sig" viewBox="6 -36 208 122" role="img" aria-label="Signé acé">
+    <path class="name" pathLength="1" d="M66 30C52 14 16 26 15 54C14 80 48 76 60 48L67 27C60 50 56 74 70 74C80 74 88 66 94 54M127 39C114 19 94 32 93 54C92 80 122 78 140 58C156 47 170 40 167 29C163 17 142 28 142 52C142 80 176 78 206 46"/>
+    <path class="accent" pathLength="1" d="M168 4C176 -6 184 -16 194 -28"/>
+  </svg>
+</footer>
+
+<script>/*__JS__*/</script>
+</body>
+</html>

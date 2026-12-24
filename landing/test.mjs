@@ -1,0 +1,177 @@
+// node landing/build.mjs && node landing/test.mjs [screenshot-folder]
+import { createRequire } from 'node:module';
+import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { readFile, mkdir, stat } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { extname } from 'node:path';
+
+const { chromium } = createRequire(import.meta.url)('playwright');
+const root = fileURLToPath(new URL('dist', import.meta.url));
+const shots = process.argv[2];
+const types = { '.html': 'text/html; charset=utf-8', '.webp': 'image/webp', '.jpg': 'image/jpeg' };
+const server = createServer(async (req, res) => {
+  const path = req.url.split(/[?#]/)[0].replace(/\/$/, '/index.html');
+  try { const body = await readFile(root + path); res.writeHead(200, { 'content-type': types[extname(path)] }).end(body); }
+  catch { res.writeHead(404).end(); }
+});
+await new Promise((r) => server.listen(0, '127.0.0.1', r));
+const url = `http://127.0.0.1:${server.address().port}/`;
+const browser = await chromium.launch();
+
+async function open(width, options = {}) {
+  const context = await browser.newContext({ viewport: { width, height: width < 700 ? 844 : 900 }, ...options });
+  const page = await context.newPage();
+  const errors = [], outside = [];
+  let bytes = 0;
+  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  page.on('pageerror', (e) => errors.push(String(e)));
+  page.on('request', (r) => { if (!r.url().startsWith(url) && !r.url().startsWith('data:') && !/^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(r.url())) outside.push(r.url()); });
+  page.on('response', async (r) => { try { bytes += (await r.body()).length; } catch { /* redirect */ } });
+  await page.goto(url, { waitUntil: 'load' });
+  await page.evaluate(() => document.fonts.ready);
+  return { page, context, errors, outside, bytes: () => bytes };
+}
+const noOverflow = async (page, where) => {
+  const wide = await page.evaluate(() => {
+    const w = document.documentElement.clientWidth;
+    if (document.documentElement.scrollWidth <= w) return [];
+    return [...document.querySelectorAll('body *')].filter((n) => !n.closest('.rail,.night,.shots') && n.getBoundingClientRect().right > w + 1).slice(0, 5).map((n) => n.tagName + '.' + n.className);
+  });
+  assert.deepEqual(wide, [], `horizontal overflow ${where}`);
+};
+const smallTargets = (page) => page.evaluate(() => [...document.querySelectorAll('button, a[href], input, summary, .expected label')]
+  .filter((n) => { const r = n.getBoundingClientRect(); return r.width && !n.matches('input[type=checkbox]') && (r.width < 43.5 || r.height < 43.5); })
+  .map((n) => `${n.tagName}.${n.className}#${n.id} ${n.dataset.id || ''} ${Math.round(n.getBoundingClientRect().width)}x${Math.round(n.getBoundingClientRect().height)}`));
+
+async function journey(width) {
+  const t = await open(width);
+  const { page } = t;
+  await noOverflow(page, width);
+  const first = t.bytes();
+  assert.ok(first < 600_000, `first load ${first}`);
+  // the car starts by itself
+  await page.locator('#car:not(.off):not(.test)').waitFor({ timeout: 9000 });
+  await page.locator('.ask').waitFor({ state: 'visible' });
+  const fold = await page.locator('#hint').boundingBox();
+  if (shots) { await page.waitForTimeout(700); await page.screenshot({ path: `${shots}/fold-${width}.png` }); }
+  await page.click('.lamp[data-id=light_brake]');
+  assert.match(await page.textContent('#hint'), /frein/);
+  await page.click('.lamp[data-id=light_oil]');
+  assert.match(await page.textContent('#hint'), /C’est lui/);
+  if (shots) { await page.waitForTimeout(400); await page.screenshot({ path: `${shots}/answered-${width}.png` }); }
+  assert.deepEqual(await smallTargets(page), [], `small targets ${width}`);
+  // the three questions: on a phone the question and the drawing are seen together
+  if (width === 390) {
+    await page.locator('#steps').evaluate((n) => n.scrollIntoView());
+    const box = await page.locator('#stage').boundingBox();
+    assert.ok(box.y + box.height <= 844, `drawing ends at ${box.y + box.height}`);
+    await page.waitForFunction(() => document.querySelector('#stage img').complete);
+    if (shots) await page.screenshot({ path: `${shots}/play-390.png` });
+  }
+  await page.click('.zone[data-id=coolant]');
+  await page.click('.steps .primary');
+  for (const n of [0, 1]) {
+    await page.click('.steps .primary');
+    const boxes = page.locator('.steps input');
+    for (let i = 0; i < (await boxes.count()); i++) await boxes.nth(i).check();
+    if (shots && n === 0) await page.locator('#points').screenshot({ path: `${shots}/points-mid-${width}.png` });
+    await page.click('.steps .primary');
+    await page.click('.steps .primary');
+  }
+  assert.equal(await page.textContent('.score'), '3 sur 3');
+  assert.equal(await page.locator('.bulbs li.on').count(), 3);
+  await noOverflow(page, `${width} after play`);
+  // every replay draws another scenario, with its own drawing
+  const seen = [await page.textContent('#num')];
+  for (let i = 0; i < 6; i++) {
+    await page.click('#again');
+    seen.push(await page.textContent('#num'));
+    assert.ok((await page.locator('.zone').count()) > 4);
+  }
+  assert.equal(new Set(seen).size, seen.length, seen.join());
+  await noOverflow(page, `${width} other scenarios`);
+  // gallery
+  await page.locator('#rail').scrollIntoViewIfNeeded();
+  await page.click('#next');
+  await page.waitForFunction(() => document.getElementById('rail').scrollLeft > 100);
+  // slider
+  await page.locator('#days').fill('3');
+  assert.ok(+(await page.textContent('#sure')) < 30);
+  await page.locator('#days').fill('45');
+  assert.equal(await page.textContent('#sure'), '100');
+  await page.locator('#days').fill('21');
+  await noOverflow(page, `${width} end`);
+  assert.deepEqual(t.errors, [], `console ${width}`);
+  assert.deepEqual(t.outside, [], 'outside requests');
+  if (shots) {
+    await page.reload({ waitUntil: 'load' });
+    for (let y = 0; y < (await page.evaluate(() => document.body.scrollHeight)); y += 500) { await page.mouse.wheel(0, 500); await page.waitForTimeout(90); }
+    await page.waitForTimeout(3300);
+    await page.evaluate(() => scrollTo(0, 0));
+    await page.screenshot({ path: `${shots}/full-${width}.png`, fullPage: true });
+    for (const s of ['hero', 'points', 'reask', 'tour', 'hundred', 'facts', 'end']) await page.locator('.' + s).screenshot({ path: `${shots}/${s}-${width}.png` });
+    await page.locator('footer').screenshot({ path: `${shots}/footer-${width}.png` });
+  }
+  await t.context.close();
+  return `${width}px ok, first load ${Math.round(first / 1024)} KB, question ends at ${Math.round(fold.y + fold.height)}px`;
+}
+
+async function keyboard() {
+  const t = await open(1280, { reducedMotion: 'reduce' });
+  const { page } = t;
+  const tabTo = async (selector) => {
+    for (let i = 0; i < 120; i++) {
+      if (await page.evaluate((s) => document.activeElement?.matches(s), selector)) return;
+      await page.keyboard.press('Tab');
+    }
+    assert.fail('cannot reach ' + selector);
+  };
+  // reduced motion: the final state is there at once
+  assert.equal(await page.locator('#car.off').count(), 0);
+  assert.equal(await page.locator('.ask').evaluate((n) => getComputedStyle(n).opacity), '1');
+  await tabTo('.lamp[data-id=light_oil]'); await page.keyboard.press('Enter');
+  assert.match(await page.textContent('#hint'), /un point/);
+  await tabTo('#key'); await page.keyboard.press('Enter');
+  assert.equal(await page.locator('#car.off').count(), 1);
+  await page.keyboard.press('Space');
+  assert.equal(await page.locator('#car.off').count(), 0);
+  await tabTo('.zone[data-id=coolant]'); await page.keyboard.press('Enter');
+  for (let q = 0; q < 2; q++) {
+    await page.keyboard.press('Enter'); // next question
+    await tabTo('.steps .primary'); await page.keyboard.press('Enter');
+    await page.keyboard.press('Space'); // first expected point
+    await tabTo('.steps .primary'); await page.keyboard.press('Enter');
+  }
+  await page.keyboard.press('Enter');
+  assert.match(await page.textContent('.score'), /sur 3/);
+  await tabTo('#rail'); await page.keyboard.press('ArrowRight');
+  await page.waitForFunction(() => document.getElementById('rail').scrollLeft > 100);
+  await tabTo('#share'); await page.keyboard.press('Enter');
+  await page.waitForFunction(() => document.getElementById('shared').textContent !== '');
+  assert.deepEqual(t.errors, []);
+  await t.context.close();
+  return 'keyboard and reduced motion ok';
+}
+
+async function noScript() {
+  const t = await open(390, { javaScriptEnabled: false });
+  const { page } = t;
+  for (const s of ['.official', '.odo', '.lamps', '.field', '.step >> nth=2', '.facts']) assert.ok(await page.locator(s).isVisible(), s + ' without scripts');
+  assert.equal(await page.textContent('#sure'), await page.locator('.field li.s2').count().then(String));
+  assert.equal(await page.locator('#key').isVisible(), false);
+  await noOverflow(page, 'no script');
+  if (shots) await page.screenshot({ path: `${shots}/noscript-390.png` });
+  await t.context.close();
+  return 'scripts off ok';
+}
+
+if (shots) await mkdir(shots, { recursive: true });
+try {
+  const results = await Promise.all([journey(360), journey(390), journey(768), journey(1440), keyboard(), noScript()]);
+  console.log(results.join('\n'));
+  assert.ok((await stat(root + '/og.jpg')).size > 10_000);
+} finally {
+  await browser.close();
+  server.close();
+}
