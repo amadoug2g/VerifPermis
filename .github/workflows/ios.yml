@@ -1,0 +1,117 @@
+name: iOS
+
+on:
+  push:
+    branches: ["claude/**", main]
+    paths: ["ios/**", "content/**", "scenes/**", ".github/workflows/ios.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core:
+    name: Core package tests
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select newest Xcode
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_*.app | grep -vi beta | sort -V | tail -1)
+          sudo xcode-select -s "$XCODE" && xcodebuild -version
+      - name: Test
+        run: |
+          set -o pipefail
+          swift test --package-path ios/Core 2>&1 | tee core.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: log-core
+          path: core.log
+          retention-days: 7
+
+  app:
+    name: App unit and UI tests
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select newest Xcode
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_*.app | grep -vi beta | sort -V | tail -1)
+          sudo xcode-select -s "$XCODE" && xcodebuild -version
+      - name: Boot a simulator
+        run: |
+          UDID=$(python3 -I ios/Scripts/simulator.py large)
+          xcrun simctl bootstatus "$UDID" -b
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+      - name: Test
+        run: |
+          set +e
+          xcodebuild test -project ios/TroisPoints.xcodeproj -scheme TroisPoints \
+            -destination "id=$UDID" -resultBundlePath TestResults.xcresult \
+            -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO > xcodebuild.log 2>&1
+          STATUS=$?
+          grep -E "error:|warning: .*\.swift|Test (Suite|Case)|Test run|✔|✘|AUDIT|\*\* (BUILD|TEST)" xcodebuild.log | tail -300
+          if [ $STATUS -ne 0 ]; then tail -60 xcodebuild.log; fi
+          exit $STATUS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: log-app
+          path: xcodebuild.log
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: test-results
+          path: TestResults.xcresult
+          retention-days: 3
+
+  screenshots:
+    name: Screenshots (${{ matrix.set }})
+    runs-on: macos-26
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { set: small, size: small, text: large }
+          - { set: large, size: large, text: large }
+          - { set: small-ax3, size: small, text: accessibility-extra-large }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select newest Xcode
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_*.app | grep -vi beta | sort -V | tail -1)
+          sudo xcode-select -s "$XCODE" && xcodebuild -version
+      - name: Boot a simulator
+        run: |
+          UDID=$(python3 -I ios/Scripts/simulator.py ${{ matrix.size }})
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl ui "$UDID" appearance dark
+          xcrun simctl ui "$UDID" content_size ${{ matrix.text }}
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+      - name: Build
+        run: |
+          set +e
+          xcodebuild build -project ios/TroisPoints.xcodeproj -scheme TroisPoints -configuration Debug \
+            -destination "id=$UDID" -derivedDataPath build CODE_SIGNING_ALLOWED=NO > build.log 2>&1
+          STATUS=$?
+          grep -E "error:|warning: .*\.swift|warning: content|\*\* BUILD" build.log | sort -u | head -80
+          exit $STATUS
+      - name: Capture every screen
+        run: ios/Scripts/screenshots.sh "$UDID" build/Build/Products/Debug-iphonesimulator/TroisPoints.app shots/${{ matrix.set }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots-${{ matrix.set }}
+          path: |
+            shots
+            build.log
+          retention-days: 7
