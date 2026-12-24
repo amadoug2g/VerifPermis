@@ -1,0 +1,128 @@
+[
+ {
+  "id": "speedometer",
+  "scene": "poste",
+  "name": "le compteur de vitesse",
+  "role": "Il indique la vitesse de la voiture en kilomètres par heure.",
+  "look": "Grand cadran rond à gauche du combiné, gradué, avec une aiguille.",
+  "frame": [
+   0.2608,
+   0.1747,
+   0.225,
+   0.18
+  ],
+  "corner": 1
+ },
+ {
+  "id": "fuel_gauge",
+  "scene": "poste",
+  "name": "la jauge de carburant",
+  "role": "Elle indique la quantité de carburant qui reste dans le réservoir.",
+  "look": "Cadran rond à droite du combiné, avec une aiguille entre deux repères.",
+  "frame": [
+   0.5167,
+   0.1747,
+   0.225,
+   0.18
+  ],
+  "corner": 1
+ },
+ {
+  "id": "light_stalk",
+  "scene": "poste",
+  "name": "la commande des feux",
+  "role": "Elle allume les feux et actionne les clignotants.",
+  "look": "Levier à gauche derrière le volant, avec une bague tournante à symboles.",
+  "frame": [
+   0.0483,
+   0.4267,
+   0.2,
+   0.11
+  ],
+  "corner": 0.35
+ },
+ {
+  "id": "wiper_stalk",
+  "scene": "poste",
+  "name": "la commande des essuie-glaces",
+  "role": "Elle met en route les essuie-glaces et le lave-glace.",
+  "look": "Levier à droite derrière le volant, avec des positions gravées.",
+  "frame": [
+   0.7517,
+   0.4267,
+   0.2,
+   0.11
+  ],
+  "corner": 0.35
+ },
+ {
+  "id": "cruise",
+  "scene": "poste",
+  "name": "le régulateur de vitesse",
+  "role": "Il maintient la vitesse choisie sans toucher à l’accélérateur.",
+  "look": "Groupe de boutons sur la branche gauche du volant.",
+  "frame": [
+   0.2367,
+   0.608,
+   0.1383,
+   0.1253
+  ],
+  "corner": 0.3
+ },
+ {
+  "id": "horn",
+  "scene": "poste",
+  "name": "l'avertisseur sonore",
+  "role": "Il sert à signaler un danger immédiat.",
+  "look": "Grand coussin au centre du volant.",
+  "frame": [
+   0.3817,
+   0.5893,
+   0.2367,
+   0.1573
+  ],
+  "corner": 0.5
+ },
+ {
+  "id": "limiter",
+  "scene": "poste",
+  "name": "le limiteur de vitesse",
+  "role": "Il empêche de dépasser la vitesse choisie.",
+  "look": "Groupe de boutons sur la branche droite du volant.",
+  "frame": [
+   0.625,
+   0.608,
+   0.1383,
+   0.1253
+  ],
+  "corner": 0.3
+ },
+ {
+  "id": "headlamp_level",
+  "scene": "poste",
+  "name": "la commande de réglage de hauteur des feux",
+  "role": "Elle abaisse le faisceau quand la voiture est chargée.",
+  "look": "Molette verticale numérotée sur le bas de la planche, à gauche du volant.",
+  "frame": [
+   0.0317,
+   0.748,
+   0.15,
+   0.1433
+  ],
+  "corner": 0.2
+ },
+ {
+  "id": "wheel_adjust",
+  "scene": "poste",
+  "name": "la commande de réglage du volant",
+  "role": "Elle débloque la colonne pour régler la hauteur et la profondeur du volant.",
+  "look": "Levier sous la colonne de direction, au-dessous du volant.",
+  "frame": [
+   0.3875,
+   0.8933,
+   0.225,
+   0.0947
+  ],
+  "corner": 0.35
+ }
+]
