@@ -1,7 +1,8 @@
 #!/bin/sh
-# Screenshots of every screen on one simulator. Usage: screenshots.sh UDID APP OUTDIR
+# Screenshots of every screen on one simulator. Usage: screenshots.sh UDID APP OUTDIR [zones]
+# With "zones", also a gesture on every drawing.
 set -eu
-UDID="$1"; APP="$2"; OUT="$3"
+UDID="$1"; APP="$2"; OUT="$3"; ZONES="${4:-}"
 ID=com.playgroundagc.TroisPoints
 mkdir -p "$OUT"
 xcrun simctl install "$UDID" "$APP"
@@ -20,33 +21,34 @@ shoot() { # name seed screen wait [extra]
 shoot 00-warmup fresh home 8 -still
 rm "$OUT/00-warmup.png"
 
-shoot 01-onboarding new home 3 -still
-shoot 02-home-first fresh home 3 -still
-shoot 03-home mid home 3 -still
-shoot 04-home-explain mid home-explain 3 -still
+shoot 01-onboarding new home 2 -still
+shoot 02-home-first fresh home 2 -still
+shoot 03-home mid home 2 -still
+shoot 04-home-explain mid home-explain 2 -still
 shoot 05-counter-rolling mid home-launch 1.8
-shoot 06-tap mid exam-tap 3 -still
-shoot 07-tap-wrong mid exam-tap-wrong 3 -still
-shoot 08-tap-right mid exam-tap-right 3 -still
-shoot 09-tap-shown mid exam-tap-shown 3 -still
-shoot 10-choice mid exam-choice 3 -still
-shoot 11-choice-answered mid exam-choice-right 3 -still
-shoot 12-recall mid exam-recall 3 -still
-shoot 13-recall-writing mid exam-write 3 -still
-shoot 14-recall-compare mid exam-compare 3 -still
-shoot 15-recall-verdict mid exam-verdict 3 -still
-shoot 16-result mid result 3 -still
-shoot 17-result-missed mid result-miss 3 -still
-shoot 18-review mid review 3 -still
-shoot 19-hundred mid hundred 3.5 -still
-shoot 20-reader mid reader 3.5 -still
-shoot 21-reader-answer mid reader-answer 3.5 -still
-shoot 22-settings mid settings 3.5 -still
+shoot 06-tap mid exam-tap 2 -still
+shoot 07-tap-wrong mid exam-tap-wrong 2 -still
+shoot 08-tap-right mid exam-tap-right 2 -still
+shoot 09-tap-shown mid exam-tap-shown 2 -still
+shoot 10-choice mid exam-choice 2 -still
+shoot 11-choice-answered mid exam-choice-right 2 -still
+shoot 12-recall mid exam-recall 2 -still
+shoot 13-recall-writing mid exam-write 2 -still
+shoot 14-recall-compare mid exam-compare 2 -still
+shoot 15-recall-verdict mid exam-verdict 2 -still
+shoot 16-result mid result 2 -still
+shoot 17-result-missed mid result-miss 2 -still
+shoot 18-review mid review 2 -still
+shoot 19-hundred mid hundred 2.5 -still
+shoot 20-reader mid reader 2.5 -still
+shoot 21-reader-answer mid reader-answer 2.5 -still
+shoot 22-settings mid settings 2.5 -still
 shoot 23-settings-end mid settings-end 6
-shoot 24-sources mid sources 3.5 -still
+shoot 24-sources mid sources 2.5 -still
 
 # A gesture on every drawing, before and after the right touch.
+[ -n "$ZONES" ] || exit 0
 for scene in poste voyants console capot avant arriere cote habitacle; do
-    shoot "scene-$scene-1" mid "scene-$scene" 2.5 -still
+    shoot "scene-$scene-1" mid "scene-$scene" 2 -still
     shoot "scene-$scene-2" mid "scene-$scene-right" 2.5 -still
 done

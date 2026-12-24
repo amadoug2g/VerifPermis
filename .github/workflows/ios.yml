@@ -85,9 +85,9 @@ jobs:
             xcrun simctl bootstatus "$UDID" -b
             xcrun simctl ui "$UDID" appearance dark
             xcrun simctl ui "$UDID" content_size "$2"
-            ios/Scripts/screenshots.sh "$UDID" "$APP" "shots/$3"
+            ios/Scripts/screenshots.sh "$UDID" "$APP" "shots/$3" "${4:-}"
           }
-          capture small large small
+          capture small large small zones
           xcrun simctl ui "$UDID" content_size accessibility-extra-large
           ios/Scripts/screenshots.sh "$UDID" "$APP" shots/small-ax3
           xcrun simctl shutdown "$UDID"

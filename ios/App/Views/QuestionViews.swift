@@ -89,7 +89,7 @@ struct TapView: View {
             // As large as the screen allows with everything in view. With very large text, full width.
             SceneView(parts: parts, scene: question.scene ?? "", lit: revealed ? targets : [], wrong: wrong, still: model.still, touch: revealed ? nil : { touch($0) })
                 .frame(height: type.isAccessibilitySize ? size.width * 1.25
-                       : min(size.width * 1.25, max(220, size.height - textHeight - (revealed ? 60 : 44))))
+                       : min(size.width * 1.25, max(220, size.height - textHeight - (revealed ? 40 : 44))))
                 .frame(maxWidth: .infinity)
                 .padding(.horizontal, -20)
         } actions: {
@@ -112,8 +112,8 @@ struct TapView: View {
         case .secondTry(let id):
             if let part = model.library.parts[id] {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Ça, c’est \(part.name).").font(.headline)
-                    Text("\(part.role) Essaie encore une fois.").foregroundStyle(Color.softText)
+                    Text(Wording.this([part.name], lead: "Ça")).font(.headline)
+                    Text("\(Wording.tidy(part.role)) Essaie encore une fois.").foregroundStyle(Color.softText)
                 }
                 .accessibilityElement(children: .combine)
                 .accessibilityIdentifier("wrong")
@@ -121,7 +121,7 @@ struct TapView: View {
         case .revealed(let outcome):
             VStack(alignment: .leading, spacing: 6) {
                 Verdict(title: outcome.point ? "Oui, un point" : outcome.found ? "Trouvé, sans le point" : "C’était ici", point: outcome.point)
-                Text("C’est \(targets.map(\.name).joined(separator: " et ")).").font(.headline)
+                Text(Wording.this(targets.map(\.name))).font(.headline)
                 Text(question.why).foregroundStyle(Color.softText)
                 if let note = question.note { Text(note).font(.footnote).foregroundStyle(Color.softText) }
             }
@@ -136,8 +136,8 @@ struct TapView: View {
         let phase = model.act { s, q in s.tap(id, on: q) }
         if case .revealed(let outcome) = phase, outcome.found { Haptics.hit() } else { Haptics.miss() }
         if let phase, let part = model.library.parts[id] {
-            let spoken: String = if case .secondTry = phase { "Ça, c’est \(part.name). Essaie encore une fois." }
-                else { "C’est \(targets.map(\.name).joined(separator: " et "))." }
+            let spoken: String = if case .secondTry = phase { "\(Wording.this([part.name], lead: "Ça")) Essaie encore une fois." }
+                else { Wording.this(targets.map(\.name)) }
             AccessibilityNotification.Announcement(spoken).post()
         }
     }

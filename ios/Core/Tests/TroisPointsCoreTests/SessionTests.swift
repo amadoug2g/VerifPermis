@@ -97,6 +97,14 @@ struct SessionTests {
         #expect(progress.cards["couleur"]?.box == 1)
     }
 
+    @Test("Parts are named in good French, singular, plural or several")
+    func wording() {
+        #expect(Wording.this(["l'avertisseur sonore"]) == "C’est l’avertisseur sonore.")
+        #expect(Wording.this(["les balais"]) == "Ce sont les balais.")
+        #expect(Wording.this(["le coffre", "le feu stop", "le feu de recul"]) == "Ce sont le coffre, le feu stop et le feu de recul.")
+        #expect(Wording.this(["les gicleurs"], lead: "Ça") == "Ça, ce sont les gicleurs.")
+    }
+
     @Test("Review asks a missed question the other way")
     func review() {
         let cards = ["feux": Card(due: day(2026, 3, 1), missed: true), "couleur": Card(box: 1, due: day(2026, 3, 1))]

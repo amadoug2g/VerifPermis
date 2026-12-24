@@ -26,7 +26,8 @@ final class FlowTests: XCTestCase {
 
     /// Answers whatever is on screen until the result shows.
     private func finishSession(_ app: XCUIApplication) {
-        for _ in 0..<12 {
+        // A review holds up to ten questions, and each miss comes back once.
+        for _ in 0..<24 {
             if app.buttons["home"].firstMatch.waitForExistence(timeout: 1) { return }
             let parts = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'part-'"))
             if app.buttons["next"].exists {
