@@ -15,12 +15,17 @@ struct SceneView: View {
     @State private var spot = 0.0
 
     var body: some View {
+        // The drawing and its shade dissolve into the night at the edges: no rectangle.
         picture
             .aspectRatio(4 / 5, contentMode: .fit)
             .overlay {
+                if !lit.isEmpty { GeometryReader { geo in shade(geo.size) } }
+            }
+            .mask { EdgeFade() }
+            .overlay {
                 GeometryReader { geo in
                     ZStack(alignment: .topLeading) {
-                        if !lit.isEmpty { spotlight(geo.size) }
+                        if !lit.isEmpty { outline(geo.size) }
                         if let wrong {
                             ForEach(Array(wrong.zones.enumerated()), id: \.offset) { _, zone in
                                 let r = rect(zone, geo.size)
@@ -82,21 +87,27 @@ struct SceneView: View {
         .accessibilityHidden(true)
     }
 
-    private func spotlight(_ size: CGSize) -> some View {
-        let holes = lit.flatMap { part in
+    private func holes(_ size: CGSize) -> [Hole] {
+        lit.flatMap { part in
             part.zones.map { zone in
                 let r = rect(zone, size)
                 return Hole(rect: r, radius: radius(part, r))
             }
         }
-        return ZStack {
-            SpotlightShape(holes: holes, progress: spot)
-                .fill(Color.black.opacity(0.76 * spot), style: FillStyle(eoFill: true))
-            SpotlightShape(holes: holes, progress: spot, outlineOnly: true)
-                .stroke(Color.panelText.opacity(0.85 * spot), lineWidth: 2)
-                .shadow(color: .white.opacity(0.5 * spot), radius: 8)
-        }
-        .allowsHitTesting(false)
+    }
+
+    /// Everything but the answer falls to 45 % of its light: the car stays readable.
+    private func shade(_ size: CGSize) -> some View {
+        SpotlightShape(holes: holes(size), progress: spot)
+            .fill(Color.black.opacity(0.55 * spot), style: FillStyle(eoFill: true))
+            .allowsHitTesting(false)
+    }
+
+    private func outline(_ size: CGSize) -> some View {
+        SpotlightShape(holes: holes(size), progress: spot, outlineOnly: true)
+            .stroke(Color.panelText.opacity(0.9 * spot), lineWidth: 2)
+            .shadow(color: .white.opacity(0.55 * spot), radius: 8)
+            .allowsHitTesting(false)
     }
 
     private func target(_ part: ScenePart, _ r: CGRect, mirrored: Bool, touch: @escaping (String) -> Void) -> some View {
@@ -123,6 +134,18 @@ struct SceneView: View {
     }
 
     private func radius(_ part: ScenePart, _ r: CGRect) -> CGFloat { part.corner * min(r.width, r.height) / 2 }
+}
+
+/// Opaque in the middle, fading over the last few percent of each side.
+private struct EdgeFade: View {
+    private func gradient(_ inset: Double, _ start: UnitPoint, _ end: UnitPoint) -> LinearGradient {
+        LinearGradient(stops: [.init(color: .clear, location: 0), .init(color: .black, location: inset),
+                               .init(color: .black, location: 1 - inset), .init(color: .clear, location: 1)],
+                       startPoint: start, endPoint: end)
+    }
+    var body: some View {
+        gradient(0.07, .leading, .trailing).mask { gradient(0.07, .top, .bottom) }
+    }
 }
 
 struct Hole: Equatable, Sendable {

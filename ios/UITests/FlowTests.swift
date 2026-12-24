@@ -55,6 +55,10 @@ final class FlowTests: XCTestCase {
         press(app, "start")
         press(app, "launch")
         XCTAssertTrue(element(app, "scenario-number").waitForExistence(timeout: 10))
+        // A new user who waits is given no hint: nothing about the answer appears by itself.
+        Thread.sleep(forTimeInterval: 6)
+        XCTAssertFalse(element(app, "wrong").exists)
+        XCTAssertFalse(element(app, "verdict").exists)
         finishSession(app)
         XCTAssertTrue(element(app, "score").exists)
         press(app, "home")
@@ -106,6 +110,24 @@ final class FlowTests: XCTestCase {
         press(app, "reset")
         press(app, "Effacer ma progression")
         XCTAssertTrue(app.buttons["launch"].waitForExistence(timeout: 5))
+    }
+
+    /// Layout rules a machine can check: the two ends of the range stay on one line, side by side.
+    func testLayoutAudit() {
+        for size in ["UICTContentSizeCategoryL", "UICTContentSizeCategoryAccessibilityXL"] {
+            let app = launch(["-seed", "mid", "-screen", "hundred", "-still", "-UIPreferredContentSizeCategoryName", size])
+            let from = app.buttons["range-from"], to = app.buttons["range-to"]
+            XCTAssertTrue(from.waitForExistence(timeout: 10))
+            for _ in 0..<12 where !to.isHittable { app.swipeUp() }
+            XCTAssertEqual(from.frame.height, to.frame.height, accuracy: 1, size)
+            XCTAssertEqual(from.frame.midY, to.frame.midY, accuracy: 1, size)
+            // Two digits on one line are wider than they are tall, give or take the padding.
+            for field in [from, to] {
+                XCTAssertLessThan(field.frame.height, 70, "range wraps at \(size)")
+                XCTAssertGreaterThanOrEqual(field.frame.width, field.frame.height, "range wraps at \(size)")
+            }
+            app.terminate()
+        }
     }
 
     /// Apple's own audit of what is on screen. Findings are written to the log for reading.

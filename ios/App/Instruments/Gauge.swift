@@ -81,22 +81,17 @@ private struct Needle: View {
         Canvas { context, size in
             let c = CGPoint(x: size.width / 2, y: size.height / 2)
             let r = size.width / 2
-            // A floating pointer: it stops before the figures and starts again beyond them,
-            // so it never covers one.
-            func band(_ from: CGFloat, _ to: CGFloat) -> Path {
-                func half(_ x: CGFloat) -> CGFloat { r * (0.03 - 0.022 * max(0, x)) }
-                var path = Path()
-                path.move(to: CGPoint(x: c.x + r * from, y: c.y - half(from)))
-                path.addLine(to: CGPoint(x: c.x + r * to, y: c.y - half(to)))
-                path.addLine(to: CGPoint(x: c.x + r * to, y: c.y + half(to)))
-                path.addLine(to: CGPoint(x: c.x + r * from, y: c.y + half(from)))
-                path.closeSubpath()
-                return path
-            }
-            let red = GraphicsContext.Shading.linearGradient(Gradient(colors: [Color(hex: 0xFF6A5E), .lampRed, .bodyRed]),
-                                                            startPoint: CGPoint(x: c.x, y: c.y - r * 0.03), endPoint: CGPoint(x: c.x, y: c.y + r * 0.03))
-            context.fill(band(-0.18, 0.52), with: red)
-            context.fill(band(0.80, 0.91), with: red)
+            // One needle from the hub, ending just short of the figures.
+            var blade = Path()
+            blade.move(to: CGPoint(x: c.x + r * 0.55, y: c.y - r * 0.008))
+            blade.addLine(to: CGPoint(x: c.x + r * 0.55, y: c.y + r * 0.008))
+            blade.addLine(to: CGPoint(x: c.x, y: c.y + r * 0.032))
+            blade.addLine(to: CGPoint(x: c.x - r * 0.18, y: c.y + r * 0.022))
+            blade.addLine(to: CGPoint(x: c.x - r * 0.18, y: c.y - r * 0.022))
+            blade.addLine(to: CGPoint(x: c.x, y: c.y - r * 0.032))
+            blade.closeSubpath()
+            context.fill(blade, with: .linearGradient(Gradient(colors: [Color(hex: 0xFF6A5E), .lampRed, .bodyRed]),
+                                                      startPoint: CGPoint(x: c.x, y: c.y - r * 0.03), endPoint: CGPoint(x: c.x, y: c.y + r * 0.03)))
         }
     }
 }

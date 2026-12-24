@@ -45,6 +45,9 @@ shoot 21-reader-answer mid reader-answer 2.5 -still
 shoot 22-settings mid settings 2.5 -still
 shoot 23-settings-end mid settings-end 6
 shoot 24-sources mid sources 2.5 -still
+# A lit part high on the drawing and several parts at once, to see where the answer panel goes.
+shoot 25-answer-high mid scene-voyants-right 2.5 -still
+shoot 26-answer-several mid scene-arriere-right 2.5 -still
 
 # A gesture on every drawing, before and after the right touch.
 [ -n "$ZONES" ] || exit 0

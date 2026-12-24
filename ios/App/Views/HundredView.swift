@@ -92,26 +92,43 @@ struct HundredView: View {
 
     private var rangePicker: some View {
         ViewThatFits {
-            HStack(spacing: 12) { pickers }
-            VStack(alignment: .leading) { pickers }
+            HStack(spacing: 12) {
+                Text("Ma plage").font(.headline).fixedSize()
+                Spacer(minLength: 0)
+                pickers
+            }
+            VStack(alignment: .leading, spacing: 10) {
+                Text("Ma plage").font(.headline)
+                HStack(spacing: 16) { pickers }
+            }
         }
     }
 
     @ViewBuilder private var pickers: some View {
-        Text("Ma plage").font(.headline)
-        Spacer(minLength: 0)
         picker("de", $from, id: "from")
         picker("à", $to, id: "to")
     }
 
     private func picker(_ word: String, _ value: Binding<Int>, id: String) -> some View {
-        HStack(spacing: 4) {
-            Text(word).foregroundStyle(Color.softText)
-            Picker(word, selection: value) {
-                ForEach(0..<100, id: \.self) { Text(String(format: "%02d", $0)).tag($0) }
+        HStack(spacing: 6) {
+            Text(word).foregroundStyle(Color.softText).fixedSize()
+            Menu {
+                Picker(word, selection: value) {
+                    ForEach(0..<100, id: \.self) { Text(String(format: "%02d", $0)).tag($0) }
+                }
+            } label: {
+                // Two digits, always on one line.
+                Text(String(format: "%02d", value.wrappedValue))
+                    .font(.title3.weight(.semibold).monospacedDigit())
+                    .lineLimit(1)
+                    .fixedSize()
+                    .padding(.horizontal, 14)
+                    .frame(minWidth: 56, minHeight: 44)
+                    .background(Color.surface, in: .rect(cornerRadius: 10, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(Color.hairline))
             }
-            .pickerStyle(.menu)
-            .frame(minHeight: 44)
+            .accessibilityLabel(word == "de" ? "Début de la plage" : "Fin de la plage")
+            .accessibilityValue(String(format: "%02d", value.wrappedValue))
             .accessibilityIdentifier("range-\(id)")
         }
     }

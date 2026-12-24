@@ -92,11 +92,10 @@ public enum Wording {
     /// Typographic apostrophes, whatever the data used.
     public static func tidy(_ text: String) -> String { text.replacingOccurrences(of: "'", with: "\u{2019}") }
 
-    /// "C’est le klaxon", "Ce sont les balais", "Ce sont le coffre, le feu stop et le feu de recul".
-    public static func this(_ names: [String], lead: String = "C") -> String {
-        let plural = names.count > 1 || names.first?.hasPrefix("les ") == true
-        let list = names.count > 1 ? names.dropLast().joined(separator: ", ") + " et " + names[names.count - 1] : names.first ?? ""
+    /// "C’est le klaxon", "Ce sont les balais", "Ça, c’est la jauge".
+    public static func this(_ name: String, lead: String = "C") -> String {
+        let plural = name.hasPrefix("les ")
         let start = lead == "C" ? (plural ? "Ce sont " : "C\u{2019}est ") : (plural ? "Ça, ce sont " : "Ça, c\u{2019}est ")
-        return tidy(start + list + ".")
+        return tidy(start + name + ".")
     }
 }

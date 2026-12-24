@@ -65,36 +65,101 @@ struct TapView: View {
     let item: ExamSession.Item
     let question: Question
     @State private var textHeight: CGFloat = 0
+    @State private var picture = CGRect.zero
+    @State private var panelHeight: CGFloat = 0
+    @State private var pageHeight: CGFloat = 0
 
     private var parts: [ScenePart] { model.library.parts(in: question.scene ?? "") }
     private var targets: [ScenePart] { (question.targets ?? []).compactMap { model.library.parts[$0] } }
 
     var body: some View {
-        Page(top: session.phase, focus: type.isAccessibilitySize && session.phase != .asking ? "feedback" : "top", bar: revealed) { size in
+        GeometryReader { outer in
+            let roomy = outer.size.height >= 640 && !type.isAccessibilitySize
+            // On a large screen the drawing does not move once answered: the answer comes in a panel,
+            // wherever it leaves the lit parts in view.
+            let edge = roomy && revealed ? panelEdge : nil
+            page(roomy: roomy, floating: roomy && revealed && edge != .none)
+                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { pageHeight = $0 }
+                .overlay(alignment: edge == .top ? .top : .bottom) {
+                    if roomy && revealed && edge != .none { panel }
+                }
+                .coordinateSpace(.named("tap"))
+        }
+    }
+
+    private enum PanelEdge { case top, bottom, none }
+
+    private var panelEdge: PanelEdge {
+        guard panelHeight > 0, picture.height > 0 else { return .bottom }
+        let zones = targets.flatMap(\.zones)
+        let highest = picture.minY + (zones.map(\.y).min() ?? 0) * picture.height
+        let lowest = picture.minY + (zones.map { $0.y + $0.height }.max() ?? 1) * picture.height
+        if pageHeight - panelHeight >= lowest + 8 { return .bottom }
+        if panelHeight <= highest - 8 { return .top }
+        return .none
+    }
+
+    private func page(roomy: Bool, floating: Bool) -> some View {
+        Page(top: session.phase, focus: type.isAccessibilitySize && session.phase != .asking ? "feedback" : "top", bar: revealed && !floating) { size in
             // On a short screen the answered question makes room for the answer and the drawing.
-            let short = revealed && size.height < 600 && !type.isAccessibilitySize
+            let short = revealed && !roomy && size.height < 600 && !type.isAccessibilitySize
             VStack(alignment: .leading, spacing: short ? 8 : 12) {
                 if !short {
                     Caption(theme: question.theme, retry: item.isRetry)
                     Ask(text: item.text(question))
                 }
-                feedback.id("feedback")
-                if revealed {
-                    Text("Dans ta voiture, l’emplacement peut varier.")
-                        .font(.footnote)
-                        .foregroundStyle(Color.softText)
+                if floating {
+                    // Holds the place of the hint, so that nothing moves.
+                    hint.hidden()
+                } else {
+                    feedback.id("feedback")
+                    if revealed { variation }
                 }
             }
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { textHeight = $0 }
             // As large as the screen allows with everything in view. With very large text, full width.
             SceneView(parts: parts, scene: question.scene ?? "", lit: revealed ? targets : [], wrong: wrong, still: model.still, touch: revealed ? nil : { touch($0) })
                 .frame(height: type.isAccessibilitySize ? size.width * 1.25
-                       : min(size.width * 1.25, max(220, size.height - textHeight - (revealed ? 40 : 44))))
+                       : min(size.width * 1.25, max(220, size.height - textHeight - (revealed && !floating ? 40 : 44))))
                 .frame(maxWidth: .infinity)
+                .onGeometryChange(for: CGRect.self) { $0.frame(in: .named("tap")) } action: { picture = $0 }
                 .padding(.horizontal, -20)
         } actions: {
-            if revealed { NextButton(session: session) }
+            if revealed && !floating { NextButton(session: session) }
         }
+    }
+
+    private var panel: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            feedback
+            variation
+            NextButton(session: session)
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color.surface.opacity(0.97), in: .rect(cornerRadius: 20, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(Color.hairline))
+        .shadow(color: .black.opacity(0.5), radius: 16, y: 6)
+        .padding(.horizontal, 10)
+        .padding(.vertical, 6)
+        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { panelHeight = $0 }
+    }
+
+    private var variation: some View {
+        Text("Dans ta voiture, l’emplacement peut varier.")
+            .font(.footnote)
+            .foregroundStyle(Color.softText)
+    }
+
+    private var hint: some View {
+        Text(item.isRetry ? "Touche la pièce. C’est pour t’entraîner." : "Touche la pièce. Le premier essai compte.")
+            .font(.subheadline)
+            .foregroundStyle(Color.softText)
+    }
+
+    /// Several different parts can be right: the official answer says it better than a list of names.
+    private var naming: String {
+        targets.count > 1 ? "C’est là. \(question.answer)" : Wording.this(targets.first?.name ?? "")
     }
 
     private var revealed: Bool { if case .revealed = session.phase { true } else { false } }
@@ -112,7 +177,7 @@ struct TapView: View {
         case .secondTry(let id):
             if let part = model.library.parts[id] {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(Wording.this([part.name], lead: "Ça")).font(.headline)
+                    Text(Wording.this(part.name, lead: "Ça")).font(.headline)
                     Text("\(Wording.tidy(part.role)) Essaie encore une fois.").foregroundStyle(Color.softText)
                 }
                 .accessibilityElement(children: .combine)
@@ -121,14 +186,12 @@ struct TapView: View {
         case .revealed(let outcome):
             VStack(alignment: .leading, spacing: 6) {
                 Verdict(title: outcome.point ? "Oui, un point" : outcome.found ? "Trouvé, sans le point" : "C’était ici", point: outcome.point)
-                Text(Wording.this(targets.map(\.name))).font(.headline)
+                Text(naming).font(.headline)
                 Text(question.why).foregroundStyle(Color.softText)
                 if let note = question.note { Text(note).font(.footnote).foregroundStyle(Color.softText) }
             }
         default:
-            Text(item.isRetry ? "Touche la pièce. C’est pour t’entraîner." : "Touche la pièce. Le premier essai compte.")
-                .font(.subheadline)
-                .foregroundStyle(Color.softText)
+            hint
         }
     }
 
@@ -136,8 +199,8 @@ struct TapView: View {
         let phase = model.act { s, q in s.tap(id, on: q) }
         if case .revealed(let outcome) = phase, outcome.found { Haptics.hit() } else { Haptics.miss() }
         if let phase, let part = model.library.parts[id] {
-            let spoken: String = if case .secondTry = phase { "\(Wording.this([part.name], lead: "Ça")) Essaie encore une fois." }
-                else { Wording.this(targets.map(\.name)) }
+            let spoken: String = if case .secondTry = phase { "\(Wording.this(part.name, lead: "Ça")) Essaie encore une fois." }
+                else { naming }
             AccessibilityNotification.Announcement(spoken).post()
         }
     }
