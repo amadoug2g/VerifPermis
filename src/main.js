@@ -11,7 +11,7 @@ import { QuestionCard }  from './components/QuestionCard.js'
 import { ReviewCard }    from './components/ReviewCard.js'
 import { ScoreBoard }    from './components/ScoreBoard.js'
 import { HistoryPanel }  from './components/HistoryPanel.js'
-import { storage }       from './utils/storage.js'
+import { storage, resumable } from './utils/storage.js'
 import { SCENARIOS }     from './data/scenarios.js'
 
 // ─── Éléments DOM ─────────────────────────────────────────────────────
@@ -49,7 +49,18 @@ const historyPanel = new HistoryPanel({
   container: document.getElementById('screen-history'),
   storage,
   onBack: () => show('home'),
+  openIds: SCENARIOS.map(s => s.id),
 })
+
+// The build may hold a few examples only (see site.config.mjs).
+const DEMO = SCENARIOS.length < 100
+if (DEMO) {
+  const note = document.getElementById('demo-note')
+  note.textContent = `Ici, tu essaies ${SCENARIOS.length} scénarios d’exemple. Les 100 arrivent dans l’app iPhone.`
+  note.classList.remove('hidden')
+  document.getElementById('review-range').classList.add('hidden')
+  document.getElementById('review-sub').textContent = `Les questions des ${SCENARIOS.length} exemples (${SCENARIOS.map(s => s.id).join(', ')}) s’affichent une par une.`
+}
 
 // ─── Stepper (mobile navigation) ────────────────────────────────────────────
 
@@ -140,11 +151,15 @@ document.getElementById('btn-history')?.addEventListener('click', () => {
 // ─── WIP banner ──────────────────────────────────────────────────────
 
 function checkWIP() {
-  const wip = storage.getWIP()
-  if (!wip) return
-  if (Date.now() - wip.startedAt > 24 * 60 * 60 * 1000) { storage.clearWIP(); return }
+  const stored = storage.getWIP()
+  if (!stored) return
+  const wip = resumable(stored, SCENARIOS)
+  if (!wip) {
+    // Stale or empty: forget it. A closed scenario is only left alone.
+    if (SCENARIOS.some(s => s.id === stored.scenarioId)) storage.clearWIP()
+    return
+  }
   const answered = wip.scores.filter(s => s !== null).length
-  if (answered === 0) { storage.clearWIP(); return }
 
   const banner = document.getElementById('wip-banner')
   const label  = document.getElementById('wip-label')
@@ -259,7 +274,7 @@ document.getElementById('btn-start-review')?.addEventListener('click', () => {
   const from = Math.max(1,   parseInt(document.getElementById('review-from').value) || 1)
   const to   = Math.min(100, parseInt(document.getElementById('review-to').value)   || 100)
 
-  const filtered = SCENARIOS.filter(s => +s.id >= from && +s.id <= to)
+  const filtered = DEMO ? SCENARIOS : SCENARIOS.filter(s => +s.id >= from && +s.id <= to)
   if (!filtered.length) return
 
   const questions = []

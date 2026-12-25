@@ -198,6 +198,16 @@ export const storage = {
   },
 }
 
+/**
+ * The interrupted session to offer, or null. A scenario the site no longer offers is
+ * not resumed, and stays stored as it is.
+ */
+export function resumable(wip, scenarios, now = Date.now()) {
+  if (!wip || !scenarios.some(s => s.id === wip.scenarioId)) return null
+  const fresh = now - wip.startedAt <= 24 * 60 * 60 * 1000
+  return fresh && wip.scores?.some(s => s !== null) ? wip : null
+}
+
 // ─── Valeurs par défaut d'une entrée SRS ─────────────────────────────────
 
 /** Exporté pour les tests et comme référence de type. */

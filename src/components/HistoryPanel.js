@@ -16,7 +16,8 @@ function pct(rate) {
 }
 
 export class HistoryPanel {
-  constructor({ container, storage, onBack }) {
+  constructor({ container, storage, onBack, openIds = null }) {
+    this.openIds   = openIds
     this.container = container
     this.storage   = storage
     this.onBack    = onBack
@@ -116,7 +117,7 @@ export class HistoryPanel {
     return `
       <div class="hp-entry">
         <div class="hp-entry-left">
-          <span class="hp-entry-id">Scén. ${e.scenarioId}</span>
+          <span class="hp-entry-id">Scén. ${e.scenarioId}${this.openIds && !this.openIds.includes(e.scenarioId) ? ' · pas dans les exemples' : ''}</span>
           <span class="hp-entry-date">${formatDate(e.ts)}</span>
         </div>
         <div class="hp-entry-right">

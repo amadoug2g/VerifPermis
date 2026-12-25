@@ -2,6 +2,7 @@
 // to the new trainer, /trois-points/ goes to the new landing page. Only CI on main runs this.
 import { mkdir, readFile, rm, writeFile, cp } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+import { PRODUCT_NAME } from '../site.config.mjs';
 
 const at = (p) => fileURLToPath(new URL(`../${p}`, import.meta.url));
 const TARGET = (process.env.NEW_ADDRESS || 'https://troispoints.pages.dev/').replace(/\/?$/, '/');
@@ -17,7 +18,7 @@ const page = `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Trois points a changé d’adresse</title>
+<title>${PRODUCT_NAME} a changé d’adresse</title>
 <link rel="canonical" href="${TARGET}entrainement/">
 <style>body{font:16px/1.5 -apple-system,sans-serif;max-width:480px;margin:0 auto;padding:48px 20px;text-align:center;background:#0d0f18;color:#e6e9f8}a,button{color:#a5b4fc;font:inherit}button{background:none;border:1px solid #353c5e;border-radius:8px;padding:8px 14px;cursor:pointer}</style>
 </head>

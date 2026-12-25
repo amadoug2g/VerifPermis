@@ -8,6 +8,7 @@ import { resolve, dirname, sep } from 'path'
 import { fileURLToPath } from 'url'
 import { describe, it, expect } from 'vitest'
 import { BASE_URL } from '../landing/base.mjs'
+import { PRODUCT_NAME, TAGLINE, OPEN_SCENARIOS, isOpen } from '../site.config.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../public/trois-points')
 const page = resolve(root, 'index.html')
@@ -23,14 +24,14 @@ const localFiles = () => {
   }
   for (const [, value] of markup.matchAll(/url\(\s*['"]?([^'")]+)/g)) refs.push(value)
   // "/" is the trainer, "#..." stays in the page, "data:" and "https:" are not local files.
-  return [...new Set(refs.filter(r => r && r !== '/' && !/^(#|%23|data:|https?:)/.test(r)))]
+  return [...new Set(refs.filter(r => r && !['/', '/confidentialite', '/aide'].includes(r) && !/^(#|%23|data:|https?:)/.test(r)))]
 }
 
 const isFile = (path) => existsSync(path) && statSync(path).isFile()
 
 describe('published landing page', () => {
   it('exists', () => {
-    expect(html).toContain('<title>Trois points</title>')
+    expect(html).toContain(`<title>${PRODUCT_NAME}</title>`)
   })
 
   it('only references local files that exist, with relative paths', () => {
@@ -51,14 +52,34 @@ describe('published landing page', () => {
   })
 
   it('opens on the headline', () => {
-    expect(markup).toContain('<h1 id="h1">Deux chiffres, trois points.</h1>')
+    expect(markup).toContain(`<h1 id="h1">${TAGLINE}</h1>`)
   })
 
   it('says twice only that the app is not out', () => {
     const text = markup.replace(/<meta[^>]*>|<style>[\s\S]*?<\/style>/g, '')
-    expect(text.match(/Bientôt sur iPhone/g)).toHaveLength(1)
+    const top = OPEN_SCENARIOS === 'all' ? /Bientôt sur iPhone/g : /Les 100 arrivent dans l’app iPhone/g
+    expect(text.match(top)).toHaveLength(1)
     expect(text.match(/pas encore dans l’App(\s|&nbsp;)+Store/g)).toHaveLength(1)
     expect(text).not.toMatch(/pas encore sortie|avant sa sortie/)
+  })
+
+  // Fails when site.config.mjs changed and "npm run build:landing" was not run.
+  it('was built with the scenarios the site offers, and holds no other', () => {
+    const playable = JSON.parse(html.match(/"playable":(\[[^\]]*\])/)[1])
+    if (OPEN_SCENARIOS === 'all') return expect(playable.length).toBeGreaterThan(3)
+    expect(playable.sort()).toEqual([...OPEN_SCENARIOS].sort())
+    const content = JSON.parse(readFileSync(resolve(root, '../../content/content.json'), 'utf-8'))
+    const open = new Set(content.scenarios.filter(s => isOpen(s.number)).flatMap(s => s.questions))
+    const plain = html.replace(/\u00a0/g, ' ')
+    const leaked = Object.values(content.questions)
+      .filter(q => !open.has(q.id) && !Object.values(content.questions).some(o => open.has(o.id) && o.ask === q.ask))
+      .filter(q => plain.includes(q.ask))
+    expect(leaked.map(q => q.id)).toEqual([])
+  })
+
+  it('links to the privacy and help pages', () => {
+    expect(markup).toContain('href="/confidentialite"')
+    expect(markup).toContain('href="/aide"')
   })
 
   it('links to the trainer', () => {

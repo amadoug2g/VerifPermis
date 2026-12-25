@@ -1,7 +1,9 @@
 import { defineConfig } from 'vite'
+import { openScenarios } from './scripts/open-scenarios.mjs'
 
 export default defineConfig({
   base: '/',
+  plugins: [openScenarios()],
   build: {
     outDir: 'dist',
     emptyOutDir: true,

@@ -12,33 +12,23 @@
   const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 
   /* ---------- contact ---------- */
-  const car = $('car'), key = $('key'), keyLabel = $('keylabel'), needles = $$('.needle'), lampsBox = car.querySelector('.lamps');
+  const car = $('car'), key = $('key'), needles = $$('.needle'), lampsBox = car.querySelector('.lamps');
   const lamps = $$('.lamp'), drums = $$('.drum'), hint = $('hint'), more = $('more');
   let timers = [], on = true, tries = 0;
   const later = (ms, fn) => timers.push(setTimeout(fn, ms));
   const setDrums = (digits) => drums.forEach((d, i) => d.style.setProperty('--d', digits[i]));
   const finalDigits = drums.map((d) => +d.dataset.v);
 
-  const resetQuestion = () => {
-    tries = 0;
-    lampsBox.classList.remove('solved');
-    lamps.forEach((l) => l.classList.remove('right', 'wrong', 'out'));
-    hint.className = 'hint js-only';
-    hint.textContent = 'Touche le bon voyant, juste au-dessus.';
-    more.hidden = true;
-  };
   const sleep = () => {
     timers.forEach(clearTimeout); timers = []; on = false;
-    resetQuestion();
+    // What was already answered stays: turning the key must not move anything.
     car.classList.add('off'); car.classList.remove('test');
     needles.forEach((n) => n.classList.remove('sweep'));
     setDrums([0, 4, 8, 2, 0, 0]);
-    keyLabel.textContent = 'Tourner la clé';
   };
   const wake = () => {
     if (on) return;
     timers.forEach(clearTimeout); timers = []; on = true;
-    keyLabel.textContent = 'Couper le contact';
     car.classList.remove('off');
     if (still) { setDrums(finalDigits); return; }
     car.classList.add('test');
@@ -58,7 +48,7 @@
   if (!still) {
     sleep();
     later(2600, wake);
-  } else keyLabel.textContent = 'Couper le contact';
+  }
 
   lamps.forEach((lamp) => lamp.addEventListener('click', () => {
     if (!on || car.classList.contains('test') || lampsBox.classList.contains('solved')) return;
@@ -90,7 +80,20 @@
     bulbs[i].className = state;
     bulbs[i].querySelector('em').textContent = { on: 'point gagné', miss: 'point manqué', now: 'en cours', '': 'à jouer' }[state];
   };
-  const show = (...nodes) => { steps.replaceChildren(el('div', { className: 'step' }, ...nodes)); };
+  // Within a scenario the block only grows: a shorter step does not pull the page up under the finger.
+  const show = (...nodes) => {
+    steps.style.minHeight = steps.offsetHeight + 'px';
+    steps.replaceChildren(el('div', { className: 'step' }, ...nodes));
+  };
+  addEventListener('resize', () => { steps.style.minHeight = ''; });
+  // Lays an unseen copy of a later state under the step: the block is as tall as the taller one.
+  const reserve = (...nodes) => {
+    const ghost = el('div', { className: 'step ghost-step' }, ...nodes);
+    ghost.inert = true;
+    ghost.setAttribute('aria-hidden', 'true');
+    steps.append(ghost);
+  };
+  const gestureDone = () => [...heading('Le geste', gesture.ask), el('p', { className: 'why-line' }, gesture.why), button('Question suivante', 'primary', () => askRecall(1))];
   const heading = (kind, ask) => [el('p', { className: 'kind' }, kind), el('h3', { tabIndex: -1 }, ask)];
   const focusHeading = () => steps.querySelector('h3, .score')?.focus({ preventScroll: true });
   const button = (label, cls, fn) => el('button', { type: 'button', className: cls, onclick: fn }, label);
@@ -101,7 +104,10 @@
     bulbs.forEach((_, i) => lampState(i, i ? '' : 'now'));
     zones.forEach((z) => { z.disabled = false; z.classList.remove('right', 'wrong'); });
     say.textContent = '';
+    steps.replaceChildren();
+    steps.style.minHeight = '';
     show(...heading('Le geste', gesture.ask), el('p', { className: 'how' }, 'Touche la bonne pièce sur le dessin.'));
+    reserve(...gestureDone());
   };
   const touch = (zone) => {
     if (at !== 0 || zone.disabled) return;
@@ -117,13 +123,13 @@
     zones.forEach((z) => { z.disabled = true; });
     if (right && firstTry) { score++; lampState(0, 'on'); say.textContent = 'Bonne pièce. Un point.'; }
     else { lampState(0, 'miss'); say.textContent = (right ? 'Trouvé, au deuxième essai.' : 'La bonne pièce est en vert.') + ' Pas de point cette fois.'; }
-    show(...heading('Le geste', gesture.ask), el('p', { className: 'why-line' }, gesture.why), button('Question suivante', 'primary', () => askRecall(1)));
+    show(...gestureDone());
     follow(steps.querySelector('button'));
   };
   // Puts one scenario on the table: its drawing, its zones, its three questions.
   const load = (n) => {
     number = n;
-    const [g, ...r] = DATA.scenarios[DATA.numbers.indexOf(n)].map((id) => DATA.bank[id]);
+    const [g, ...r] = DATA.scenarios[DATA.numbers.indexOf(n)].map((i) => DATA.bank[i]);
     gesture = g; recalls = r;
     const scene = DATA.scenes[g.scene], image = stage.querySelector('img');
     if (stage.dataset.scene !== g.scene) {
@@ -248,43 +254,34 @@
     addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; if (morph.length) rest(); } });
   } else $('turnagain').hidden = true;
 
-  /* ---------- the app screens, sideways on narrow screens ---------- */
-  const scroller = (rail, prev, next, moved = () => {}) => {
-    const items = $$(':scope > li', rail);
-    const max = () => rail.scrollWidth - rail.clientWidth;
-    const left = (i) => Math.min(items[i].offsetLeft - items[0].offsetLeft, max());
-    const current = () => (rail.scrollLeft > max() - 8 ? items.length - 1 : items.reduce((best, _, i) => (Math.abs(left(i) - rail.scrollLeft) < Math.abs(left(best) - rail.scrollLeft) ? i : best), 0));
-    let aim = 0, settle = 0;
-    const sync = () => { prev.disabled = rail.scrollLeft < 8; next.disabled = rail.scrollLeft > max() - 8; moved(aim, items.length); };
-    const go = (i) => {
-      aim = Math.max(0, Math.min(items.length - 1, i));
-      rail.scrollTo({ left: left(aim), behavior: still ? 'auto' : 'smooth' });
-    };
-    rail.style.position = 'relative';
-    rail.addEventListener('scroll', () => { clearTimeout(settle); settle = setTimeout(() => { aim = current(); sync(); }, 120); }, { passive: true });
-    prev.addEventListener('click', () => go(aim - 1));
-    next.addEventListener('click', () => go(aim + 1));
-    rail.addEventListener('keydown', (e) => {
-      const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
-      if (step && max() > 0) { e.preventDefault(); go(aim + step); }
-    });
-    sync();
-    return sync;
-  };
+  /* ---------- the app screens, one at a time ---------- */
   const screens = $('screens');
   if (screens) {
-    const sync = scroller(screens, $('sprev'), $('snext'), (i, n) => { $('scount').textContent = (i + 1) + ' sur ' + n; });
-    // Wide screens show all of them at once: nothing to scroll, so nothing to focus or press.
-    const label = screens.getAttribute('aria-label');
-    const fit = () => {
-      const wide = screens.scrollWidth <= screens.clientWidth + 1;
-      $('shotsnav').hidden = wide;
-      if (wide) { screens.removeAttribute('tabindex'); screens.setAttribute('aria-label', label.split(',')[0]); }
-      else { screens.tabIndex = 0; screens.setAttribute('aria-label', label); }
+    const items = $$(':scope > li', screens), prev = $('sprev'), next = $('snext');
+    // where each slide rests; the gap keeps its neighbours out even when widths are fractions
+    const at = (i) => items[i].offsetLeft - items[0].offsetLeft;
+    const current = () => items.reduce((best, _, i) => (Math.abs(at(i) - screens.scrollLeft) < Math.abs(at(best) - screens.scrollLeft) ? i : best), 0);
+    let aim = 0, settle = 0;
+    const sync = () => {
+      prev.disabled = aim === 0;
+      next.disabled = aim === items.length - 1;
+      $('scount').textContent = (aim + 1) + ' sur ' + items.length;
+    };
+    const go = (i, smooth = !still) => {
+      aim = Math.max(0, Math.min(items.length - 1, i));
+      screens.scrollTo({ left: at(aim), behavior: smooth ? 'smooth' : 'instant' });
       sync();
     };
-    addEventListener('resize', fit);
-    fit();
+    // After a swipe, follow what is on screen.
+    screens.addEventListener('scroll', () => { clearTimeout(settle); settle = setTimeout(() => { aim = current(); sync(); }, 120); }, { passive: true });
+    prev.addEventListener('click', () => go(aim - 1));
+    next.addEventListener('click', () => go(aim + 1));
+    screens.addEventListener('keydown', (e) => {
+      const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+      if (step) { e.preventDefault(); go(aim + step); }
+    });
+    addEventListener('resize', () => go(aim, false));
+    sync();
   }
 
   /* ---------- the hundred ---------- */
@@ -342,7 +339,7 @@
   });
   $('share').addEventListener('click', async () => {
     const url = location.href.split('#')[0], out = $('shared'), box = $('link');
-    const data = { title: 'Trois points', text: 'Pour les vérifications du permis :', url };
+    const data = { title: DATA.name, text: 'Pour les vérifications du permis :', url };
     if (navigator.share) {
       try { await navigator.share(data); return; } catch (e) { if (e.name === 'AbortError') return; }
     }

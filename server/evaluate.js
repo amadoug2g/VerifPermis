@@ -8,6 +8,7 @@
  */
 import { SCENARIOS } from '../src/data/scenarios.js'
 import { GRADING_CONTEXT } from './grading-context.js'
+import { OPEN_SCENARIOS, isOpen } from '../site.config.mjs'
 
 export const MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast'
 export const MAX_ANSWER = 600
@@ -25,6 +26,13 @@ for (const s of SCENARIOS) {
     })
   }
 }
+
+/** The questions the site offers: the others exist, but are not graded. */
+export function openKeys(setting = OPEN_SCENARIOS) {
+  return new Set(SCENARIOS.filter(s => isOpen(s.id, setting))
+    .flatMap(s => [1, 2, 3].map(n => `${s[`q${n}`]}\u0000${s[`a${n}`]}`)))
+}
+const OPEN_KEYS = openKeys()
 
 export const CORRECT_COMMENT = 'Oui, c’est ça.'
 
@@ -157,7 +165,7 @@ async function checkLimit(request, env) {
   }
 }
 
-export async function handleEvaluate(request, env) {
+export async function handleEvaluate(request, env, open = OPEN_KEYS) {
   const origin = request.headers.get('origin')
   if (origin !== new URL(request.url).origin) return fail(403, 'origin')
   if (request.method === 'OPTIONS') return reply(204, null, { Allow: 'POST, OPTIONS' })
@@ -175,7 +183,7 @@ export async function handleEvaluate(request, env) {
   if (!answer) return fail(400, 'invalid')
   if (answer.length > MAX_ANSWER) return fail(413, 'too_long')
   const known = KNOWN.get(`${question}\u0000${officialAnswer}`)
-  if (!known) return fail(400, 'unknown_question')
+  if (!known || !open.has(`${question}\u0000${officialAnswer}`)) return fail(400, 'unknown_question')
 
   const limit = await checkLimit(request, env)
   if (!limit.ok) return fail(429, limit.scope === 'day' ? 'rate_day' : 'rate_minute')

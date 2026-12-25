@@ -40,6 +40,8 @@ export class Odometer {
   }
 
   _render() {
+    // The counter starts on a scenario the build really holds.
+    const first = (SCENARIOS.find(s => s.id === '26') ?? SCENARIOS[0]).id
     this.container.innerHTML = `
       <div class="odo-card">
         <p class="odo-label">Le compteur de la voiture d'examen</p>
@@ -50,11 +52,11 @@ export class Odometer {
           <span class="odo-digit" id="od2">2</span>
           <span class="odo-digit" id="od3">7</span>
           <span class="odo-sep">·</span>
-          <span class="odo-digit active" id="od4">2</span>
-          <span class="odo-digit active" id="od5">6</span>
+          <span class="odo-digit active" id="od4">${first[0]}</span>
+          <span class="odo-digit active" id="od5">${first[1]}</span>
         </div>
         <div class="odo-caption-row">
-          <p class="odo-caption">Scénario sélectionné : <strong id="odo-result">26</strong></p>
+          <p class="odo-caption">Scénario sélectionné : <strong id="odo-result">${first}</strong></p>
           <span id="odo-status-badge" class="odo-status-badge srs-new">Nouveau</span>
         </div>
         <button id="btn-roll" class="qbtn qbtn-ai" style="font-size:.95rem;padding:12px 28px;gap:10px;">
@@ -65,8 +67,7 @@ export class Odometer {
       </div>
     `
     this.container.querySelector('#btn-roll').addEventListener('click', () => this.roll())
-    // Afficher le statut réel du scénario par défaut (26)
-    this._updateStatusBadge(26)
+    this._updateStatusBadge(first)
   }
 
   roll() {

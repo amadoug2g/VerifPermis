@@ -5,6 +5,7 @@ import { createRequire } from 'node:module';
 import { readFile, writeFile, mkdir, rm, readdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { BASE_URL } from './base.mjs';
+import { PRODUCT_NAME, TAGLINE, OPEN_SCENARIOS, isOpen } from '../site.config.mjs';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
@@ -96,15 +97,18 @@ const img = (id, alt, sizes) => `<img src="img/${id}-600.webp" srcset="img/${id}
 /* ---------- the playable scenarios: 12 first, then others with a gesture, two memory questions and no note ---------- */
 const playable = content.scenarios.filter((s) => {
   const [a, b, c] = s.questions.map(q);
-  return a.kind === 'tap' && b.kind === 'recall' && c.kind === 'recall' && ![a, b, c].some((x) => x.note);
+  return isOpen(s.number) && a.kind === 'tap' && b.kind === 'recall' && c.kind === 'recall' && ![a, b, c].some((x) => x.note);
 }).map((s) => s.number);
 const FIRST = '12';
-if (!playable.includes(FIRST)) throw new Error('scenario ' + FIRST + ' is not playable any more');
+// The page's own examples: the hero asks scenario 15, the full example is 12.
+for (const n of [FIRST, '15']) if (!playable.includes(n)) throw new Error('scenario ' + n + ' must be open and playable');
+// The page holds the text of the open scenarios only; elsewhere questions are just numbers.
+const ids = [...new Set(content.scenarios.flatMap((s) => s.questions))];
 const rule = (x) => (x.need ? `Il en faut ${['zéro', 'un', 'deux', 'trois', 'quatre'][x.need]} pour le point.` : x.points.length === 1 ? 'Un seul point attendu.' : x.points.every((p) => p.required) ? 'Il faut tout dire pour le point.' : 'Pour le point, il faut dire tout ce qui est obligatoire.');
 const bank = {};
 for (const n of playable) for (const id of scenario(n)) {
   const x = q(id);
-  bank[id] = x.kind === 'tap'
+  bank[ids.indexOf(id)] = x.kind === 'tap'
     ? { ask: typo(x.ask), why: typo(x.why), scene: x.scene, targets: x.targets }
     : { ask: typo(x.ask), why: typo(x.why), points: x.points.map((p) => ({ text: typo(p.text), required: p.required })), need: x.need, rule: rule(x) };
 }
@@ -168,9 +172,30 @@ if (shots.length) {
 const hero = q(scenario('15')[0]);
 const data = {
   hero: { target: hero.targets[0], why: typo(hero.why) },
-  names, scenarios, playable, bank, scenes, first: FIRST, numbers: content.scenarios.map((s) => s.number),
+  names, name: PRODUCT_NAME, scenarios: scenarios.map((s) => s.map((id) => ids.indexOf(id))), playable, bank, scenes, first: FIRST, numbers: content.scenarios.map((s) => s.number),
+};
+// What the page promises depends on how much the site offers.
+const demo = OPEN_SCENARIOS !== 'all', n = demo ? OPEN_SCENARIOS.length : 100;
+const copy = demo ? {
+  end: 'L’app te fera voir les 100 avant.',
+  offer: `Essaie ici ${n} scénarios d’exemple. Les 100 arrivent dans l’app iPhone.`,
+  anywhere: `${n} scénarios d’exemple, dans ton navigateur, sur Android aussi.`,
+  search: `${PRODUCT_NAME}, pour les questions orales du permis B. Tu tournes la clé, tu essaies ${n} scénarios d’exemple et tu vois comment l’app iPhone t’apprend les 100.`,
+  description: `Au permis B, les deux derniers chiffres du compteur choisissent tes trois questions. Essaie ${n} scénarios d’exemple dans ton navigateur.`,
+  ogdescription: `${TAGLINE} ${n} scénarios à essayer ici, les 100 dans l’app iPhone.`,
+  card: `${n} scénarios à essayer ici.<br>Les 100 arrivent sur iPhone.`,
+} : {
+  end: 'Aucun ne te surprendra.',
+  offer: 'Entraîne-toi gratuitement. Bientôt sur iPhone.',
+  anywhere: 'Dans ton navigateur, sur Android aussi.',
+  search: `${PRODUCT_NAME}, pour s’entraîner gratuitement aux questions orales du permis B. Tu tournes la clé, tu joues un vrai scénario et tu vois comment apprendre les 100 avant l’examen.`,
+  description: 'Au permis B, les deux derniers chiffres du compteur choisissent tes trois questions. Entraîne-toi gratuitement dans ton navigateur.',
+  ogdescription: `${TAGLINE} Les questions orales du permis B, gratuitement, dans ton navigateur.`,
+  card: 'Les questions orales du permis B,<br>gratuitement, dans ton navigateur.',
 };
 const fill = {
+  name: esc(PRODUCT_NAME), tagline: esc(TAGLINE), end: copy.end, offer: copy.offer, anywhere: copy.anywhere,
+  search: esc(copy.search), description: esc(copy.description), ogdescription: esc(copy.ogdescription),
   'face:speed': gauges.speed.face, 'figures:speed': gauges.speed.figures, 'face:revs': gauges.revs.face, 'figures:revs': gauges.revs.figures, lamps, odo, stage, steps, field, appshots, base: BASE_URL,
   sure: count(2), detail: count(0) ? `${count(1)} entamés, ${count(0)} pas encore vus.` : `Les ${count(1)} autres sont entamés.`,
   rear: img('arriere', 'La voiture vue de dos, feux allumés, dans la nuit.', '(max-width: 700px) 110vw, 860px'),
@@ -196,7 +221,7 @@ await og.setContent(`<!DOCTYPE html><meta charset="utf-8"><link rel="stylesheet"
 img{position:absolute;right:-70px;top:-135px;width:680px;-webkit-mask-image:radial-gradient(60% 50% at 50% 56%,#000 62%,transparent)}
 div{position:absolute;left:72px;top:72px;width:560px}p{margin:0}h1{font-size:88px;margin:56px 0 24px;letter-spacing:-2px;line-height:1}
 .s{font-size:30px;line-height:1.4;color:#A9B0BA}.l{display:flex;gap:28px;filter:drop-shadow(0 0 8px #FF453A99)}</style>
-<img src="${rearUrl}"><div><p class="l">${ogLamps}</p><h1>Trois points</h1><p class="s">Deux chiffres, trois points.<br>Les questions orales du permis B,<br>gratuitement, dans ton navigateur.</p></div>`, { waitUntil: 'load' });
+<img src="${rearUrl}"><div><p class="l">${ogLamps}</p><h1>${esc(PRODUCT_NAME)}</h1><p class="s">${esc(TAGLINE)}<br>${copy.card}</p></div>`, { waitUntil: 'load' });
 await og.evaluate(() => Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 4000))]));
 await og.screenshot({ path: here('dist/og.jpg'), type: 'jpeg', quality: 88 });
 await browser.close();

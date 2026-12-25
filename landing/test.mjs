@@ -7,6 +7,8 @@ import { fileURLToPath } from 'node:url';
 import { extname } from 'node:path';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
+const { OPEN_SCENARIOS, PRODUCT_NAME, TAGLINE } = await import('../site.config.mjs');
+const demo = OPEN_SCENARIOS !== 'all';
 const root = fileURLToPath(new URL('dist', import.meta.url));
 const shots = process.argv[2];
 const types = { '.html': 'text/html; charset=utf-8', '.webp': 'image/webp', '.jpg': 'image/jpeg' };
@@ -44,6 +46,13 @@ const smallTargets = (page) => page.evaluate(() => [...document.querySelectorAll
   .filter((n) => { const r = n.getBoundingClientRect(); return r.width && !n.matches('input[type=checkbox]') && (r.width < 43.5 || r.height < 43.5); })
   .map((n) => `${n.tagName}.${n.className}#${n.id} ${n.dataset.id || ''} ${Math.round(n.getBoundingClientRect().width)}x${Math.round(n.getBoundingClientRect().height)}`));
 
+async function slides(width) {
+  const t = await open(width);
+  await appScreens(t.page, width);
+  await t.context.close();
+  return `${width}px one screen at a time`;
+}
+
 // The smallest common phone: the question itself still shows without scrolling.
 async function shortPhone() {
   const t = await open(360, { viewport: { width: 360, height: 740 } });
@@ -57,7 +66,8 @@ async function shortPhone() {
 // The headline is the largest title, and the first question is on the first screen.
 async function headline(page, height) {
   const sizes = await page.evaluate(() => ({ h1: parseFloat(getComputedStyle(document.querySelector('h1')).fontSize), others: [...document.querySelectorAll('h2, h3')].map((n) => parseFloat(getComputedStyle(n).fontSize)) }));
-  assert.equal(await page.textContent('h1'), 'Deux chiffres, trois points.');
+  assert.equal(await page.textContent('h1'), TAGLINE);
+  assert.equal(await page.title(), PRODUCT_NAME);
   assert.ok(sizes.others.every((v) => v < sizes.h1), `h1 ${sizes.h1}px, others up to ${Math.max(...sizes.others)}px`);
   const q = await page.locator('.official').boundingBox();
   assert.ok(q.y + q.height <= height, `first question ends at ${q.y + q.height} of ${height}`);
@@ -121,7 +131,7 @@ async function turning(page) {
   await settled();
 }
 
-// The app screenshots: all there, honest text, true proportions, and reachable without a mouse.
+// The app screenshots: one at a time at every width, honest text, true proportions.
 async function appScreens(page, width) {
   const list = page.locator('#screens');
   assert.equal(await list.locator('img').count(), 5);
@@ -130,44 +140,108 @@ async function appScreens(page, width) {
   assert.ok(alts.every((a) => a.length > 50 && !a.startsWith('Capture')), alts.join(' | '));
   assert.ok(await list.locator('img').evaluateAll((all) => all.every((i) => i.loading === 'lazy')));
   await list.scrollIntoViewIfNeeded();
-  const state = () => list.evaluate((n) => ({ over: n.scrollWidth - n.clientWidth, left: n.scrollLeft, tab: n.tabIndex }));
-  if (width >= 1100) {
-    assert.ok((await state()).over <= 1, 'all five fit');
-    assert.equal((await state()).tab, -1);
-    assert.equal(await page.locator('#shotsnav').isVisible(), false);
-  } else {
-    assert.ok((await state()).over > 100 && (await state()).tab === 0);
-    const second = await list.locator('li').nth(1).boundingBox();
-    assert.ok(second.x < width - 24, 'the next screen shows at the edge');
-    assert.equal(await page.textContent('#scount'), '1 sur 5');
-    await list.focus();
-    await page.keyboard.press('ArrowRight');
-    await page.waitForFunction(() => document.getElementById('scount').textContent === '2 sur 5');
-    for (let i = 3; i <= 5 && (await page.locator('#snext').isEnabled()); i++) {
-      await page.click('#snext');
-      await page.waitForFunction((t) => document.getElementById('scount').textContent !== t, `${i - 1} sur 5`);
-    }
-    await page.waitForFunction(() => document.getElementById('snext').disabled);
-    assert.equal(await page.textContent('#scount'), '5 sur 5');
-  }
-  for (let i = 0; i < 5; i++) {
+  // the slides that show inside the rail, and how much of the rail the one at rest fills
+  const shown = () => list.evaluate((n) => {
+    const r = n.getBoundingClientRect();
+    return [...n.children].map((li, i) => { const b = li.getBoundingClientRect(); return { i, part: Math.min(b.right, r.right) - Math.max(b.left, r.left), fill: b.width / r.width }; }).filter((x) => x.part > 0.5);
+  });
+  const atRest = async (i) => {
+    await page.waitForFunction((i) => { const n = document.getElementById('screens'); return Math.abs(n.scrollLeft - (n.children[i].offsetLeft - n.children[0].offsetLeft)) <= 1; }, i);
+    const now = await shown();
+    assert.deepEqual(now.map((x) => x.i), [i], `${width}: slides in view at ${i} are ${now.map((x) => x.i)}`);
+    assert.ok(Math.abs(now[0].fill - 1) < 0.01, `slide fills ${now[0].fill}`);
+    await page.waitForFunction((t) => document.getElementById('scount').textContent === t, `${i + 1} sur 5`);
     const img = list.locator('img').nth(i);
-    await img.scrollIntoViewIfNeeded();
     await img.evaluate((n) => n.complete || new Promise((r) => { n.onload = r; }));
     const [w, h] = await img.evaluate((n) => [n.clientWidth, n.clientHeight]);
     assert.ok(Math.abs(w / h - 1320 / 2868) < 0.01, `proportions ${w}x${h}`);
-  }
-  // nothing may pretend the app can be had today, and it is said twice only: at the top and in the facts
+    assert.ok(h <= page.viewportSize().height * 0.72, `the whole phone shows: ${h}px`);
+  };
+  assert.equal(await list.evaluate((n) => n.tabIndex), 0);
+  await atRest(0);
+  const still = ['#sprev', '#snext', '#scount', '.facts'];
+  const before = await boxes(page, still);
+  await list.focus({ preventScroll: true });
+  await page.keyboard.press('ArrowRight');
+  await atRest(1);
+  for (let i = 2; i < 5; i++) { await page.click('#snext'); await atRest(i); }
+  assert.ok(await page.locator('#snext').isDisabled());
+  for (let i = 3; i >= 0; i--) { await page.click('#sprev'); await atRest(i); }
+  same(before, await boxes(page, still), `${width} carousel buttons`);
+  // a swipe ends on a slide too
+  await list.evaluate((n) => n.scrollBy({ left: n.clientWidth * 0.7, behavior: 'instant' }));
+  await atRest(1);
+  assert.equal(await page.locator('a[href*="apple.com"]').count(), 0);
+  await noOverflow(page, `${width} screens`);
+}
+
+// nothing may pretend the app can be had today, and it is said twice only: at the top and in the facts
+async function words(page) {
   const text = await page.evaluate(() => document.body.textContent);
   const times = (re) => (text.match(re) || []).length;
-  assert.equal(times(/Bientôt sur iPhone/g), 1);
+  assert.equal(times(demo ? /Les 100 arrivent dans l’app iPhone/g : /Bientôt sur iPhone/g), 1);
   assert.equal(times(/pas encore dans l’App\s+Store/g), 1);
   assert.equal(times(/en cours de fabrication/g), 1);
   assert.doesNotMatch(text, /pas encore sortie|avant sa sortie|arrive bientôt/);
   assert.match(await page.textContent('.shotshead'), /68 pièces en huit vues, dont 54/);
   assert.doesNotMatch(await page.evaluate(() => document.body.innerText), /Télécharg|Disponible|Installe|—|!/);
-  assert.equal(await page.locator('a[href*="apple.com"]').count(), 0);
-  await noOverflow(page, `${width} screens`);
+}
+
+const boxes = (page, selectors) => page.evaluate((list) => Object.fromEntries(list.map((s) => { const r = document.querySelector(s).getBoundingClientRect(); return [s, [r.x + scrollX, r.y + scrollY, r.width, r.height]]; })), selectors);
+const same = (a, b, when) => {
+  for (const s of Object.keys(a)) assert.ok(a[s].every((v, i) => Math.abs(v - b[s][i]) <= 0.5), `${when}: ${s} moved from ${a[s].map(Math.round)} to ${b[s].map(Math.round)}`);
+};
+
+// Pressing a control may change what it says, never where anything is.
+async function stillness(width) {
+  const t = await open(width);
+  const { page } = t;
+  await page.locator('#car:not(.off):not(.test)').waitFor({ timeout: 9000 });
+  await page.waitForTimeout(1900);
+  const hero = ['#key', '#keylabel', '.binnacle', '.odo', 'h1', '.ask', '#points'];
+  const turnKey = async (when) => {
+    const before = await boxes(page, hero);
+    await page.evaluate(() => document.getElementById('key').click());
+    for (const ms of [0, 250, 700, 1600, 1200]) { await page.waitForTimeout(ms); same(before, await boxes(page, hero), `${width} ${when}, ${ms}ms`); }
+  };
+  await turnKey('key off');
+  await turnKey('key on');
+  await page.click('.lamp[data-id=light_oil]');
+  await page.waitForTimeout(700);
+  await turnKey('answered, key off');
+  await turnKey('answered, key on');
+  // touching the drawing, wrong then right
+  await page.locator('#stage').evaluate((n) => n.scrollIntoView({ block: 'center' }));
+  const drawing = await boxes(page, ['#stage', '#h-points', '.bulbs']);
+  await page.evaluate(() => document.querySelector('.zone:not([data-id=coolant])').click());
+  same(drawing, await boxes(page, ['#stage', '#h-points', '.bulbs']), `${width} wrong part`);
+  await page.evaluate(() => document.querySelector('.zone[data-id=coolant]').click());
+  same(drawing, await boxes(page, ['#stage', '#h-points', '.bulbs']), `${width} right part`);
+  // the questions said aloud: what follows never comes back up while one scenario runs
+  const bottom = () => page.locator('.shots').evaluate((n) => n.getBoundingClientRect().top + scrollY);
+  let low = await bottom();
+  for (let n = 0; n < 12 && !(await page.locator('.score').count()); n++) {
+    await page.locator('#steps > .step:not(.ghost-step) button').evaluate((b) => b.click());
+    const now = await bottom();
+    assert.ok(now >= low - 0.5, `${width} step ${n}: the next section came up by ${low - now}px`);
+    low = now;
+  }
+  assert.equal(await page.locator('.score').count(), 1);
+  // the days going by
+  await page.locator('#field').evaluate((n) => n.scrollIntoView({ block: 'center' }));
+  await page.waitForFunction(() => document.getElementById('summary').textContent !== '');
+  const lamps = ['#replay', '#field', '#sure', '.shots'];
+  for (const days of ['3', '45', '21']) {
+    await page.locator('#days').fill('21');
+    const before = await boxes(page, lamps);
+    await page.locator('#days').fill(days);
+    same(before, await boxes(page, lamps), `${width} ${days} days`);
+    await page.click('#replay');
+    for (const ms of [0, 600, 1500, 1200]) { await page.waitForTimeout(ms); same(before, await boxes(page, lamps), `${width} replay ${days} days, ${ms}ms`); }
+  }
+  assert.deepEqual(t.errors, []);
+  await t.context.close();
+  return `${width}px nothing moves`;
 }
 
 async function journey(width) {
@@ -214,14 +288,17 @@ async function journey(width) {
   assert.equal(await page.locator('.bulbs li.on').count(), 3);
   await noOverflow(page, `${width} after play`);
   await appScreens(page, width);
-  // every replay draws another scenario, with its own drawing
+  await words(page);
+  // every replay draws another scenario, with its own drawing, among those the site offers
   const seen = [await page.textContent('#num')];
   for (let i = 0; i < 6; i++) {
     await page.click('#again');
     seen.push(await page.textContent('#num'));
     assert.ok((await page.locator('.zone').count()) > 4);
+    assert.notEqual(seen.at(-1), seen.at(-2));
   }
-  assert.equal(new Set(seen).size, seen.length, seen.join());
+  if (demo) assert.deepEqual([...new Set(seen)].sort(), [...OPEN_SCENARIOS].sort());
+  else assert.equal(new Set(seen).size, seen.length, seen.join());
   await noOverflow(page, `${width} other scenarios`);
   // one main button at the end
   assert.equal(await page.textContent('.end .primary'), 'T’entraîner maintenant');
@@ -307,7 +384,7 @@ async function noScript() {
 
 if (shots) await mkdir(shots, { recursive: true });
 try {
-  const results = await Promise.all([journey(360), journey(390), journey(768), journey(1440), shortPhone(), keyboard(), noScript()]);
+  const results = await Promise.all([journey(360), journey(390), journey(768), journey(1440), slides(430), shortPhone(), keyboard(), noScript(), ...[360, 390, 768, 1440].map(stillness)]);
   console.log(results.join('\n'));
   assert.ok((await stat(root + '/og.jpg')).size > 10_000);
 } finally {
