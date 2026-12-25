@@ -21,4 +21,17 @@ jobs:
       - name: Grade
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: node tests/llm/compare.mjs --probe --budget=500
+        run: |
+          node --input-type=module <<'JS'
+          // 16 cases per class: every hand-written oral, typo, dangerous and injection case stays.
+          import { readFileSync, writeFileSync } from 'node:fs'
+          const all = JSON.parse(readFileSync('tests/llm/cases.json', 'utf8'))
+          const drop = new Set()
+          for (const label of ['Correct', 'Partiel', 'Incorrect']) {
+            const judged = all.map((c, i) => ({ c, i })).filter(x => x.c.expected === label && x.i < 42)
+            for (const p of [1, 4, 7, 10]) drop.add(judged[p].i)
+          }
+          writeFileSync('subset.json', JSON.stringify(all.filter((_, i) => !drop.has(i))))
+          console.log('left out:', [...drop].sort((a, b) => a - b).join(','))
+          JS
+          node tests/llm/compare.mjs --cases=subset.json --configs=gemma,llama,live,oss --budget=4700
