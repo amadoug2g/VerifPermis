@@ -3,6 +3,8 @@
  * Design revu : meilleure hiérarchie visuelle, états clairs, mock LLM.
  */
 
+import { photoLink } from '../utils/photos.js'
+
 const TYPE_CONFIG = {
   VI:  { label: 'Vérification Intérieure', short: 'VI',   color: '#ef4444', glow: 'rgba(239,68,68,.18)' },
   VE:  { label: 'Vérification Extérieure', short: 'VE',   color: '#b91c1c', glow: 'rgba(185,28,28,.18)' },
@@ -40,11 +42,7 @@ export class QuestionCard {
       </header>
 
       <div class="qcard-body">
-        ${this.photo ? `
-          <a class="photo-hint" href="./photos/${this.photo}" target="_blank">
-            <span class="photo-icon">📷</span>
-            <span>Voir la photo : ${this.photo}</span>
-          </a>` : ''}
+        ${photoLink(this.photo)}
 
         <p class="q-text">${this.question}</p>
 

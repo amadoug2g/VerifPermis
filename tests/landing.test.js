@@ -83,7 +83,7 @@ describe('published landing page', () => {
   })
 
   it('links to the trainer', () => {
-    expect(markup).toMatch(/<a [^>]*href="\/"[^>]*>T’entraîner maintenant<\/a>/)
+    expect(markup).toMatch(/<a [^>]*href="\/"[^>]*>(T’entraîner maintenant|Essayer les \d+ exemples)<\/a>/)
   })
 
   it('claims no App Store download', () => {

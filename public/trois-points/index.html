@@ -19,9 +19,11 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0E1013">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E1013'/%3E%3Ccircle cx='7' cy='16' r='3.4' fill='%2330D158'/%3E%3Ccircle cx='16' cy='16' r='3.4' fill='%2330D158'/%3E%3Ccircle cx='25' cy='16' r='3.4' fill='%2330D158'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=B612+Mono:wght@400;700&display=swap">
+<link rel="preload" href="fonts/b612-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/b612-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/b612-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/b612-mono-700.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"B612";font-weight:400;font-display:optional;src:url(fonts/b612-400.woff2) format("woff2")}@font-face{font-family:"B612";font-weight:700;font-display:optional;src:url(fonts/b612-700.woff2) format("woff2")}@font-face{font-family:"B612 Mono";font-weight:400;font-display:optional;src:url(fonts/b612-mono-400.woff2) format("woff2")}@font-face{font-family:"B612 Mono";font-weight:700;font-display:optional;src:url(fonts/b612-mono-700.woff2) format("woff2")}</style>
 <style>:root {
 --asphalt: #0E1013; --surface: #181B20; --line: #2C3138; --white: #F5F6F7; --soft: #A9B0BA;
 --blue: #1D4FD7; --yellow: #FFD21F; --body: #B3261E;
@@ -512,8 +514,8 @@ h1 { margin: 6px 0 10px; font-size: clamp(2.8rem, 4.4vw, 3.6rem); }
     <picture class="rear"><img src="img/arriere-600.webp" srcset="img/arriere-600.webp 600w, img/arriere-1200.webp 1200w" sizes="(max-width: 700px) 110vw, 860px" width="1200" height="1500" loading="lazy" decoding="async" alt="La voiture vue de dos, feux allumés, dans la nuit."></picture>
   </div>
   <div class="endtext">
-    <h2 id="h-end">Le jour de l’examen, il lira deux chiffres. L’app te fera voir les 100 avant.</h2>
-    <p class="go"><a class="primary" id="train" href="/">T’entraîner maintenant</a></p>
+    <h2 id="h-end">Le jour de l’examen, il lira deux chiffres. Aucun ne te surprendra.</h2>
+    <p class="go"><a class="primary" id="train" href="/">Essayer les 3 exemples</a></p>
     <p class="anywhere">3 scénarios d’exemple, dans ton navigateur, sur Android aussi.</p>
     <div class="actions js-only">
       <button type="button" class="textlink" id="share">Partager la page</button>

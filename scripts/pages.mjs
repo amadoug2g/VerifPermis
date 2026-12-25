@@ -2,6 +2,7 @@
 // Every sentence about data describes the code: change them together.
 import { CONTACT, OPEN_SCENARIOS, PRODUCT_NAME } from '../site.config.mjs';
 import { NEW } from './rewrite-landing.mjs';
+import { fontHead } from '../landing/fonts.mjs';
 
 const UPDATED = '25 décembre 2026';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -24,7 +25,7 @@ const page = (slug, title, description, body) => `<!DOCTYPE html>
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0E1013">
 <link rel="icon" href="/favicon.ico">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&display=swap">
+${fontHead('/fonts/', ['B612'])}
 <style>
 body{margin:0;background:#0E1013;color:#F5F6F7;font:400 1rem/1.6 "B612",system-ui,sans-serif;-webkit-text-size-adjust:100%}
 header,main,footer{max-width:40rem;margin:0 auto;padding-left:20px;padding-right:20px;overflow-wrap:break-word}
@@ -76,11 +77,8 @@ export function renderPages({ contact = CONTACT, open = OPEN_SCENARIOS } = {}) {
 <p>Seulement quand tu appuies sur « Évaluer par l’IA », le site envoie la question, la réponse officielle et ce que tu as écrit à notre serveur, chez Cloudflare. Un modèle d’IA de Cloudflare (Workers AI) les lit pour te corriger. Notre code n’enregistre pas ta réponse sur le serveur. N’écris rien de personnel dans ce champ.</p>
 <p>Pour éviter les abus, le serveur calcule une empreinte (un hachage) de ton adresse IP et compte tes demandes avec. Une empreinte n’est pas anonyme au sens de la loi. Le compteur est effacé juste après la fin de la journée (heure UTC). Si tu n’utilises pas l’IA, ce compteur n’existe pas.</p>
 
-<h2>Les autres services</h2>
-<ul>
-<li>La page d’accueil, cette page et la page d’aide chargent leur police de caractères chez Google (Google Fonts). Google reçoit alors ton adresse IP et des informations sur ton navigateur.</li>
-<li>Le site est hébergé par Cloudflare, qui reçoit ton adresse IP pour t’envoyer les pages et tient ses propres journaux techniques, selon ses règles et ses durées.</li>
-</ul>
+<h2>L’hébergeur</h2>
+<p>Le site est hébergé par Cloudflare, qui reçoit ton adresse IP pour t’envoyer les pages et tient ses propres journaux techniques, selon ses règles et ses durées.</p>
 
 <h2>Tout effacer</h2>
 <p>Sur l’iPhone, « Remettre à zéro » dans les Réglages de l’app efface ta progression. Supprimer l’app efface tout ce qu’elle a enregistré sur l’appareil. Sur le site, efface les données de ce site dans les réglages de ton navigateur. Le bouton « Effacer » de l’historique ne vide que l’historique.</p>

@@ -2,9 +2,10 @@
 // Text and zones come from content/content.json and scenes/scenes.json, so the page cannot drift from the app.
 // Images are converted with the Chromium that Playwright already brings.
 import { createRequire } from 'node:module';
-import { readFile, writeFile, mkdir, rm, readdir } from 'node:fs/promises';
+import { cp, readFile, writeFile, mkdir, rm, readdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { BASE_URL } from './base.mjs';
+import { FONTS, fontHead } from './fonts.mjs';
 import { PRODUCT_NAME, TAGLINE, OPEN_SCENARIOS, isOpen } from '../site.config.mjs';
 
 const require = createRequire(import.meta.url);
@@ -65,6 +66,7 @@ const odo = [...digits].map((d, i) => `<span class="drum${i > 3 ? ' tail' : ''}"
 /* ---------- images ---------- */
 await rm(here('dist'), { recursive: true, force: true });
 await mkdir(here('dist/img'), { recursive: true });
+await cp(here('fonts'), here('dist/fonts'), { recursive: true });
 const browser = await chromium.launch();
 const page = await browser.newPage();
 const dataUrl = async (path) => 'data:image/png;base64,' + (await readFile(path)).toString('base64');
@@ -177,7 +179,7 @@ const data = {
 // What the page promises depends on how much the site offers.
 const demo = OPEN_SCENARIOS !== 'all', n = demo ? OPEN_SCENARIOS.length : 100;
 const copy = demo ? {
-  end: 'L’app te fera voir les 100 avant.',
+  train: `Essayer les ${n} exemples`,
   offer: `Essaie ici ${n} scénarios d’exemple. Les 100 arrivent dans l’app iPhone.`,
   anywhere: `${n} scénarios d’exemple, dans ton navigateur, sur Android aussi.`,
   search: `${PRODUCT_NAME}, pour les questions orales du permis B. Tu tournes la clé, tu essaies ${n} scénarios d’exemple et tu vois comment l’app iPhone t’apprend les 100.`,
@@ -185,7 +187,7 @@ const copy = demo ? {
   ogdescription: `${TAGLINE} ${n} scénarios à essayer ici, les 100 dans l’app iPhone.`,
   card: `${n} scénarios à essayer ici.<br>Les 100 arrivent sur iPhone.`,
 } : {
-  end: 'Aucun ne te surprendra.',
+  train: 'T’entraîner maintenant',
   offer: 'Entraîne-toi gratuitement. Bientôt sur iPhone.',
   anywhere: 'Dans ton navigateur, sur Android aussi.',
   search: `${PRODUCT_NAME}, pour s’entraîner gratuitement aux questions orales du permis B. Tu tournes la clé, tu joues un vrai scénario et tu vois comment apprendre les 100 avant l’examen.`,
@@ -194,7 +196,7 @@ const copy = demo ? {
   card: 'Les questions orales du permis B,<br>gratuitement, dans ton navigateur.',
 };
 const fill = {
-  name: esc(PRODUCT_NAME), tagline: esc(TAGLINE), end: copy.end, offer: copy.offer, anywhere: copy.anywhere,
+  name: esc(PRODUCT_NAME), tagline: esc(TAGLINE), train: copy.train, fonts: fontHead('fonts/'), offer: copy.offer, anywhere: copy.anywhere,
   search: esc(copy.search), description: esc(copy.description), ogdescription: esc(copy.ogdescription),
   'face:speed': gauges.speed.face, 'figures:speed': gauges.speed.figures, 'face:revs': gauges.revs.face, 'figures:revs': gauges.revs.figures, lamps, odo, stage, steps, field, appshots, base: BASE_URL,
   sure: count(2), detail: count(0) ? `${count(1)} entamés, ${count(0)} pas encore vus.` : `Les ${count(1)} autres sont entamés.`,
@@ -216,7 +218,9 @@ await writeFile(here('dist/index.html'), html);
 const og = await browser.newPage({ viewport: { width: 1200, height: 630 } });
 const rearUrl = await dataUrl(here('../scenes/out/arriere.png'));
 const ogLamps = ['light_oil', 'light_temp', 'light_battery'].map((id) => `<svg viewBox="-52 -46 104 90" width="64" fill="none" stroke="#FF453A" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"><path d="${ICONS[id].s}"/>${ICONS[id].a ? `<path d="${ICONS[id].a}" fill="#FF453A" stroke="none"/>` : ''}</svg>`).join('');
-await og.setContent(`<!DOCTYPE html><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=B612+Mono:wght@700&display=swap">
+// The sharing card is drawn with the same fonts, read from the repository.
+const faces = await Promise.all(FONTS.map(async ([family, weight, file]) => `@font-face{font-family:"${family}";font-weight:${weight};src:url(data:font/woff2;base64,${(await readFile(here('fonts/' + file))).toString('base64')})}`));
+await og.setContent(`<!DOCTYPE html><meta charset="utf-8"><style>${faces.join('')}</style>
 <style>body{margin:0;width:1200px;height:630px;overflow:hidden;background:#0E1013;color:#F5F6F7;font-family:B612,sans-serif;position:relative}
 img{position:absolute;right:-70px;top:-135px;width:680px;-webkit-mask-image:radial-gradient(60% 50% at 50% 56%,#000 62%,transparent)}
 div{position:absolute;left:72px;top:72px;width:560px}p{margin:0}h1{font-size:88px;margin:56px 0 24px;letter-spacing:-2px;line-height:1}

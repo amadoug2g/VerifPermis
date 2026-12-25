@@ -1,5 +1,7 @@
 import { openVideoSheet } from './videoSheet.js'
 
+import { photoLink } from '../utils/photos.js'
+
 const TYPE_CONFIG = {
   VI:  { label: 'Vérification Intérieure', short: 'VI',   color: '#ef4444', glow: 'rgba(239,68,68,.18)' },
   VE:  { label: 'Vérification Extérieure', short: 'VE',   color: '#b91c1c', glow: 'rgba(185,28,28,.18)' },
@@ -28,11 +30,7 @@ export class ReviewCard {
         <span class="review-scenario-tag">Scénario ${scenarioId}</span>
       </header>
       <div class="qcard-body">
-        ${photo ? `
-          <a class="photo-hint" href="./photos/${photo}" target="_blank">
-            <span class="photo-icon">📷</span>
-            <span>Voir la photo : ${photo}</span>
-          </a>` : ''}
+        ${photoLink(photo)}
         <p class="q-text">${question}</p>
         <div class="q-actions">
           <button class="qbtn qbtn-reveal js-reveal">

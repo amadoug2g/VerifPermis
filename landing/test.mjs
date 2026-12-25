@@ -2,19 +2,31 @@
 import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
-import { readFile, mkdir, stat } from 'node:fs/promises';
+import { readFile, mkdir, mkdtemp, rm, stat } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { extname } from 'node:path';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const { OPEN_SCENARIOS, PRODUCT_NAME, TAGLINE } = await import('../site.config.mjs');
 const demo = OPEN_SCENARIOS !== 'all';
+const { renderPages } = await import('../scripts/pages.mjs');
 const root = fileURLToPath(new URL('dist', import.meta.url));
 const shots = process.argv[2];
-const types = { '.html': 'text/html; charset=utf-8', '.webp': 'image/webp', '.jpg': 'image/jpeg' };
+const types = { '.html': 'text/html; charset=utf-8', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.js': 'text/javascript', '.png': 'image/png', '.ico': 'image/x-icon' };
+// the trainer and the two text pages, as build-site serves them next to the landing page
+const trainer = await mkdtemp(join(tmpdir(), 'trainer-'));
+execFileSync(fileURLToPath(new URL('../node_modules/.bin/vite', import.meta.url)), ['build', '--base=/entrainement/', '--outDir', trainer, '--logLevel', 'silent'], { cwd: fileURLToPath(new URL('..', import.meta.url)) });
+const pages = renderPages();
 const server = createServer(async (req, res) => {
   const path = req.url.split(/[?#]/)[0].replace(/\/$/, '/index.html');
-  try { const body = await readFile(root + path); res.writeHead(200, { 'content-type': types[extname(path)] }).end(body); }
+  try {
+    const page = pages[path.slice(1) + '.html'];
+    const body = page ?? await readFile(path.startsWith('/entrainement/') ? join(trainer, path.slice('/entrainement/'.length)) : root + path);
+    res.writeHead(200, { 'content-type': types[page ? '.html' : extname(path)] }).end(body);
+  }
   catch { res.writeHead(404).end(); }
 });
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
@@ -28,7 +40,7 @@ async function open(width, options = {}) {
   let bytes = 0;
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   page.on('pageerror', (e) => errors.push(String(e)));
-  page.on('request', (r) => { if (!r.url().startsWith(url) && !r.url().startsWith('data:') && !/^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(r.url())) outside.push(r.url()); });
+  page.on('request', (r) => { if (!r.url().startsWith(url) && !r.url().startsWith('data:')) outside.push(r.url()); });
   page.on('response', async (r) => { try { bytes += (await r.body()).length; } catch { /* redirect */ } });
   await page.goto(url, { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);
@@ -51,6 +63,40 @@ async function slides(width) {
   await appScreens(t.page, width);
   await t.context.close();
   return `${width}px one screen at a time`;
+}
+
+// Every page asks its own origin for everything, and late fonts never move the text.
+async function ownOrigin() {
+  for (const path of ['', 'confidentialite', 'aide', 'entrainement/']) {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const page = await context.newPage();
+    const asked = [];
+    context.on('request', (r) => asked.push(r.url()));
+    await page.goto(url + path, { waitUntil: 'networkidle' });
+    // to the bottom, for whatever loads late, then through the trainer's screens
+    for (let y = 0; y < 8000; y += 600) await page.mouse.wheel(0, 600);
+    if (path === 'entrainement/') { await page.click('#btn-review'); await page.click('#btn-start-review'); assert.equal(await page.locator('.photo-hint').count(), 0); }
+    await page.waitForTimeout(400);
+    assert.deepEqual(asked.filter((u) => !u.startsWith(url) && !u.startsWith('data:')), [], `/${path}`);
+    if (path !== 'entrainement/') {
+      const own = await page.evaluate(async () => { await document.fonts.ready; return [...document.fonts].filter((f) => f.status === 'loaded').length; });
+      assert.ok(own >= 2, `/${path}: ${own} fonts loaded`);
+    }
+    await context.close();
+  }
+  for (const path of ['', 'aide']) {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+    const page = await context.newPage();
+    await context.route('**/*.woff2', async (route) => { await new Promise((r) => setTimeout(r, 1500)); await route.continue(); });
+    await page.goto(url + path, { waitUntil: 'domcontentloaded' });
+    const at = () => page.locator(path ? 'h2' : 'h1, .pitch, .ask, #key').evaluateAll((all) => all.map((n) => { const r = n.getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map(Math.round).join(); }));
+    await page.waitForTimeout(600);
+    const before = await at();
+    await page.waitForTimeout(2000);
+    assert.deepEqual(await at(), before, `/${path}: late fonts moved the text`);
+    await context.close();
+  }
+  return 'no third party, no font shift';
 }
 
 // The smallest common phone: the question itself still shows without scrolling.
@@ -301,7 +347,8 @@ async function journey(width) {
   else assert.equal(new Set(seen).size, seen.length, seen.join());
   await noOverflow(page, `${width} other scenarios`);
   // one main button at the end
-  assert.equal(await page.textContent('.end .primary'), 'T’entraîner maintenant');
+  assert.equal(await page.textContent('.end .primary'), demo ? `Essayer les ${OPEN_SCENARIOS.length} exemples` : 'T’entraîner maintenant');
+  assert.match(await page.textContent('#h-end'), /Aucun ne te surprendra\.$/);
   assert.equal(await page.locator('.end .primary, .end .ghost').count(), 1);
   assert.equal(await page.getAttribute('#train', 'href'), '/');
   // slider
@@ -384,10 +431,11 @@ async function noScript() {
 
 if (shots) await mkdir(shots, { recursive: true });
 try {
-  const results = await Promise.all([journey(360), journey(390), journey(768), journey(1440), slides(430), shortPhone(), keyboard(), noScript(), ...[360, 390, 768, 1440].map(stillness)]);
+  const results = await Promise.all([journey(360), journey(390), journey(768), journey(1440), ownOrigin(), slides(430), shortPhone(), keyboard(), noScript(), ...[360, 390, 768, 1440].map(stillness)]);
   console.log(results.join('\n'));
   assert.ok((await stat(root + '/og.jpg')).size > 10_000);
 } finally {
   await browser.close();
   server.close();
+  await rm(trainer, { recursive: true, force: true });
 }
