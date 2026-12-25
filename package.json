@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "NODE_ENV=development vite",
     "build": "vite build",
+    "build:landing": "node landing/build.mjs && node landing/publish.mjs",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
