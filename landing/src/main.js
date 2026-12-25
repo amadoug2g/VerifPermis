@@ -188,25 +188,45 @@
   };
   load(DATA.first);
 
-  /* ---------- the eight views ---------- */
-  const rail = $('rail'), items = $$('li', rail), prev = $('prev'), next = $('next');
-  const left = (i) => Math.min(items[i].offsetLeft - items[0].offsetLeft, rail.scrollWidth - rail.clientWidth);
-  const current = () => items.reduce((best, _, i) => (Math.abs(left(i) - rail.scrollLeft) < Math.abs(left(best) - rail.scrollLeft) ? i : best), 0);
-  let aim = 0, settle = 0;
-  const sync = () => { prev.disabled = rail.scrollLeft < 8; next.disabled = rail.scrollLeft > rail.scrollWidth - rail.clientWidth - 8; };
-  const go = (i) => {
-    aim = Math.max(0, Math.min(items.length - 1, i));
-    rail.scrollTo({ left: left(aim), behavior: still ? 'auto' : 'smooth' });
+  /* ---------- the two sideways galleries ---------- */
+  const scroller = (rail, prev, next, moved = () => {}) => {
+    const items = $$(':scope > li', rail);
+    const max = () => rail.scrollWidth - rail.clientWidth;
+    const left = (i) => Math.min(items[i].offsetLeft - items[0].offsetLeft, max());
+    const current = () => (rail.scrollLeft > max() - 8 ? items.length - 1 : items.reduce((best, _, i) => (Math.abs(left(i) - rail.scrollLeft) < Math.abs(left(best) - rail.scrollLeft) ? i : best), 0));
+    let aim = 0, settle = 0;
+    const sync = () => { prev.disabled = rail.scrollLeft < 8; next.disabled = rail.scrollLeft > max() - 8; moved(aim, items.length); };
+    const go = (i) => {
+      aim = Math.max(0, Math.min(items.length - 1, i));
+      rail.scrollTo({ left: left(aim), behavior: still ? 'auto' : 'smooth' });
+    };
+    rail.style.position = 'relative';
+    rail.addEventListener('scroll', () => { clearTimeout(settle); settle = setTimeout(() => { aim = current(); sync(); }, 120); }, { passive: true });
+    prev.addEventListener('click', () => go(aim - 1));
+    next.addEventListener('click', () => go(aim + 1));
+    rail.addEventListener('keydown', (e) => {
+      const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+      if (step && max() > 0) { e.preventDefault(); go(aim + step); }
+    });
+    sync();
+    return sync;
   };
-  rail.style.position = 'relative';
-  rail.addEventListener('scroll', () => { clearTimeout(settle); settle = setTimeout(() => { aim = current(); sync(); }, 120); }, { passive: true });
-  prev.addEventListener('click', () => go(aim - 1));
-  next.addEventListener('click', () => go(aim + 1));
-  rail.addEventListener('keydown', (e) => {
-    const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
-    if (step) { e.preventDefault(); go(aim + step); }
-  });
-  sync();
+  scroller($('rail'), $('prev'), $('next'));
+  const screens = $('screens');
+  if (screens) {
+    const sync = scroller(screens, $('sprev'), $('snext'), (i, n) => { $('scount').textContent = (i + 1) + ' sur ' + n; });
+    // Wide screens show all of them at once: nothing to scroll, so nothing to focus or press.
+    const label = screens.getAttribute('aria-label');
+    const fit = () => {
+      const wide = screens.scrollWidth <= screens.clientWidth + 1;
+      $('shotsnav').hidden = wide;
+      if (wide) { screens.removeAttribute('tabindex'); screens.setAttribute('aria-label', label.split(',')[0]); }
+      else { screens.tabIndex = 0; screens.setAttribute('aria-label', label); }
+      sync();
+    };
+    addEventListener('resize', fit);
+    fit();
+  }
 
   /* ---------- the hundred ---------- */
   const field = $$('#field li'), days = $('days');

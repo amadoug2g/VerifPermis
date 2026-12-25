@@ -128,18 +128,38 @@ const last = simulate(scenarios, 21, 2).at(-1);
 const count = (v) => last.filter((x) => x === v).length;
 const field = content.scenarios.map((s, i) => `<li class="s${last[i]}">${s.number}</li>`).join('');
 
-/* ---------- optional app screenshots ---------- */
+/* ---------- app screenshots, in file name order (the section is left out if there are none) ---------- */
+const SCREENS = {
+  home: ['Tu lances le compteur.', 'L’accueil montre où tu en es et les questions à revoir.', 'Écran d’accueil : une jauge « Prêt à 65 % », le compteur arrêté sur 048501 et les boutons Lancer le compteur, Réviser 32 questions, Les 100 scénarios.'],
+  tap: ['Tu touches la pièce.', 'Tu la cherches sur le dessin. Le premier essai compte.', 'Scénario 01, le geste : « Montrez la commande de réglage de hauteur des feux », au-dessus du dessin du poste de conduite.'],
+  'tap-right': ['Tu comprends son rôle.', 'L’app la nomme et t’explique pourquoi elle est là.', 'Réponse juste, « Oui, un point » : un panneau explique le réglage de hauteur des feux, la commande est entourée sur le dessin.'],
+  'recall-compare': ['Tu compares ta réponse.', 'Tu coches ce que tu as dit, avec la réponse officielle sous les yeux.', 'Question de sécurité routière : la réponse écrite, le point attendu coché, la réponse officielle et le bouton Valider.'],
+  hundred: ['Tu suis les 100.', 'Chaque lampe s’allume à mesure que le scénario devient solide. Touche un numéro pour le lire.', 'Les scénarios 00 à 99 en lampes vertes plus ou moins vives, avec le choix d’une plage de numéros.'],
+};
 let shots = [];
 try { shots = (await readdir(here('img'))).filter((f) => /^app-.*\.png$/.test(f)).sort(); } catch { /* none yet */ }
 let appshots = '';
 if (shots.length) {
   const list = [];
   for (const f of shots) {
-    const name = f.replace('.png', '');
-    const [a] = await convert(here('img/' + f), name, [600]);
-    list.push(`<li><img src="img/${name}-600.webp" width="${a.w}" height="${a.h}" loading="lazy" alt="Capture d’écran de l’app Trois points"></li>`);
+    const name = f.replace('.png', ''), key = name.replace(/^app-\d+-/, '');
+    if (!SCREENS[key]) throw new Error('no caption for ' + f);
+    const [title, line, alt] = SCREENS[key];
+    const [small, large] = await convert(here('img/' + f), name, [360, 720]);
+    list.push(`<li><figure><div class="phone"><img src="img/${name}-360.webp" srcset="img/${name}-360.webp ${small.w}w, img/${name}-720.webp ${large.w}w" sizes="(min-width: 1100px) 240px, 300px" width="${large.w}" height="${large.h}" loading="lazy" decoding="async" alt="${esc(alt)}"></div><figcaption><h3>${title}</h3><p>${line}</p></figcaption></figure></li>`);
   }
-  appshots = `<section class="shots" aria-labelledby="h-shots"><h2 id="h-shots">L’app, telle qu’elle est.</h2><ul>${list.join('')}</ul></section>`;
+  appshots = `<section class="shots" aria-labelledby="h-shots">
+  <div class="shotshead">
+    <h2 id="h-shots">L’app, avant sa sortie.</h2>
+    <p>Un scénario sur iPhone, du compteur aux 100 lampes. Ces captures viennent de la version en cours de fabrication, avec une progression d’exemple. Elle n’est pas encore dans l’App Store.</p>
+  </div>
+  <ol class="screens" id="screens" tabindex="0" aria-label="${list.length} écrans de l’app, flèches gauche et droite pour défiler">${list.join('')}</ol>
+  <div class="shotsnav js-only" id="shotsnav">
+    <button type="button" class="round" id="sprev" aria-label="Écran précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <p id="scount" aria-live="polite">1 sur ${list.length}</p>
+    <button type="button" class="round" id="snext" aria-label="Écran suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</section>`;
 }
 
 /* ---------- page ---------- */
@@ -174,7 +194,7 @@ await og.setContent(`<!DOCTYPE html><meta charset="utf-8"><link rel="stylesheet"
 img{position:absolute;right:-70px;top:-135px;width:680px;-webkit-mask-image:radial-gradient(60% 50% at 50% 56%,#000 62%,transparent)}
 div{position:absolute;left:72px;top:72px;width:560px}p{margin:0}h1{font-size:88px;margin:56px 0 24px;letter-spacing:-2px;line-height:1}
 .s{font-size:30px;line-height:1.4;color:#A9B0BA}.l{display:flex;gap:28px;filter:drop-shadow(0 0 8px #FF453A99)}</style>
-<img src="${rearUrl}"><div><p class="l">${ogLamps}</p><h1>Trois points</h1><p class="s">L’examinateur lit ton compteur.<br>Trois questions, trois points.</p></div>`, { waitUntil: 'load' });
+<img src="${rearUrl}"><div><p class="l">${ogLamps}</p><h1>Trois points</h1><p class="s">L’examinateur lit ton compteur.<br>Trois questions, trois points.<br>Bientôt sur iPhone.</p></div>`, { waitUntil: 'load' });
 await og.evaluate(() => Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 4000))]));
 await og.screenshot({ path: here('dist/og.jpg'), type: 'jpeg', quality: 88 });
 await browser.close();

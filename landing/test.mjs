@@ -44,11 +44,57 @@ const smallTargets = (page) => page.evaluate(() => [...document.querySelectorAll
   .filter((n) => { const r = n.getBoundingClientRect(); return r.width && !n.matches('input[type=checkbox]') && (r.width < 43.5 || r.height < 43.5); })
   .map((n) => `${n.tagName}.${n.className}#${n.id} ${n.dataset.id || ''} ${Math.round(n.getBoundingClientRect().width)}x${Math.round(n.getBoundingClientRect().height)}`));
 
+// The app screenshots: all there, honest text, true proportions, and reachable without a mouse.
+async function appScreens(page, width) {
+  const list = page.locator('#screens');
+  assert.equal(await list.locator('img').count(), 5);
+  const alts = await list.locator('img').evaluateAll((all) => all.map((i) => i.alt));
+  assert.equal(new Set(alts).size, 5);
+  assert.ok(alts.every((a) => a.length > 50 && !a.startsWith('Capture')), alts.join(' | '));
+  assert.ok(await list.locator('img').evaluateAll((all) => all.every((i) => i.loading === 'lazy')));
+  await list.scrollIntoViewIfNeeded();
+  const state = () => list.evaluate((n) => ({ over: n.scrollWidth - n.clientWidth, left: n.scrollLeft, tab: n.tabIndex }));
+  if (width >= 1100) {
+    assert.ok((await state()).over <= 1, 'all five fit');
+    assert.equal((await state()).tab, -1);
+    assert.equal(await page.locator('#shotsnav').isVisible(), false);
+  } else {
+    assert.ok((await state()).over > 100 && (await state()).tab === 0);
+    const second = await list.locator('li').nth(1).boundingBox();
+    assert.ok(second.x < width - 24, 'the next screen shows at the edge');
+    assert.equal(await page.textContent('#scount'), '1 sur 5');
+    await list.focus();
+    await page.keyboard.press('ArrowRight');
+    await page.waitForFunction(() => document.getElementById('scount').textContent === '2 sur 5');
+    for (let i = 3; i <= 5 && (await page.locator('#snext').isEnabled()); i++) {
+      await page.click('#snext');
+      await page.waitForFunction((t) => document.getElementById('scount').textContent !== t, `${i - 1} sur 5`);
+    }
+    await page.waitForFunction(() => document.getElementById('snext').disabled);
+    assert.equal(await page.textContent('#scount'), '5 sur 5');
+  }
+  for (let i = 0; i < 5; i++) {
+    const img = list.locator('img').nth(i);
+    await img.scrollIntoViewIfNeeded();
+    await img.evaluate((n) => n.complete || new Promise((r) => { n.onload = r; }));
+    const [w, h] = await img.evaluate((n) => [n.clientWidth, n.clientHeight]);
+    assert.ok(Math.abs(w / h - 1320 / 2868) < 0.01, `proportions ${w}x${h}`);
+  }
+  // nothing may pretend the app can be had today
+  const text = await page.evaluate(() => document.body.innerText);
+  assert.match(text, /pas encore dans l’App\s+Store/);
+  assert.match(text, /Bientôt sur iPhone/);
+  assert.doesNotMatch(text, /Télécharg|Disponible|Installe/i);
+  assert.equal(await page.locator('a[href*="apple.com"]').count(), 0);
+  await noOverflow(page, `${width} screens`);
+}
+
 async function journey(width) {
   const t = await open(width);
   const { page } = t;
   await noOverflow(page, width);
   const first = t.bytes();
+  assert.ok(!(await page.evaluate(() => performance.getEntriesByType('resource').some((e) => e.name.includes('/img/app-')))), 'screenshots wait to be scrolled to');
   assert.ok(first < 600_000, `first load ${first}`);
   // the car starts by itself
   await page.locator('#car:not(.off):not(.test)').waitFor({ timeout: 9000 });
@@ -82,6 +128,7 @@ async function journey(width) {
   assert.equal(await page.textContent('.score'), '3 sur 3');
   assert.equal(await page.locator('.bulbs li.on').count(), 3);
   await noOverflow(page, `${width} after play`);
+  await appScreens(page, width);
   // every replay draws another scenario, with its own drawing
   const seen = [await page.textContent('#num')];
   for (let i = 0; i < 6; i++) {
@@ -110,7 +157,7 @@ async function journey(width) {
     await page.waitForTimeout(3300);
     await page.evaluate(() => scrollTo(0, 0));
     await page.screenshot({ path: `${shots}/full-${width}.png`, fullPage: true });
-    for (const s of ['hero', 'points', 'reask', 'tour', 'hundred', 'facts', 'end']) await page.locator('.' + s).screenshot({ path: `${shots}/${s}-${width}.png` });
+    for (const s of ['hero', 'points', 'reask', 'tour', 'hundred', 'shots', 'facts', 'end']) await page.locator('.' + s).screenshot({ path: `${shots}/${s}-${width}.png` });
     await page.locator('footer').screenshot({ path: `${shots}/footer-${width}.png` });
   }
   await t.context.close();
@@ -157,7 +204,7 @@ async function keyboard() {
 async function noScript() {
   const t = await open(390, { javaScriptEnabled: false });
   const { page } = t;
-  for (const s of ['.official', '.odo', '.lamps', '.field', '.step >> nth=2', '.facts']) assert.ok(await page.locator(s).isVisible(), s + ' without scripts');
+  for (const s of ['.official', '.odo', '.lamps', '.field', '.step >> nth=2', '.facts', '.screens img >> nth=0']) assert.ok(await page.locator(s).isVisible(), s + ' without scripts');
   assert.equal(await page.textContent('#sure'), await page.locator('.field li.s2').count().then(String));
   assert.equal(await page.locator('#key').isVisible(), false);
   await noOverflow(page, 'no script');
