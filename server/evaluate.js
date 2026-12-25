@@ -79,7 +79,7 @@ ou
 Règles :
 - score 1 si le fond est juste (même si formulation imparfaite)
 - label "Partiel" si réponse incomplète mais pas fausse
-- comment : une seule phrase courte en français, bienveillante, qui tutoie le candidat (« tu »), sans répéter ni résumer sa réponse
+- comment : 1-2 phrases en français, pédagogiques et bienveillants
 - RÈGLE ABSOLUE : si label = "Correct", le comment ne doit pas contenir "mais", "cependant" ni suggestion de compléter`,
     },
   ]
