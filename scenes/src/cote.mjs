@@ -7,17 +7,17 @@ const zone = (x, y, w, h) => [+(x / 1200).toFixed(4), +(y / 1500).toFixed(4), +(
 const part = (id, name, role, look, frame, corner) => ({ id, scene: 'cote', name, role, look, frame: zone(...frame), corner });
 
 export const parts = [
-  part('door_handle', 'la poignée de porte', 'Elle permet d’ouvrir la portière depuis l’extérieur.',
+  part('door_handle', 'la poignée de porte', 'Pour ouvrir la porte de dehors.',
     'Barre peinte dans un creux, sur la porte avant.', [56, 428, 180, 156], 0.4),
-  part('child_lock', 'la sécurité enfant', 'Elle empêche un enfant d’ouvrir la porte arrière de l’intérieur.',
+  part('child_lock', 'la sécurité enfant', 'L’enfant ne peut plus ouvrir la porte arrière de l’intérieur.',
     'Petite commande ronde sur la tranche de la porte arrière ouverte.', [250, 500, 158, 178], 0.5),
-  part('pressure_plate', 'la plaque de pression des pneus', 'Elle indique la pression à mettre selon la charge.',
+  part('pressure_plate', 'la plaque de pression des pneus', 'Elle donne la pression à mettre selon la charge.',
     'Étiquette avec un tableau, sur le montant dans l’ouverture de porte.', [476, 394, 146, 236], 0.15),
-  part('fuel_flap', 'la trappe à carburant', 'Elle protège le bouchon du réservoir.',
+  part('fuel_flap', 'la trappe à carburant', 'Le bouchon du réservoir est derrière.',
     'Volet ouvert sur l’aile arrière, avec un bouchon.', [950, 782, 226, 194], 0.3),
-  part('tyre_sidewall', 'le flanc du pneu', 'Les inscriptions y donnent les dimensions et les caractéristiques du pneu.',
+  part('tyre_sidewall', 'le flanc du pneu', 'On y lit les dimensions et les caractéristiques du pneu.',
     'Anneau de gomme avec des inscriptions, autour de la jante.', [650, 890, 290, 142], 0.4),
-  part('tyre_twi', "le repère du témoin d'usure", "Il indique où regarder, dans la rainure, le témoin qui montre l'usure du pneu.",
+  part('tyre_twi', "le repère du témoin d'usure", "Il montre dans quelle rainure chercher le témoin d'usure.",
     'Petite inscription avec un triangle sur le bord du pneu, reprise en grand à côté.', [82, 1040, 528, 356], 0.3),
 ];
 

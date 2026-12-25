@@ -20,7 +20,7 @@ struct HundredView: View {
     var body: some View {
         NavigationStack(path: $path) {
             Page { size in
-                Text("Chaque lampe s’allume à mesure que ses trois questions deviennent solides. Touche un numéro pour lire.")
+                Text("Plus tes réponses sont solides, plus la lampe brille. Touche un numéro pour lire ses questions.")
                     .font(.subheadline)
                     .foregroundStyle(Color.softText)
                 grid(width: size.width - 40)

@@ -5,21 +5,21 @@ const zone = (x, y, w, h) => [+(x / 1200).toFixed(4), +(y / 1500).toFixed(4), +(
 const part = (id, name, role, look, frame, corner) => ({ id, scene: 'console', name, role, look, frame: zone(...frame), corner });
 
 export const parts = [
-  part('hazard_switch', 'les feux de détresse', 'Ils font clignoter les quatre clignotants pour signaler un danger.',
+  part('hazard_switch', 'les feux de détresse', 'Les quatre clignotants s’allument pour signaler un danger.',
     'Grand bouton rouge avec un triangle, au milieu sous les aérateurs.', [465, 428, 270, 176], 0.3),
-  part('windscreen_air', 'le désembuage du pare-brise', "Il envoie l'air sur le pare-brise pour enlever la buée.",
+  part('windscreen_air', 'le désembuage du pare-brise', "L'air part sur le pare-brise pour enlever la buée.",
     'Touche avec un pare-brise arrondi et des flèches ondulées.', [110, 652, 232, 184], 0.25),
-  part('rear_defrost', 'le dégivrage de la lunette arrière', 'Il chauffe la vitre arrière pour enlever buée et givre.',
+  part('rear_defrost', 'le dégivrage de la lunette arrière', 'Ça chauffe la vitre arrière contre la buée et le givre.',
     'Touche avec un rectangle et des flèches ondulées.', [360, 652, 232, 184], 0.25),
-  part('recirc', "le recyclage de l'air", "Il isole l'habitacle de l'air extérieur.",
+  part('recirc', "le recyclage de l'air", "Il coupe l'air qui vient de dehors.",
     'Touche avec une voiture et une flèche en boucle.', [608, 652, 232, 184], 0.25),
-  part('ac', 'la climatisation', "Elle refroidit et assèche l'air, ce qui aide à désembuer.",
+  part('ac', 'la climatisation', "Elle refroidit et sèche l'air, ça aide à désembuer.",
     'Touche marquée de deux lettres.', [858, 652, 232, 184], 0.25),
-  part('temperature', 'la commande de température', "Elle règle l'air plus chaud ou plus froid.",
+  part('temperature', 'la commande de température', 'Pour un air plus chaud ou plus froid.',
     'Molette ronde avec une échelle bleue et rouge.', [134, 876, 352, 318], 1),
-  part('fan', 'la commande de ventilation', "Elle règle la force de l'air soufflé.",
+  part('fan', 'la commande de ventilation', 'Elle règle la force de la soufflerie.',
     'Molette ronde avec des chiffres et une hélice.', [714, 876, 352, 318], 1),
-  part('airbag_off', "la désactivation de l'airbag passager", 'Elle coupe l’airbag pour installer un siège enfant dos à la route.',
+  part('airbag_off', "la désactivation de l'airbag passager", 'Elle coupe l’airbag pour un siège enfant dos à la route.',
     'Serrure à clé avec deux positions, sur le bas de la console.', [405, 1214, 390, 206], 0.25),
 ];
 

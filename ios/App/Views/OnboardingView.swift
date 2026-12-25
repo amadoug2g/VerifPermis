@@ -23,9 +23,9 @@ struct OnboardingView: View {
                 Text("Trois points")
                     .font(.largeTitle.weight(.bold))
                     .accessibilityAddTraits(.isHeader)
-                Text("À l’examen, l’inspecteur lit les deux derniers chiffres du compteur. Ils désignent trois questions, un point chacune.")
+                Text("Le jour J, l’inspecteur lit les deux derniers chiffres du compteur. Ça donne tes trois questions, un point chacune.")
                     .font(.title3)
-                Text("Ici, tu touches les vraies pièces de la voiture, tu réponds de mémoire, et ce que tu rates revient au bon moment.")
+                Text("Ici, tu touches les pièces de la voiture et tu réponds de mémoire. Ce que tu rates revient.")
                     .font(.body)
                     .foregroundStyle(Color.softText)
 

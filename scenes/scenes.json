@@ -3,7 +3,7 @@
     "id": "speedometer",
     "scene": "poste",
     "name": "le compteur de vitesse",
-    "role": "Il indique la vitesse de la voiture en kilomètres par heure.",
+    "role": "Il donne ta vitesse en kilomètres par heure.",
     "look": "Grand cadran rond à gauche du combiné, gradué, avec une aiguille.",
     "frame": [
       0.2608,
@@ -17,7 +17,7 @@
     "id": "fuel_gauge",
     "scene": "poste",
     "name": "la jauge de carburant",
-    "role": "Elle indique la quantité de carburant qui reste dans le réservoir.",
+    "role": "Elle dit ce qu’il reste dans le réservoir.",
     "look": "Cadran rond à droite du combiné, avec une aiguille entre deux repères.",
     "frame": [
       0.5167,
@@ -31,7 +31,7 @@
     "id": "light_stalk",
     "scene": "poste",
     "name": "la commande des feux",
-    "role": "Elle allume les feux et actionne les clignotants.",
+    "role": "Avec elle, tu allumes les feux et tu mets le clignotant.",
     "look": "Levier à gauche derrière le volant, avec une bague tournante à symboles.",
     "frame": [
       0.0483,
@@ -45,7 +45,7 @@
     "id": "wiper_stalk",
     "scene": "poste",
     "name": "la commande des essuie-glaces",
-    "role": "Elle met en route les essuie-glaces et le lave-glace.",
+    "role": "Elle commande les essuie-glaces et le lave-glace.",
     "look": "Levier à droite derrière le volant, avec des positions gravées.",
     "frame": [
       0.7517,
@@ -59,7 +59,7 @@
     "id": "cruise",
     "scene": "poste",
     "name": "le régulateur de vitesse",
-    "role": "Il maintient la vitesse choisie sans toucher à l’accélérateur.",
+    "role": "Il garde ta vitesse sans que tu accélères.",
     "look": "Groupe de boutons sur la branche gauche du volant.",
     "frame": [
       0.2367,
@@ -73,7 +73,7 @@
     "id": "horn",
     "scene": "poste",
     "name": "l'avertisseur sonore",
-    "role": "Il sert à signaler un danger immédiat.",
+    "role": "C’est pour signaler un danger immédiat.",
     "look": "Grand coussin au centre du volant.",
     "frame": [
       0.3817,
@@ -87,7 +87,7 @@
     "id": "limiter",
     "scene": "poste",
     "name": "le limiteur de vitesse",
-    "role": "Il empêche de dépasser la vitesse choisie.",
+    "role": "Il t’empêche de dépasser la vitesse choisie.",
     "look": "Groupe de boutons sur la branche droite du volant.",
     "frame": [
       0.625,
@@ -101,7 +101,7 @@
     "id": "headlamp_level",
     "scene": "poste",
     "name": "la commande de réglage de hauteur des feux",
-    "role": "Elle abaisse le faisceau quand la voiture est chargée.",
+    "role": "On baisse les feux avec quand la voiture est chargée.",
     "look": "Molette verticale numérotée sur le bas de la planche, à gauche du volant.",
     "frame": [
       0.0317,
@@ -115,7 +115,7 @@
     "id": "wheel_adjust",
     "scene": "poste",
     "name": "la commande de réglage du volant",
-    "role": "Elle débloque la colonne pour régler la hauteur et la profondeur du volant.",
+    "role": "Elle débloque le volant pour régler sa hauteur et sa profondeur.",
     "look": "Levier sous la colonne de direction, au-dessous du volant.",
     "frame": [
       0.3875,
@@ -129,7 +129,7 @@
     "id": "light_indicator",
     "scene": "voyants",
     "name": "le voyant des clignotants",
-    "role": "Il clignote quand un clignotant est en marche.",
+    "role": "Il clignote avec ton clignotant.",
     "look": "Voyant vert en forme de flèche.",
     "frame": [
       0.1042,
@@ -149,7 +149,7 @@
     "id": "light_highbeam",
     "scene": "voyants",
     "name": "le voyant des feux de route",
-    "role": "Il signale que les feux de route sont allumés.",
+    "role": "Tes feux de route sont allumés.",
     "look": "Voyant bleu, un phare avec des traits droits.",
     "frame": [
       0.2958,
@@ -163,7 +163,7 @@
     "id": "light_rearfog",
     "scene": "voyants",
     "name": "le voyant du feu de brouillard arrière",
-    "role": "Il signale que le feu de brouillard arrière est allumé.",
+    "role": "Ton feu de brouillard arrière est allumé.",
     "look": "Voyant orange, un phare avec des traits barrés d’une ligne ondulée.",
     "frame": [
       0.5125,
@@ -177,7 +177,7 @@
     "id": "light_oil",
     "scene": "voyants",
     "name": "le voyant de pression d'huile",
-    "role": "Il signale une pression d'huile insuffisante : il faut s'arrêter.",
+    "role": "La pression d'huile est trop basse : il faut s'arrêter.",
     "look": "Voyant rouge en forme de burette avec une goutte.",
     "frame": [
       0.1542,
@@ -191,7 +191,7 @@
     "id": "light_temp",
     "scene": "voyants",
     "name": "le voyant de température du liquide de refroidissement",
-    "role": "Il signale que le moteur surchauffe : il faut s'arrêter.",
+    "role": "Le moteur surchauffe : il faut s'arrêter.",
     "look": "Voyant rouge, un thermomètre dans un liquide.",
     "frame": [
       0.3958,
@@ -205,7 +205,7 @@
     "id": "light_battery",
     "scene": "voyants",
     "name": "le voyant de charge de la batterie",
-    "role": "Il signale que la batterie n'est plus rechargée.",
+    "role": "La batterie ne se recharge plus.",
     "look": "Voyant rouge en forme de batterie avec deux bornes.",
     "frame": [
       0.6375,
@@ -219,7 +219,7 @@
     "id": "light_brake",
     "scene": "voyants",
     "name": "le voyant de frein",
-    "role": "Il signale le frein à main serré ou un défaut du circuit de freinage.",
+    "role": "Le frein à main est serré, ou le freinage a un défaut.",
     "look": "Voyant rouge, un point d’exclamation dans un cercle entre parenthèses.",
     "frame": [
       0.1542,
@@ -233,7 +233,7 @@
     "id": "light_door",
     "scene": "voyants",
     "name": "le voyant de porte ouverte",
-    "role": "Il signale une porte ou le coffre mal fermé.",
+    "role": "Une porte ou le coffre est mal fermé.",
     "look": "Voyant rouge, une voiture vue de dessus portières ouvertes.",
     "frame": [
       0.3958,
@@ -247,7 +247,7 @@
     "id": "light_belt",
     "scene": "voyants",
     "name": "le voyant de ceinture",
-    "role": "Il signale qu'une ceinture de sécurité n'est pas attachée.",
+    "role": "Une ceinture n'est pas attachée.",
     "look": "Voyant rouge, une personne assise avec sa ceinture.",
     "frame": [
       0.6375,
@@ -261,7 +261,7 @@
     "id": "light_tpms",
     "scene": "voyants",
     "name": "le voyant de pression des pneus",
-    "role": "Il signale un pneu sous-gonflé.",
+    "role": "Un pneu est sous-gonflé.",
     "look": "Voyant orange, un pneu en coupe avec un point d’exclamation.",
     "frame": [
       0.3958,
@@ -275,7 +275,7 @@
     "id": "hazard_switch",
     "scene": "console",
     "name": "les feux de détresse",
-    "role": "Ils font clignoter les quatre clignotants pour signaler un danger.",
+    "role": "Les quatre clignotants s’allument pour signaler un danger.",
     "look": "Grand bouton rouge avec un triangle, au milieu sous les aérateurs.",
     "frame": [
       0.3875,
@@ -289,7 +289,7 @@
     "id": "windscreen_air",
     "scene": "console",
     "name": "le désembuage du pare-brise",
-    "role": "Il envoie l'air sur le pare-brise pour enlever la buée.",
+    "role": "L'air part sur le pare-brise pour enlever la buée.",
     "look": "Touche avec un pare-brise arrondi et des flèches ondulées.",
     "frame": [
       0.0917,
@@ -303,7 +303,7 @@
     "id": "rear_defrost",
     "scene": "console",
     "name": "le dégivrage de la lunette arrière",
-    "role": "Il chauffe la vitre arrière pour enlever buée et givre.",
+    "role": "Ça chauffe la vitre arrière contre la buée et le givre.",
     "look": "Touche avec un rectangle et des flèches ondulées.",
     "frame": [
       0.3,
@@ -317,7 +317,7 @@
     "id": "recirc",
     "scene": "console",
     "name": "le recyclage de l'air",
-    "role": "Il isole l'habitacle de l'air extérieur.",
+    "role": "Il coupe l'air qui vient de dehors.",
     "look": "Touche avec une voiture et une flèche en boucle.",
     "frame": [
       0.5067,
@@ -331,7 +331,7 @@
     "id": "ac",
     "scene": "console",
     "name": "la climatisation",
-    "role": "Elle refroidit et assèche l'air, ce qui aide à désembuer.",
+    "role": "Elle refroidit et sèche l'air, ça aide à désembuer.",
     "look": "Touche marquée de deux lettres.",
     "frame": [
       0.715,
@@ -345,7 +345,7 @@
     "id": "temperature",
     "scene": "console",
     "name": "la commande de température",
-    "role": "Elle règle l'air plus chaud ou plus froid.",
+    "role": "Pour un air plus chaud ou plus froid.",
     "look": "Molette ronde avec une échelle bleue et rouge.",
     "frame": [
       0.1117,
@@ -359,7 +359,7 @@
     "id": "fan",
     "scene": "console",
     "name": "la commande de ventilation",
-    "role": "Elle règle la force de l'air soufflé.",
+    "role": "Elle règle la force de la soufflerie.",
     "look": "Molette ronde avec des chiffres et une hélice.",
     "frame": [
       0.595,
@@ -373,7 +373,7 @@
     "id": "airbag_off",
     "scene": "console",
     "name": "la désactivation de l'airbag passager",
-    "role": "Elle coupe l’airbag pour installer un siège enfant dos à la route.",
+    "role": "Elle coupe l’airbag pour un siège enfant dos à la route.",
     "look": "Serrure à clé avec deux positions, sur le bas de la console.",
     "frame": [
       0.3375,
@@ -387,7 +387,7 @@
     "id": "coolant",
     "scene": "capot",
     "name": "le bocal de liquide de refroidissement",
-    "role": "Il permet de vérifier le niveau du liquide qui refroidit le moteur.",
+    "role": "On y voit le niveau du liquide qui refroidit le moteur.",
     "look": "Vase translucide avec un liquide rose et un bouchon noir, au fond à gauche.",
     "frame": [
       0.0933,
@@ -401,7 +401,7 @@
     "id": "brake_fluid",
     "scene": "capot",
     "name": "le bocal de liquide de frein",
-    "role": "Il permet de vérifier le niveau du liquide de frein.",
+    "role": "On y voit le niveau du liquide de frein.",
     "look": "Petit réservoir clair à bouchon jaune, au fond à droite.",
     "frame": [
       0.6667,
@@ -415,7 +415,7 @@
     "id": "battery",
     "scene": "capot",
     "name": "la batterie",
-    "role": "Elle alimente le démarreur et les équipements électriques.",
+    "role": "Elle fait tourner le démarreur et tout l’électrique.",
     "look": "Bloc rectangulaire avec deux bornes, à droite.",
     "frame": [
       0.6433,
@@ -429,7 +429,7 @@
     "id": "oil_fill",
     "scene": "capot",
     "name": "le bouchon de remplissage d'huile",
-    "role": "Il sert à ajouter de l'huile dans le moteur.",
+    "role": "C'est par là qu'on ajoute de l'huile.",
     "look": "Bouchon rond marqué d’un symbole, sur le dessus du moteur.",
     "frame": [
       0.405,
@@ -443,7 +443,7 @@
     "id": "air_filter",
     "scene": "capot",
     "name": "le filtre à air",
-    "role": "Il retient les poussières de l'air aspiré par le moteur.",
+    "role": "Il arrête les poussières avant qu'elles entrent dans le moteur.",
     "look": "Grand boîtier noir nervuré avec un gros conduit, à gauche.",
     "frame": [
       0.0933,
@@ -457,7 +457,7 @@
     "id": "oil_dipstick",
     "scene": "capot",
     "name": "la jauge d'huile",
-    "role": "Elle permet de contrôler le niveau d'huile du moteur.",
+    "role": "Avec elle, on contrôle le niveau d'huile.",
     "look": "Petite poignée jaune en boucle, devant le moteur.",
     "frame": [
       0.4833,
@@ -471,7 +471,7 @@
     "id": "washer_fill",
     "scene": "capot",
     "name": "le remplissage du lave-glace",
-    "role": "Il sert à ajouter le liquide qui nettoie le pare-brise.",
+    "role": "C’est là qu’on verse le produit pour le pare-brise.",
     "look": "Bouchon bleu au bout d’un col, à l’avant à gauche.",
     "frame": [
       0.1067,
@@ -485,7 +485,7 @@
     "id": "front_bulb",
     "scene": "capot",
     "name": "le bloc de l’ampoule avant",
-    "role": "Il donne accès à l'ampoule du feu avant pour la remplacer.",
+    "role": "Par là, on change l'ampoule du feu avant.",
     "look": "Arrière d’un phare avec un couvercle rond et son câble, au coin avant.",
     "frame": [
       0.71,
@@ -505,7 +505,7 @@
     "id": "bonnet_latch",
     "scene": "capot",
     "name": "le crochet du capot",
-    "role": "Il retient le capot fermé et se déverrouille à la main avant de l’ouvrir.",
+    "role": "Il retient le capot. Tu le lâches à la main pour ouvrir.",
     "look": "Serrure en métal au milieu de la traverse avant.",
     "frame": [
       0.3917,
@@ -519,7 +519,7 @@
     "id": "wipers_front",
     "scene": "avant",
     "name": "les essuie-glaces avant",
-    "role": "Ils balaient la pluie et les saletés du pare-brise.",
+    "role": "Ils chassent la pluie et la saleté du pare-brise.",
     "look": "Deux longues lames sombres couchées au bas du pare-brise.",
     "frame": [
       0.2083,
@@ -533,7 +533,7 @@
     "id": "washer_jets",
     "scene": "avant",
     "name": "les gicleurs de lave-glace",
-    "role": "Ils projettent le liquide lave-glace sur le pare-brise.",
+    "role": "Ils envoient le produit sur le pare-brise.",
     "look": "Petites buses à l’arrière du capot, près du pare-brise.",
     "frame": [
       0.2267,
@@ -553,7 +553,7 @@
     "id": "bonnet",
     "scene": "avant",
     "name": "le capot",
-    "role": "Il protège le moteur et donne accès aux niveaux.",
+    "role": "Dessous, il y a le moteur et les niveaux.",
     "look": "Large panneau peint entre le pare-brise et la calandre.",
     "frame": [
       0.3708,
@@ -567,7 +567,7 @@
     "id": "indicator_front",
     "scene": "avant",
     "name": "le clignotant avant",
-    "role": "Il annonce un changement de direction.",
+    "role": "Il annonce que tu vas tourner ou changer de file.",
     "look": "Bande orange à l’extrémité extérieure du bloc optique.",
     "frame": [
       0.065,
@@ -587,7 +587,7 @@
     "id": "headlamp",
     "scene": "avant",
     "name": "le feu avant",
-    "role": "Il éclaire la route la nuit et par mauvaise visibilité.",
+    "role": "Il éclaire la nuit et quand on voit mal.",
     "look": "Lentille ronde au milieu du bloc optique.",
     "frame": [
       0.1825,
@@ -607,7 +607,7 @@
     "id": "drl",
     "scene": "avant",
     "name": "les feux de jour",
-    "role": "Ils rendent la voiture plus visible en plein jour.",
+    "role": "Avec eux, on voit mieux ta voiture en plein jour.",
     "look": "Fine signature lumineuse blanche dans le bloc optique, côté calandre.",
     "frame": [
       0.3,
@@ -627,7 +627,7 @@
     "id": "plate_front",
     "scene": "avant",
     "name": "la plaque d’immatriculation avant",
-    "role": "Elle identifie le véhicule et doit rester lisible.",
+    "role": "Elle identifie la voiture et doit rester lisible.",
     "look": "Rectangle blanc avec des lettres et des chiffres, sur le pare-chocs.",
     "frame": [
       0.35,
@@ -661,7 +661,7 @@
     "id": "wiper_rear",
     "scene": "arriere",
     "name": "l'essuie-glace arrière",
-    "role": "Il nettoie la vitre arrière.",
+    "role": "Il essuie la vitre arrière.",
     "look": "Une lame sombre au bas de la vitre arrière.",
     "frame": [
       0.3583,
@@ -675,7 +675,7 @@
     "id": "indicator_rear",
     "scene": "arriere",
     "name": "le clignotant arrière",
-    "role": "Il prévient les usagers qui suivent d’un changement de direction.",
+    "role": "Derrière, il annonce que tu vas tourner ou changer de file.",
     "look": "Bloc orange à l’extrémité extérieure du feu arrière.",
     "frame": [
       0.065,
@@ -695,7 +695,7 @@
     "id": "brake_light",
     "scene": "arriere",
     "name": "le feu stop",
-    "role": "Il s’allume au freinage pour prévenir ceux qui suivent.",
+    "role": "Il s’allume quand tu freines.",
     "look": "Grand bloc rouge au milieu du feu arrière.",
     "frame": [
       0.1825,
@@ -715,7 +715,7 @@
     "id": "position_rear",
     "scene": "arriere",
     "name": "le feu de position arrière",
-    "role": "Il signale la présence de la voiture la nuit.",
+    "role": "La nuit, il montre que ta voiture est là.",
     "look": "Fine signature rouge du côté intérieur du feu arrière.",
     "frame": [
       0.3,
@@ -735,7 +735,7 @@
     "id": "boot",
     "scene": "arriere",
     "name": "le coffre",
-    "role": "Il contient les bagages et les équipements.",
+    "role": "Pour les bagages et les équipements.",
     "look": "Grand panneau peint entre les feux, avec sa poignée.",
     "frame": [
       0.42,
@@ -749,7 +749,7 @@
     "id": "plate_light",
     "scene": "arriere",
     "name": "l'éclairage de la plaque",
-    "role": "Il rend la plaque arrière lisible la nuit.",
+    "role": "La nuit, il rend la plaque arrière lisible.",
     "look": "Deux petites lampes blanches dans une moulure sombre.",
     "frame": [
       0.3667,
@@ -763,7 +763,7 @@
     "id": "plate_rear",
     "scene": "arriere",
     "name": "la plaque d’immatriculation arrière",
-    "role": "Elle identifie le véhicule et doit rester lisible.",
+    "role": "Elle identifie la voiture et doit rester lisible.",
     "look": "Rectangle blanc avec des lettres et des chiffres.",
     "frame": [
       0.35,
@@ -777,7 +777,7 @@
     "id": "rear_fog",
     "scene": "arriere",
     "name": "le feu de brouillard arrière",
-    "role": "Il rend la voiture visible dans un brouillard épais ou sous la neige.",
+    "role": "On te voit avec dans un brouillard épais ou sous la neige.",
     "look": "Lampe rouge à gauche dans le bas du pare-chocs.",
     "frame": [
       0.09,
@@ -791,7 +791,7 @@
     "id": "reversing_light",
     "scene": "arriere",
     "name": "le feu de recul",
-    "role": "Il s’allume en marche arrière et éclaire derrière la voiture.",
+    "role": "Il s’allume en marche arrière et éclaire derrière.",
     "look": "Lampe blanche à droite dans le bas du pare-chocs.",
     "frame": [
       0.775,
@@ -825,7 +825,7 @@
     "id": "door_handle",
     "scene": "cote",
     "name": "la poignée de porte",
-    "role": "Elle permet d’ouvrir la portière depuis l’extérieur.",
+    "role": "Pour ouvrir la porte de dehors.",
     "look": "Barre peinte dans un creux, sur la porte avant.",
     "frame": [
       0.0467,
@@ -839,7 +839,7 @@
     "id": "child_lock",
     "scene": "cote",
     "name": "la sécurité enfant",
-    "role": "Elle empêche un enfant d’ouvrir la porte arrière de l’intérieur.",
+    "role": "L’enfant ne peut plus ouvrir la porte arrière de l’intérieur.",
     "look": "Petite commande ronde sur la tranche de la porte arrière ouverte.",
     "frame": [
       0.2083,
@@ -853,7 +853,7 @@
     "id": "pressure_plate",
     "scene": "cote",
     "name": "la plaque de pression des pneus",
-    "role": "Elle indique la pression à mettre selon la charge.",
+    "role": "Elle donne la pression à mettre selon la charge.",
     "look": "Étiquette avec un tableau, sur le montant dans l’ouverture de porte.",
     "frame": [
       0.3967,
@@ -867,7 +867,7 @@
     "id": "fuel_flap",
     "scene": "cote",
     "name": "la trappe à carburant",
-    "role": "Elle protège le bouchon du réservoir.",
+    "role": "Le bouchon du réservoir est derrière.",
     "look": "Volet ouvert sur l’aile arrière, avec un bouchon.",
     "frame": [
       0.7917,
@@ -881,7 +881,7 @@
     "id": "tyre_sidewall",
     "scene": "cote",
     "name": "le flanc du pneu",
-    "role": "Les inscriptions y donnent les dimensions et les caractéristiques du pneu.",
+    "role": "On y lit les dimensions et les caractéristiques du pneu.",
     "look": "Anneau de gomme avec des inscriptions, autour de la jante.",
     "frame": [
       0.5417,
@@ -895,7 +895,7 @@
     "id": "tyre_twi",
     "scene": "cote",
     "name": "le repère du témoin d'usure",
-    "role": "Il indique où regarder, dans la rainure, le témoin qui montre l'usure du pneu.",
+    "role": "Il montre dans quelle rainure chercher le témoin d'usure.",
     "look": "Petite inscription avec un triangle sur le bord du pneu, reprise en grand à côté.",
     "frame": [
       0.0683,
@@ -909,7 +909,7 @@
     "id": "mirror",
     "scene": "habitacle",
     "name": "le rétroviseur intérieur",
-    "role": "Il permet de voir derrière la voiture à travers la lunette arrière.",
+    "role": "Tu y vois derrière, à travers la lunette arrière.",
     "look": "Miroir horizontal fixé en haut du pare-brise.",
     "frame": [
       0.37,
@@ -923,7 +923,7 @@
     "id": "headrest",
     "scene": "habitacle",
     "name": "l'appui-tête",
-    "role": "Il limite le mouvement de la nuque en cas de choc.",
+    "role": "En cas de choc, il limite le mouvement de la nuque.",
     "look": "Coussin sur deux tiges, au sommet du siège avant gauche.",
     "frame": [
       0.14,
@@ -937,7 +937,7 @@
     "id": "seatbelt",
     "scene": "habitacle",
     "name": "la ceinture de sécurité",
-    "role": "Elle retient le corps en cas de choc.",
+    "role": "Elle retient ton corps en cas de choc.",
     "look": "Sangle avec une languette en métal, contre le montant gauche.",
     "frame": [
       0.0233,
@@ -951,7 +951,7 @@
     "id": "breathalyser",
     "scene": "habitacle",
     "name": "l'éthylotest",
-    "role": "Il permet d'estimer son alcoolémie avant de conduire.",
+    "role": "Il estime ton alcoolémie avant de conduire.",
     "look": "Petit appareil avec un embout, dans le vide-poche central.",
     "frame": [
       0.4067,
@@ -965,7 +965,7 @@
     "id": "documents",
     "scene": "habitacle",
     "name": "les documents du véhicule",
-    "role": "Permis, certificat d’immatriculation et assurance sont présentés en cas de contrôle.",
+    "role": "Permis, certificat d’immatriculation, assurance : on te les demande au contrôle.",
     "look": "Pochette avec des papiers, dans la boîte à gants ouverte.",
     "frame": [
       0.655,
@@ -979,7 +979,7 @@
     "id": "vest",
     "scene": "habitacle",
     "name": "le gilet de haute visibilité",
-    "role": "On l’enfile avant de sortir du véhicule arrêté au bord de la route.",
+    "role": "Tu l’enfiles avant de sortir, si la voiture est arrêtée au bord de la route.",
     "look": "Tissu jaune à bandes grises plié dans le rangement de la porte.",
     "frame": [
       0.725,
@@ -993,7 +993,7 @@
     "id": "isofix",
     "scene": "habitacle",
     "name": "les fixations Isofix",
-    "role": "Elles accrochent solidement un siège pour enfant.",
+    "role": "Elles tiennent solidement un siège enfant.",
     "look": "Deux ancrages métalliques dans le pli de la banquette arrière.",
     "frame": [
       0.1083,
@@ -1007,7 +1007,7 @@
     "id": "triangle",
     "scene": "habitacle",
     "name": "le triangle de présignalisation",
-    "role": "Placé en amont d’un véhicule en panne, il prévient les autres conducteurs.",
+    "role": "Posé avant la voiture en panne, il prévient les autres.",
     "look": "Long étui rouge posé sur la banquette.",
     "frame": [
       0.5183,

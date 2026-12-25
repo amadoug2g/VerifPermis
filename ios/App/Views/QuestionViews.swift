@@ -146,7 +146,7 @@ struct TapView: View {
     }
 
     private var variation: some View {
-        Text("Dans ta voiture, l’emplacement peut varier.")
+        Text("Dans ta voiture, ça peut être ailleurs.")
             .font(.footnote)
             .foregroundStyle(Color.softText)
     }
@@ -178,14 +178,14 @@ struct TapView: View {
             if let part = model.library.parts[id] {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(Wording.this(part.name, lead: "Ça")).font(.headline)
-                    Text("\(Wording.tidy(part.role)) Essaie encore une fois.").foregroundStyle(Color.softText)
+                    Text("\(Wording.tidy(part.role)) Essaie encore.").foregroundStyle(Color.softText)
                 }
                 .accessibilityElement(children: .combine)
                 .accessibilityIdentifier("wrong")
             }
         case .revealed(let outcome):
             VStack(alignment: .leading, spacing: 6) {
-                Verdict(title: outcome.point ? "Oui, un point" : outcome.found ? "Trouvé, sans le point" : "C’était ici", point: outcome.point)
+                Verdict(title: outcome.point ? "Oui, un point" : outcome.found ? "Trouvé, mais pas de point" : "C’était là", point: outcome.point)
                 Text(naming).font(.headline)
                 Text(question.why).foregroundStyle(Color.softText)
                 if let note = question.note { Text(note).font(.footnote).foregroundStyle(Color.softText) }
@@ -199,7 +199,7 @@ struct TapView: View {
         let phase = model.act { s, q in s.tap(id, on: q) }
         if case .revealed(let outcome) = phase, outcome.found { Haptics.hit() } else { Haptics.miss() }
         if let phase, let part = model.library.parts[id] {
-            let spoken: String = if case .secondTry = phase { "\(Wording.this(part.name, lead: "Ça")) Essaie encore une fois." }
+            let spoken: String = if case .secondTry = phase { "\(Wording.this(part.name, lead: "Ça")) Essaie encore." }
                 else { naming }
             AccessibilityNotification.Announcement(spoken).post()
         }
@@ -425,7 +425,7 @@ struct RecallView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(point.text).font(.title3.weight(.medium)).multilineTextAlignment(.leading)
                     if !point.required && question.need == nil {
-                        Text("En plus, pas exigé").font(.footnote).foregroundStyle(Color.softText)
+                        Text("Pas obligatoire pour le point").font(.footnote).foregroundStyle(Color.softText)
                     }
                 }
                 Spacer(minLength: 0)

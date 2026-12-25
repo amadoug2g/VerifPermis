@@ -49,13 +49,13 @@ struct ResultView: View {
                 .buttonStyle(ActionButton())
                 .accessibilityIdentifier("again")
             } else {
-                Button("Retour au tableau de bord") { model.leave() }
+                Button("Retour à l’accueil") { model.leave() }
                     .buttonStyle(ActionButton())
                     .accessibilityIdentifier("home")
             }
         } secondary: {
             if exam {
-                Button("Retour au tableau de bord") { model.leave() }
+                Button("Retour à l’accueil") { model.leave() }
                     .buttonStyle(BareButton())
                     .accessibilityIdentifier("home")
             }
@@ -94,12 +94,12 @@ struct ResultView: View {
     }
 
     private var sentence: String {
-        guard exam else { return session.missed.isEmpty ? "Tout est revenu." : "Le reste reviendra bientôt." }
+        guard exam else { return session.missed.isEmpty ? "Tu as tout retrouvé." : "Le reste reviendra." }
         switch session.score {
-        case 3: return "Les trois points. Comme ça le jour venu."
-        case 2: return "Deux points. Le troisième est juste là."
-        case 1: return "Un point. Il en reste deux à prendre."
-        default: return "Pas de point cette fois. Elles reviendront."
+        case 3: return "3 sur 3. Pareil le jour J."
+        case 2: return "2 sur 3."
+        case 1: return "1 sur 3."
+        default: return "0 sur 3. Elles reviendront."
         }
     }
 }

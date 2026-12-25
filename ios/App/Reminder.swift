@@ -11,7 +11,7 @@ enum Reminder {
         guard (try? await center.requestAuthorization(options: [.alert, .sound])) == true else { return false }
         let content = UNMutableNotificationContent()
         content.title = "Trois points"
-        content.body = "Quelques minutes au compteur, et tu avances vers tes trois points."
+        content.body = "Tu as cinq minutes ? Fais un scénario."
         content.sound = .default
         let when = DateComponents(hour: minute / 60, minute: minute % 60)
         let request = UNNotificationRequest(identifier: id, content: content, trigger: UNCalendarNotificationTrigger(dateMatching: when, repeats: true))

@@ -6,9 +6,9 @@
       "kind": "tap",
       "theme": "interieur",
       "ask": "Montrez la commande de réglage de hauteur des feux.",
-      "reask": "Ton coffre est plein et l’arrière de la voiture s’affaisse. Sur quoi agis-tu avant de partir de nuit ?",
+      "reask": "Coffre plein, l’arrière s’est affaissé, et tu pars de nuit. Tu règles quoi ?",
       "answer": "Dispositif situé en général à gauche du volant.",
-      "why": "Quand l’arrière est chargé, l’avant se relève et tes feux éclairent trop haut. Cette commande les rabaisse.",
+      "why": "Chargée à l’arrière, la voiture lève le nez et tes feux montent. Là, tu les redescends.",
       "scene": "poste",
       "targets": [
         "headlamp_level"
@@ -19,9 +19,9 @@
       "kind": "tap",
       "theme": "exterieur",
       "ask": "Montrez où s’effectue le remplissage du produit lave-glace.",
-      "reask": "Plus rien ne sort quand tu veux nettoyer ton pare-brise. Sous le capot, où verses-tu le produit ?",
+      "reask": "Tu veux laver ton pare-brise et plus rien ne sort. Sous le capot, tu verses le produit où ?",
       "answer": "Ouvrir le capot et montrer le bocal de lave-glace.",
-      "why": "Vérifie le symbole du bouchon avant de verser : un produit mis dans le mauvais bocal peut causer des dégâts.",
+      "why": "Regarde le symbole du bouchon avant de verser. Se tromper de bocal peut causer des dégâts.",
       "scene": "capot",
       "targets": [
         "washer_fill"
@@ -32,9 +32,9 @@
       "kind": "tap",
       "theme": "interieur",
       "ask": "Mettez le rétroviseur intérieur en position « nuit ».",
-      "reask": "Il fait nuit et les phares de la voiture qui te suit te gênent. Que manipules-tu dans l’habitacle ?",
+      "reask": "Il fait nuit et la voiture derrière t’éblouit avec ses phares. Qu’est-ce que tu manipules dans l’habitacle ?",
       "answer": "Basculer le rétroviseur en position « nuit ». Si le véhicule a un système automatique, l’indiquer.",
-      "why": "La position nuit renvoie moins de lumière vers tes yeux, et tu continues à voir derrière toi.",
+      "why": "Tu vois toujours derrière toi, avec moins de lumière dans les yeux.",
       "scene": "habitacle",
       "targets": [
         "mirror"
@@ -45,9 +45,9 @@
       "kind": "tap",
       "theme": "exterieur",
       "ask": "Contrôlez l’état du flanc sur l’un des pneumatiques.",
-      "reask": "Tu as heurté un trottoir en te garant. Quelle partie du pneu regardes-tu sur le côté de la roue ?",
+      "reask": "Tu as tapé un trottoir en te garant. Sur le côté de la roue, tu regardes quelle partie du pneu ?",
       "answer": "En bon état (toute anomalie doit être signalée).",
-      "why": "Le flanc encaisse les chocs contre les trottoirs. Une coupure ou une hernie à cet endroit peut faire éclater le pneu.",
+      "why": "Une coupure ou une hernie à cet endroit, et le pneu peut éclater.",
       "scene": "cote",
       "targets": [
         "tyre_sidewall"
@@ -58,9 +58,9 @@
       "kind": "tap",
       "theme": "interieur",
       "ask": "Faites fonctionner les essuie-glaces avant du véhicule sur la position la plus rapide.",
-      "reask": "Une averse très violente s’abat sur ton pare-brise. Sur quoi agis-tu pour balayer au maximum ?",
+      "reask": "Il tombe des cordes. Montre comment balayer au maximum.",
       "answer": "Actionner la commande des essuie-glaces et la placer sur la position la plus rapide.",
-      "why": "Sous une forte pluie, seul un balayage rapide te laisse le temps de voir la route entre deux passages.",
+      "why": "Sous une grosse averse, les autres vitesses sont trop lentes pour voir la route.",
       "scene": "poste",
       "targets": [
         "wiper_stalk"
@@ -71,9 +71,9 @@
       "kind": "tap",
       "theme": "exterieur",
       "ask": "Vérifiez l’état et la propreté des plaques d’immatriculation.",
-      "reask": "Tu rentres d’un chemin boueux. Qu’est-ce qui doit rester lisible pour identifier ta voiture ? Montre-le à l’avant.",
+      "reask": "Tu sors d’un chemin boueux. Qu’est-ce qui doit rester lisible pour qu’on identifie ta voiture ? Montre-le à l’avant.",
       "answer": "Vérification des plaques à l’avant et à l’arrière, propres et en bon état (toute anomalie doit être signalée).",
-      "why": "Une plaque sale ou abîmée empêche d’identifier la voiture. Contrôle toujours l’avant et l’arrière.",
+      "why": "Il y en a deux à contrôler, à l’avant et à l’arrière.",
       "scene": "avant",
       "targets": [
         "plate_front"
@@ -84,9 +84,9 @@
       "kind": "tap",
       "theme": "interieur",
       "ask": "Vérifiez la présence du gilet de haute visibilité.",
-      "reask": "Tu tombes en panne de nuit. Avant d’ouvrir ta portière, qu’est-ce que tu dois pouvoir attraper ?",
+      "reask": "Panne en pleine nuit. Avant d’ouvrir ta portière, tu dois pouvoir attraper quoi ?",
       "answer": "Indiquer où il se trouve, sans obligation de le sortir.",
-      "why": "Le gilet s’enfile avant de sortir, il doit donc être à portée de main depuis ton siège.",
+      "why": "Tu l’enfiles avant de sortir. Il doit donc être à portée de main depuis ton siège.",
       "scene": "habitacle",
       "targets": [
         "vest"
@@ -97,9 +97,9 @@
       "kind": "tap",
       "theme": "exterieur",
       "ask": "Montrez où s’effectue le contrôle du niveau du liquide de frein.",
-      "reask": "Tu veux t’assurer que ton circuit de freinage ne manque de rien. Où regardes-tu sous le capot ?",
+      "reask": "Ton circuit de freinage manque peut-être de liquide. Où est-ce que tu vérifies, sous le capot ?",
       "answer": "Ouvrir le capot et montrer que le niveau est entre le mini et le maxi.",
-      "why": "Les repères mini et maxi du bocal te disent en un coup d’œil si le niveau est correct.",
+      "why": "Le bocal a un repère mini et un repère maxi.",
       "scene": "capot",
       "targets": [
         "brake_fluid"
@@ -110,9 +110,9 @@
       "kind": "tap",
       "theme": "interieur",
       "ask": "Vérifiez la présence du certificat d’immatriculation du véhicule (ou carte grise).",
-      "reask": "Les forces de l’ordre te demandent les papiers de la voiture. Où vas-tu les chercher ?",
+      "reask": "La police te demande les papiers de la voiture. Ils sont où ?",
       "answer": "Montrer le certificat d’immatriculation. La photocopie est acceptée.",
-      "why": "C’est la carte d’identité de la voiture : elle permet de vérifier à qui et à quoi on a affaire.",
+      "why": "C’est la carte d’identité de la voiture.",
       "scene": "habitacle",
       "targets": [
         "documents"
@@ -123,9 +123,9 @@
       "kind": "tap",
       "theme": "exterieur",
       "ask": "Contrôlez l’état de tous les balais d’essuie-glace du véhicule.",
-      "reask": "Ton pare-brise reste strié après chaque passage. Quelles pièces vas-tu examiner à l’extérieur ?",
+      "reask": "Après chaque passage, ton pare-brise reste strié. Dehors, qu’est-ce que tu examines ?",
       "answer": "Contrôler à l’avant et à l’arrière que les balais sont en bon état.",
-      "why": "Un caoutchouc fendu ou durci essuie mal et te prive de visibilité. N’oublie pas le balai arrière.",
+      "why": "Un caoutchouc fendu ou durci essuie mal. N’oublie pas celui de l’arrière.",
       "scene": "avant",
       "targets": [
         "wipers_front"
@@ -136,9 +136,9 @@
       "kind": "tap",
       "theme": "interieur",
       "ask": "Montrez l’indicateur de niveau de carburant.",
-      "reask": "Avant un long trajet, tu veux savoir si tu dois passer à la pompe. Où regardes-tu ?",
+      "reask": "Tu pars loin. Où est-ce que tu regardes pour savoir s’il faut passer à la pompe ?",
       "answer": "Montrer l’indicateur de carburant sur le tableau de bord.",
-      "why": "Un coup d’œil avant de partir t’évite la panne sèche, dangereuse en pleine circulation.",
+      "why": "Tomber en panne sèche au milieu de la circulation, c’est dangereux.",
       "scene": "poste",
       "targets": [
         "fuel_gauge"
@@ -149,9 +149,9 @@
       "kind": "tap",
       "theme": "exterieur",
       "ask": "Montrez où s’effectue le remplissage du liquide de refroidissement.",
-      "reask": "Le niveau du liquide qui évite au moteur de surchauffer est trop bas. Où fais-tu l’appoint ?",
+      "reask": "Il n’y a plus assez du liquide qui empêche le moteur de surchauffer. Tu en remets où ?",
       "answer": "Ouvrir le capot et montrer le bocal.",
-      "why": "Ce circuit évacue la chaleur du moteur. Son bocal ne s’ouvre que moteur froid.",
+      "why": "N’ouvre ce bocal que moteur froid.",
       "scene": "capot",
       "targets": [
         "coolant"
@@ -162,9 +162,9 @@
       "kind": "tap",
       "theme": "interieur",
       "ask": "Actionnez le dégivrage de la lunette arrière et montrez le voyant ou le repère correspondant.",
-      "reask": "Un matin d’hiver, tu ne vois rien à travers la vitre arrière. Sur quoi appuies-tu ?",
+      "reask": "Matin d’hiver, la vitre arrière est toute givrée. Quel bouton ?",
       "answer": "Actionner la commande de dégivrage arrière et montrer le voyant ou le repère correspondant.",
-      "why": "Les fils de la vitre arrière chauffent et font disparaître givre et buée.",
+      "why": "Ça chauffe les fils dans la vitre. Givre et buée disparaissent.",
       "scene": "console",
       "targets": [
         "rear_defrost"
@@ -175,9 +175,9 @@
       "kind": "tap",
       "theme": "exterieur",
       "ask": "Contrôlez l’état, la propreté et le fonctionnement de tous les clignotants côté trottoir.",
-      "reask": "Avant de partir, tu veux être sûr que ton intention de te garer à droite se verra. Que contrôles-tu à l’avant ?",
+      "reask": "Tu veux être sûr qu’on verra que tu vas te garer à droite. À l’avant, tu contrôles quoi ?",
       "answer": "Vérification des clignotants, propres, en bon état et qui fonctionnent (toute anomalie doit être signalée).",
-      "why": "Côté trottoir, il y a un clignotant à l’avant, à l’arrière et souvent sur le flanc. Contrôle-les tous.",
+      "why": "Côté trottoir, il y en a devant, derrière et souvent sur le flanc. Fais-les tous.",
       "scene": "avant",
       "targets": [
         "indicator_front"
@@ -188,9 +188,9 @@
       "kind": "tap",
       "theme": "interieur",
       "ask": "Montrez le voyant d’alerte signalant une pression insuffisante d’huile dans le moteur.",
-      "reask": "En roulant, un voyant s’allume et t’avertit que le moteur n’est plus correctement lubrifié. Lequel ?",
+      "reask": "En roulant, un voyant te dit que le moteur n’est plus bien lubrifié. C’est lequel ?",
       "answer": "Montrer le voyant de pression d’huile.",
-      "why": "Son symbole est une burette d’huile. S’il s’allume en roulant, arrête-toi dès que possible et coupe le moteur.",
+      "why": "C’est la petite burette. Si elle s’allume en roulant, arrête-toi dès que possible et coupe le moteur.",
       "scene": "voyants",
       "targets": [
         "light_oil"
@@ -201,9 +201,9 @@
       "kind": "tap",
       "theme": "exterieur",
       "ask": "Contrôlez l’état, la propreté et le fonctionnement du ou des feux de brouillard arrière.",
-      "reask": "Du brouillard est annoncé. À l’arrière, quel feu vérifies-tu pour être repéré de loin ?",
+      "reask": "On annonce du brouillard. Derrière, tu vérifies quel feu pour qu’on te voie de loin ?",
       "answer": "Vérification des feux, propres, en bon état et qui fonctionnent (toute anomalie doit être signalée).",
-      "why": "Ce feu rouge puissant permet à celui qui te suit de te voir dans le brouillard ou la neige.",
+      "why": "Il est rouge et très puissant. Dans le brouillard ou la neige, celui qui suit te repère.",
       "scene": "arriere",
       "targets": [
         "rear_fog"
@@ -214,9 +214,9 @@
       "kind": "tap",
       "theme": "interieur",
       "ask": "Vérifiez la présence de l’éthylotest.",
-      "reask": "Après une soirée, tu veux vérifier ton alcoolémie avant de prendre le volant. Qu’est-ce que tu sors ?",
+      "reask": "Lendemain de soirée. Avant de conduire, tu veux contrôler ton alcoolémie : avec quoi ?",
       "answer": "Montrer l’éthylotest dans le véhicule.",
-      "why": "Il te donne une indication sur ton alcoolémie, pour décider avant de prendre le volant.",
+      "why": "Ça te donne une idée de ton taux avant de prendre le volant.",
       "scene": "habitacle",
       "targets": [
         "breathalyser"
@@ -227,9 +227,9 @@
       "kind": "tap",
       "theme": "exterieur",
       "ask": "Contrôlez l’état, la propreté et le fonctionnement des feux de détresse à l’avant et à l’arrière.",
-      "reask": "Tu as allumé le signal de détresse et tu fais le tour de la voiture. Quels feux regardes-tu à l’avant ?",
+      "reask": "Tu as mis le signal de détresse et tu fais le tour de la voiture. À l’avant, tu regardes quels feux ?",
       "answer": "Vérification des feux, propres, en bon état et qui fonctionnent (toute anomalie doit être signalée).",
-      "why": "Le signal de détresse utilise les clignotants, qui s’allument tous en même temps.",
+      "why": "La détresse, ce sont les clignotants qui s’allument tous en même temps.",
       "scene": "avant",
       "targets": [
         "indicator_front"
@@ -240,9 +240,9 @@
       "kind": "tap",
       "theme": "interieur",
       "ask": "Montrez la commande de réglage du volant.",
-      "reask": "Un conducteur plus grand que toi a utilisé la voiture et le volant te gêne. Sur quoi agis-tu ?",
+      "reask": "Quelqu’un de plus grand a pris la voiture et le volant te gêne. Quelle commande il te faut ?",
       "answer": "Montrer l’emplacement de la commande, sans changer le réglage.",
-      "why": "Un volant bien placé te donne le contrôle sans fatigue. Règle-le toujours à l’arrêt.",
+      "why": "Bien réglé, tu contrôles la voiture sans te fatiguer. Toujours à l’arrêt.",
       "scene": "poste",
       "targets": [
         "wheel_adjust"
@@ -253,9 +253,9 @@
       "kind": "tap",
       "theme": "exterieur",
       "ask": "Contrôlez l’état, la propreté et le fonctionnement des feux de route.",
-      "reask": "Tu vas rouler de nuit sur une route sans éclairage. Quels feux contrôles-tu pour voir loin ?",
+      "reask": "Tu vas rouler de nuit sur une route sans éclairage. Pour voir loin, tu contrôles quels feux ?",
       "answer": "Vérification des feux, propres, en bon état et qui fonctionnent (toute anomalie doit être signalée).",
-      "why": "Les feux de route portent loin. Sales ou grillés, ils te font perdre de précieux mètres de visibilité.",
+      "why": "Sales ou grillés, tu perds de précieux mètres de visibilité.",
       "scene": "avant",
       "targets": [
         "headlamp"
@@ -266,9 +266,9 @@
       "kind": "tap",
       "theme": "interieur",
       "ask": "Positionnez la commande pour diriger l’air vers le pare-brise.",
-      "reask": "La buée envahit l’intérieur de ton pare-brise. Quel réglage envoie l’air au bon endroit ?",
+      "reask": "Ton pare-brise est plein de buée, à l’intérieur. Quel réglage envoie l’air au bon endroit ?",
       "answer": "Diriger l’air vers le pare-brise. La position auto (désembuage automatique) peut être utilisée si le véhicule en est équipé.",
-      "why": "Un air dirigé sur la vitre chasse la buée là où tu en as le plus besoin.",
+      "why": "L’air arrive sur la vitre, là où la buée te gêne le plus.",
       "scene": "console",
       "targets": [
         "windscreen_air"
@@ -279,9 +279,9 @@
       "kind": "tap",
       "theme": "exterieur",
       "ask": "Montrez où doit s’effectuer le contrôle du niveau d’huile moteur.",
-      "reask": "Tu veux savoir si ton moteur contient encore assez d’huile. Qu’est-ce que tu tires sous le capot ?",
+      "reask": "Tu veux savoir s’il reste assez d’huile dans le moteur. Sous le capot, tu tires quoi ?",
       "answer": "Montrer la jauge. Aucune manipulation n’est exigée.",
-      "why": "La jauge porte deux repères : l’huile doit se situer entre les deux.",
+      "why": "Le niveau doit être entre les deux repères.",
       "scene": "capot",
       "targets": [
         "oil_dipstick"
@@ -292,9 +292,9 @@
       "kind": "tap",
       "theme": "interieur",
       "ask": "Montrez le voyant d’alerte signalant un défaut de batterie.",
-      "reask": "En roulant, un voyant t’avertit que la batterie ne se recharge plus. Lequel ?",
+      "reask": "En roulant, on te prévient que la batterie ne se recharge plus. C’est quel voyant ?",
       "answer": "Montrer le voyant de charge de la batterie.",
-      "why": "S’il reste allumé moteur tournant, la voiture vit sur sa réserve et peut finir par s’arrêter.",
+      "why": "S’il reste allumé moteur tournant, tu roules sur la réserve et la voiture peut finir par s’arrêter.",
       "scene": "voyants",
       "targets": [
         "light_battery"
@@ -305,9 +305,9 @@
       "kind": "tap",
       "theme": "exterieur",
       "ask": "Montrez l’emplacement de la batterie du véhicule.",
-      "reask": "Ta voiture ne démarre plus et un ami arrive avec des câbles. Où les branchez-vous ?",
+      "reask": "Ta voiture ne démarre pas, un ami arrive avec des câbles. Montre-lui où les brancher.",
       "answer": "Montrer la batterie.",
-      "why": "Savoir la trouver et repérer ses bornes + et − permet de dépanner sans déplacer la voiture.",
+      "why": "Repère aussi ses bornes + et −. On peut te dépanner sans déplacer la voiture.",
       "scene": "capot",
       "targets": [
         "battery"
@@ -318,9 +318,9 @@
       "kind": "choice",
       "theme": "interieur",
       "ask": "De quelle couleur est le voyant qui indique une défaillance du système de freinage ?",
-      "reask": "Le voyant qui signale un problème de freins s’allume sur ton tableau de bord. Quelle teinte vois-tu ?",
+      "reask": "Le voyant d’un problème de freins s’allume. Tu le vois de quelle couleur ?",
       "answer": "Rouge.",
-      "why": "Les freins touchent directement ta sécurité : la couleur du voyant te dit que c’est grave.",
+      "why": "Les freins, c’est ta sécurité. Cette couleur veut dire que c’est grave.",
       "choices": [
         "Rouge",
         "Orange",
@@ -334,9 +334,9 @@
       "kind": "tap",
       "theme": "exterieur",
       "ask": "Contrôlez l’état, la propreté et le fonctionnement des feux de croisement.",
-      "reask": "La nuit tombe et tu vas rouler en ville. Quels feux, ceux que tu utilises le plus alors, vérifies-tu ?",
+      "reask": "La nuit tombe, tu vas rouler en ville. Tu vérifies quels feux, ceux qui te serviront le plus ?",
       "answer": "Vérification des feux, propres, en bon état et qui fonctionnent (toute anomalie doit être signalée).",
-      "why": "Les feux de croisement éclairent la route sans éblouir ceux d’en face.",
+      "why": "Ils éclairent la route sans éblouir ceux d’en face.",
       "scene": "avant",
       "targets": [
         "headlamp"
@@ -347,9 +347,9 @@
       "kind": "tap",
       "theme": "interieur",
       "ask": "Montrez le voyant d’alerte signalant une température trop élevée du liquide de refroidissement.",
-      "reask": "Dans un long bouchon en plein été, ton moteur chauffe trop. Quel voyant te prévient ?",
+      "reask": "Gros bouchon en plein été, ton moteur chauffe trop. Quel voyant te prévient ?",
       "answer": "Montrer le voyant de température du liquide de refroidissement.",
-      "why": "Son symbole est un thermomètre plongé dans un liquide. Continuer à rouler peut détruire le moteur.",
+      "why": "Un thermomètre qui trempe dans un liquide. Si tu continues à rouler, tu peux détruire le moteur.",
       "scene": "voyants",
       "targets": [
         "light_temp"
@@ -360,9 +360,9 @@
       "kind": "tap",
       "theme": "exterieur",
       "ask": "Vérifiez l’état et la propreté des dispositifs réfléchissants.",
-      "reask": "Ta voiture est garée de nuit, tous feux éteints. Qu’est-ce qui la signale encore à l’arrière ?",
+      "reask": "Ta voiture est garée de nuit, tout éteint. Qu’est-ce qui la signale quand même à l’arrière ?",
       "answer": "Vérification des dispositifs, propres et en bon état (toute anomalie doit être signalée).",
-      "why": "Sans aucune électricité, ils renvoient la lumière des phares des autres.",
+      "why": "Ils renvoient les phares des autres, sans aucune électricité.",
       "scene": "arriere",
       "targets": [
         "reflector"
@@ -373,9 +373,9 @@
       "kind": "tap",
       "theme": "interieur",
       "ask": "Montrez le voyant signalant la mauvaise fermeture d’une portière.",
-      "reask": "Au démarrage, ton tableau de bord t’indique qu’une porte est restée entrouverte. Quel voyant ?",
+      "reask": "Tu démarres et le tableau de bord dit qu’une porte est mal fermée. Montre le voyant.",
       "answer": "Montrer le voyant de portière ouverte.",
-      "why": "Il dessine une voiture portes ouvertes. Vérifie-le avant de rouler, surtout avec des passagers à l’arrière.",
+      "why": "La petite voiture avec les portes ouvertes. Jette un œil avant de partir, surtout avec du monde derrière.",
       "scene": "voyants",
       "targets": [
         "light_door"
@@ -386,9 +386,9 @@
       "kind": "tap",
       "theme": "exterieur",
       "ask": "Contrôlez l’état, la propreté et le fonctionnement des feux de position à l’avant et à l’arrière du véhicule.",
-      "reask": "Au crépuscule, quels petits feux permettent de voir que ta voiture est là ? Montre-les à l’arrière.",
+      "reask": "À la tombée du jour, quels petits feux montrent que ta voiture est là ? Montre-les à l’arrière.",
       "answer": "Vérification des feux, propres, en bon état et qui fonctionnent (toute anomalie doit être signalée).",
-      "why": "Ils ne servent pas à éclairer la route mais à être vu, à l’avant comme à l’arrière.",
+      "why": "Ils n’éclairent pas la route. Ils servent à être vu, devant et derrière.",
       "scene": "arriere",
       "targets": [
         "position_rear"
@@ -399,9 +399,9 @@
       "kind": "tap",
       "theme": "interieur",
       "ask": "Actionnez les feux de détresse.",
-      "reask": "Tu arrives brusquement sur la queue d’un bouchon. Sur quoi appuies-tu pour prévenir ceux qui te suivent ?",
+      "reask": "Bouchon d’un coup devant toi. Préviens ceux qui suivent : tu appuies où ?",
       "answer": "Appuyer sur la commande des feux de détresse.",
-      "why": "La commande porte un triangle et reste facile à atteindre pour réagir sans quitter la route des yeux.",
+      "why": "Cherche le triangle. Le bouton est à portée de main, tu gardes les yeux sur la route.",
       "scene": "console",
       "targets": [
         "hazard_switch"
@@ -412,9 +412,9 @@
       "kind": "tap",
       "theme": "exterieur",
       "ask": "Sur le flanc d’un pneumatique, désignez le repère du témoin d’usure de la bande de roulement.",
-      "reask": "Tu veux savoir si ton pneu est trop usé. Quel repère sur le côté te mène au bon endroit ?",
+      "reask": "Tu te demandes si ton pneu est trop usé. Sur le côté, quel repère te montre où regarder ?",
       "answer": "Désigner le repère (souvent « TWI » ou un symbole) situé sur le flanc.",
-      "why": "Ce repère t’indique où chercher, dans les rainures, la petite bosse qui marque la limite d’usure.",
+      "why": "Suis-le jusqu’aux rainures : la petite bosse au fond, c’est la limite d’usure.",
       "scene": "cote",
       "targets": [
         "tyre_twi"
@@ -425,9 +425,9 @@
       "kind": "tap",
       "theme": "interieur",
       "ask": "Montrez la commande permettant d’actionner le régulateur de vitesse.",
-      "reask": "Sur une autoroute dégagée, tu veux que la voiture garde seule son allure. Quelle commande utilises-tu ?",
+      "reask": "Autoroute dégagée. La commande pour que la voiture garde sa vitesse toute seule, c’est laquelle ?",
       "answer": "Montrer la commande du régulateur de vitesse.",
-      "why": "Le régulateur maintient la vitesse choisie. Ne le confonds pas avec le limiteur, qui fixe seulement un plafond.",
+      "why": "Ne le confonds pas avec le limiteur, qui met juste un plafond.",
       "scene": "poste",
       "targets": [
         "cruise"
@@ -438,9 +438,9 @@
       "kind": "tap",
       "theme": "exterieur",
       "ask": "Ouvrez la trappe à carburant et/ou vérifiez la bonne fermeture du bouchon.",
-      "reask": "Tu quittes la station-service et tu as un doute. Qu’est-ce que tu vas vérifier sur le côté de la voiture ?",
+      "reask": "Tu repars de la station avec un doute. Sur le côté de la voiture, qu’est-ce que tu vérifies ?",
       "answer": "Ouvrir la trappe et vérifier que le bouchon est bien fermé.",
-      "why": "Un bouchon mal fermé peut laisser échapper du carburant sur la route.",
+      "why": "Mal fermé, le bouchon peut laisser du carburant sur la route.",
       "scene": "cote",
       "targets": [
         "fuel_flap"
@@ -451,9 +451,9 @@
       "kind": "tap",
       "theme": "interieur",
       "ask": "Sans l’actionner, montrez la commande de l’avertisseur sonore.",
-      "reask": "Un véhicule recule sur toi sans te voir. Où poses-tu la main pour le prévenir par le son ?",
+      "reask": "Une voiture recule vers toi sans te voir. Pour te faire entendre, tu poses la main où ?",
       "answer": "Montrer la commande de l’avertisseur sonore, sans l’actionner.",
-      "why": "Tu dois la trouver sans chercher : en cas de danger, chaque instant compte.",
+      "why": "En cas de danger, tu n’as pas le temps de le chercher.",
       "scene": "poste",
       "targets": [
         "horn"
@@ -464,9 +464,9 @@
       "kind": "tap",
       "theme": "exterieur",
       "ask": "Montrez où s’effectue le remplissage de l’huile moteur.",
-      "reask": "La jauge montre qu’il manque de l’huile. Quel bouchon ouvres-tu pour en ajouter ?",
+      "reask": "La jauge dit qu’il manque de l’huile. Tu ouvres quel bouchon pour en remettre ?",
       "answer": "Montrer le bouchon de remplissage.",
-      "why": "On mesure avec la jauge, mais on ajoute par un bouchon distinct, souvent marqué d’une burette.",
+      "why": "La jauge sert à mesurer. Pour ajouter, c’est ce bouchon, souvent avec une burette dessus.",
       "scene": "capot",
       "targets": [
         "oil_fill"
@@ -477,9 +477,9 @@
       "kind": "tap",
       "theme": "interieur",
       "ask": "Montrez la commande permettant de désactiver l’airbag du passager avant.",
-      "reask": "Tu dois installer un siège bébé dos à la route à côté de toi. Qu’est-ce que tu vas chercher avant ?",
+      "reask": "Tu dois mettre un siège bébé dos à la route à côté de toi. Avant ça, tu cherches quoi ?",
       "answer": "Montrer la commande de désactivation de l’airbag passager.",
-      "why": "Selon les voitures, elle se trouve sur la planche de bord ou sur son côté, portière ouverte.",
+      "why": "Selon la voiture, c’est sur la planche de bord ou sur son côté, portière ouverte.",
       "scene": "console",
       "targets": [
         "airbag_off"
@@ -490,9 +490,9 @@
       "kind": "tap",
       "theme": "exterieur",
       "ask": "À l’aide de la plaque indicative, donnez la pression préconisée pour les pneumatiques arrière, véhicule chargé.",
-      "reask": "Tu pars en vacances avec une voiture pleine. Où lis-tu à combien gonfler les roues arrière ?",
+      "reask": "Départ en vacances, voiture pleine. Les pneus arrière, tu les gonfles à combien ? Montre où c’est écrit.",
       "answer": "Lire sur la plaque indicative la pression arrière en charge.",
-      "why": "La pression conseillée dépend de la voiture et de sa charge : la plaque donne la valeur à suivre.",
+      "why": "Chaque voiture a ses valeurs, et elles changent avec la charge.",
       "scene": "cote",
       "targets": [
         "pressure_plate"
@@ -503,9 +503,9 @@
       "kind": "tap",
       "theme": "interieur",
       "ask": "Montrez le voyant signalant l’absence de bouclage de la ceinture de sécurité du conducteur.",
-      "reask": "Tu démarres et un voyant te rappelle que tu as oublié de t’attacher. Lequel ?",
+      "reask": "Tu démarres, et la voiture te rappelle que tu n’es pas attaché. Avec quel voyant ?",
       "answer": "Montrer le voyant de ceinture non bouclée.",
-      "why": "Il représente une personne et sa ceinture. Attache-toi avant de démarrer.",
+      "why": "On y voit quelqu’un avec sa ceinture. Boucle-la avant de démarrer.",
       "scene": "voyants",
       "targets": [
         "light_belt"
@@ -516,9 +516,9 @@
       "kind": "tap",
       "theme": "exterieur",
       "ask": "Vérifiez le fonctionnement de l’éclairage de la plaque d’immatriculation à l’arrière.",
-      "reask": "De nuit, on doit pouvoir lire ton numéro derrière toi. Quel petit éclairage contrôles-tu ?",
+      "reask": "La nuit, on doit pouvoir lire ton numéro derrière toi. Tu contrôles quel petit éclairage ?",
       "answer": "Vérifier que la plaque est éclairée (toute anomalie doit être signalée).",
-      "why": "Sans lui, ta plaque devient illisible dès la nuit tombée.",
+      "why": "Sans lui, la nuit, ta plaque est illisible.",
       "scene": "arriere",
       "targets": [
         "plate_light"
@@ -529,23 +529,23 @@
       "kind": "tap",
       "theme": "interieur",
       "ask": "Vérifiez la présence de l’attestation d’assurance du véhicule et de sa vignette sur le pare-brise.",
-      "reask": "Après un accrochage, tu cherches le papier qui mentionne ton assureur. Où regardes-tu dans la voiture ?",
+      "reask": "Petit accrochage, il te faut le papier avec le nom de ton assureur. Tu cherches où dans la voiture ?",
       "answer": "Montrer l’attestation d’assurance et la vignette sur le pare-brise.",
-      "why": "L’assurance est obligatoire pour circuler : elle indemnise les victimes que tu pourrais blesser.",
+      "why": "Obligatoire pour rouler. Elle indemnise les gens que tu pourrais blesser.",
       "scene": "habitacle",
       "targets": [
         "documents"
       ],
-      "note": "Depuis le 1er avril 2024, la vignette sur le pare-brise et la carte verte sont supprimées. Les forces de l’ordre vérifient l’assurance dans un fichier national. La question officielle n’a pas été mise à jour."
+      "note": "Depuis le 1er avril 2024, il n’y a plus de vignette sur le pare-brise ni de carte verte. La police vérifie l’assurance dans un fichier national. La question officielle n’a pas été mise à jour."
     },
     "geste-securite-enfant": {
       "id": "geste-securite-enfant",
       "kind": "tap",
       "theme": "exterieur",
       "ask": "Indiquez où se situe la sécurité enfant sur l’une des portières à l’arrière du véhicule.",
-      "reask": "Un enfant va voyager derrière toi. Sur la portière ouverte, qu’actionnes-tu pour qu’il ne puisse pas l’ouvrir ?",
+      "reask": "Un enfant monte derrière. Portière ouverte, montre ce qui l’empêchera d’ouvrir.",
       "answer": "Montrer la sécurité enfant sur la tranche d’une portière arrière.",
-      "why": "Elle se règle portière ouverte, l’enfant ne peut donc pas la désactiver une fois la porte fermée.",
+      "why": "Ça se règle porte ouverte. Une fois la porte fermée, l’enfant n’y a plus accès.",
       "scene": "cote",
       "targets": [
         "child_lock"
@@ -556,9 +556,9 @@
       "kind": "tap",
       "theme": "interieur",
       "ask": "Allumez le(s) feu(x) de brouillard arrière et montrez le voyant correspondant.",
-      "reask": "Un brouillard épais tombe et tu allumes ce qu’il faut à l’arrière. Quel voyant confirme que c’est fait ?",
+      "reask": "Brouillard épais, tu allumes ce qu’il faut à l’arrière. Quel voyant te dit que c’est fait ?",
       "answer": "Allumer le feu de brouillard arrière et montrer le voyant.",
-      "why": "Le voyant t’évite d’oublier ce feu puissant une fois le brouillard dissipé, car il éblouirait.",
+      "why": "Quand le brouillard se lève, ce voyant te rappelle d’éteindre. Sinon tu éblouis.",
       "scene": "voyants",
       "targets": [
         "light_rearfog"
@@ -569,9 +569,9 @@
       "kind": "tap",
       "theme": "exterieur",
       "ask": "Avec l’assistance de l’accompagnateur, contrôlez l’état, la propreté et le fonctionnement du ou des feux de recul.",
-      "reask": "Tu vas faire une marche arrière de nuit. Quel feu doit s’allumer pour l’annoncer ?",
+      "reask": "Tu vas reculer de nuit. Quel feu doit s’allumer pour l’annoncer ?",
       "answer": "Vérification des feux, propres, en bon état et qui fonctionnent (toute anomalie doit être signalée).",
-      "why": "Ce feu blanc s’allume avec la marche arrière, d’où l’aide d’une seconde personne pour le voir.",
+      "why": "Il est blanc et s’allume avec la marche arrière. Il faut quelqu’un derrière pour le voir.",
       "scene": "arriere",
       "targets": [
         "reversing_light"
@@ -582,9 +582,9 @@
       "kind": "tap",
       "theme": "interieur",
       "ask": "Montrez comment régler la hauteur de l’appui-tête du siège conducteur.",
-      "reask": "Tu t’installes dans la voiture d’un ami plus petit que toi. Derrière ta tête, qu’est-ce que tu ajustes ?",
+      "reask": "Tu prends la voiture d’un ami plus petit que toi. Derrière ta tête, tu ajustes quoi ?",
       "answer": "Montrer le réglage en hauteur de l’appui-tête.",
-      "why": "Placé à la hauteur de ta tête, il la retient en cas de choc.",
+      "why": "À la bonne hauteur, il retient ta tête en cas de choc.",
       "scene": "habitacle",
       "targets": [
         "headrest"
@@ -595,9 +595,9 @@
       "kind": "tap",
       "theme": "exterieur",
       "ask": "Avec l’assistance de l’accompagnateur, contrôlez l’état, la propreté et le fonctionnement des feux de stop.",
-      "reask": "Quelqu’un se place derrière la voiture pendant que tu appuies sur le frein. Que doit-il regarder ?",
+      "reask": "Quelqu’un se met derrière la voiture et tu appuies sur le frein. Il regarde quoi ?",
       "answer": "Vérification des feux, propres, en bon état et qui fonctionnent (toute anomalie doit être signalée).",
-      "why": "Tu ne peux pas les voir depuis ton siège, et ils préviennent ceux qui te suivent que tu ralentis.",
+      "why": "De ton siège, tu ne les vois pas. Pourtant ils disent à celui qui suit que tu ralentis.",
       "scene": "arriere",
       "targets": [
         "brake_light"
@@ -608,9 +608,9 @@
       "kind": "choice",
       "theme": "interieur",
       "ask": "De quelle couleur est le voyant qui indique au conducteur que le feu de brouillard arrière est allumé ?",
-      "reask": "Ton feu de brouillard arrière est allumé. De quelle teinte est le témoin devant toi ?",
+      "reask": "Ton feu de brouillard arrière est allumé. Le témoin devant toi est de quelle couleur ?",
       "answer": "Orange (ambre).",
-      "why": "Cette couleur t’invite à la vigilance : ce feu doit être éteint dès que les conditions s’améliorent.",
+      "why": "Elle te dit de rester attentif : dès que ça se dégage, tu éteins ce feu.",
       "choices": [
         "Rouge",
         "Orange",
@@ -624,9 +624,9 @@
       "kind": "tap",
       "theme": "exterieur",
       "ask": "Ouvrez et refermez le capot, puis vérifiez sa bonne fermeture.",
-      "reask": "Tu viens de faire les niveaux. Qu’est-ce que tu dois absolument refermer et contrôler avant de rouler ?",
+      "reask": "Les niveaux sont faits. Qu’est-ce qu’il te reste à refermer et contrôler avant de rouler ?",
       "answer": "Ouvrir le capot, le refermer et s’assurer qu’il est bien verrouillé.",
-      "why": "Un capot mal verrouillé peut se relever en roulant et te boucher la vue.",
+      "why": "Mal verrouillé, il peut se relever en roulant et te boucher la vue.",
       "scene": "avant",
       "targets": [
         "bonnet"
@@ -637,9 +637,9 @@
       "kind": "tap",
       "theme": "interieur",
       "ask": "Montrez la commande de recyclage de l’air.",
-      "reask": "Tu entres dans un tunnel rempli de fumées d’échappement. Sur quoi appuies-tu pour couper l’air extérieur ?",
+      "reask": "Tu entres dans un tunnel qui pue l’échappement. Tu appuies sur quoi pour couper l’air de dehors ?",
       "answer": "Montrer la commande de recyclage de l’air.",
-      "why": "Le recyclage fait tourner l’air de l’habitacle sans prendre celui du dehors. Coupe-le ensuite.",
+      "why": "L’air tourne en rond dans la voiture. Pense à le couper ensuite.",
       "scene": "console",
       "targets": [
         "recirc"
@@ -650,9 +650,9 @@
       "kind": "tap",
       "theme": "interieur",
       "ask": "Allumez les feux de route et montrez le voyant correspondant.",
-      "reask": "La route est déserte et très sombre, tu passes en pleins phares. Quel voyant te le confirme ?",
+      "reask": "Route déserte, nuit noire, tu passes en pleins phares. Quel voyant te le confirme ?",
       "answer": "Allumer les feux de route et montrer le voyant.",
-      "why": "Ce voyant bleu te rappelle de repasser en feux de croisement dès que tu croises quelqu’un.",
+      "why": "Il est bleu. Dès que tu croises quelqu’un, repasse en feux de croisement.",
       "scene": "voyants",
       "targets": [
         "light_highbeam"
@@ -663,9 +663,9 @@
       "kind": "tap",
       "theme": "exterieur",
       "ask": "Vérifiez l’état, la propreté et le fonctionnement des feux diurnes.",
-      "reask": "Il fait grand jour. À l’avant, quels feux s’allument seuls pour que les autres te voient ?",
+      "reask": "En plein jour, quels feux s’allument seuls à l’avant pour qu’on te voie ?",
       "answer": "Vérification des feux, propres, en bon état et qui fonctionnent (toute anomalie doit être signalée).",
-      "why": "Ils sont faits pour le jour. Ils ne remplacent pas les feux de croisement quand la lumière baisse.",
+      "why": "Ils sont faits pour le jour. Quand la lumière baisse, il faut les feux de croisement.",
       "scene": "avant",
       "targets": [
         "drl"
@@ -676,9 +676,9 @@
       "kind": "tap",
       "theme": "interieur",
       "ask": "Vérifiez la présence du constat amiable dans le véhicule.",
-      "reask": "Tu viens d’avoir un accrochage sans blessé. Qu’est-ce que tu sors pour le décrire avec l’autre conducteur ?",
+      "reask": "Accrochage sans blessé. Tu sors quoi pour le décrire avec l’autre conducteur ?",
       "answer": "Montrer le constat amiable.",
-      "why": "Rempli sur place à deux, il fixe les faits pour vos assureurs.",
+      "why": "Vous le remplissez à deux, sur place. C’est ce que vos assureurs liront.",
       "scene": "habitacle",
       "targets": [
         "documents"
@@ -689,9 +689,9 @@
       "kind": "tap",
       "theme": "exterieur",
       "ask": "Vérifiez la présence du triangle de pré-signalisation.",
-      "reask": "Tu es en panne au bord d’une route de campagne. Qu’est-ce que tu vas chercher pour prévenir de loin ?",
+      "reask": "Tu es en panne sur une route de campagne. Tu vas chercher quoi pour prévenir de loin ?",
       "answer": "Montrer le triangle de pré-signalisation.",
-      "why": "Avec le gilet, il fait partie de ce que ta voiture doit toujours contenir.",
+      "why": "Comme le gilet, il doit toujours être dans la voiture.",
       "scene": "habitacle",
       "targets": [
         "triangle"
@@ -702,9 +702,9 @@
       "kind": "tap",
       "theme": "exterieur",
       "ask": "Montrez où s’effectue le changement d’une ampoule à l’avant du véhicule.",
-      "reask": "Un de tes phares ne s’allume plus. Sous le capot, à quel endroit interviens-tu ?",
+      "reask": "Un de tes phares ne s’allume plus. Sous le capot, c’est où que ça se passe ?",
       "answer": "Montrer l’arrière du bloc optique avant.",
-      "why": "Selon le modèle, on atteint l’ampoule par l’arrière du bloc optique, capot ouvert.",
+      "why": "Selon le modèle, on atteint l’ampoule par l’arrière du phare.",
       "scene": "capot",
       "targets": [
         "front_bulb"
@@ -715,9 +715,9 @@
       "kind": "tap",
       "theme": "exterieur",
       "ask": "Montrez où s’effectue le changement d’une ampoule à l’arrière du véhicule.",
-      "reask": "Un feu arrière est grillé. Par où vas-tu y accéder ?",
+      "reask": "Un feu arrière est grillé. Tu y accèdes par où ?",
       "answer": "Montrer le bloc optique arrière ou son accès, souvent par le coffre.",
-      "why": "Sur beaucoup de voitures, on atteint les ampoules arrière depuis l’intérieur du coffre.",
+      "why": "Sur beaucoup de voitures, ça se passe dans le coffre.",
       "scene": "arriere",
       "targets": [
         "boot",
@@ -733,9 +733,9 @@
       "kind": "tap",
       "theme": "interieur",
       "ask": "Si le véhicule en est équipé, montrez la commande du limiteur de vitesse.",
-      "reask": "Tu traverses une zone à vitesse réduite et tu veux t’interdire de la dépasser. Quelle commande utilises-tu ?",
+      "reask": "Zone à vitesse réduite, tu veux t’empêcher de dépasser. Tu utilises quelle commande ?",
       "answer": "Montrer la commande du limiteur de vitesse.",
-      "why": "Le limiteur plafonne ta vitesse mais tu gardes le pied sur l’accélérateur.",
+      "why": "Ta vitesse est plafonnée, mais c’est toujours toi qui accélères.",
       "scene": "poste",
       "targets": [
         "limiter"
@@ -746,9 +746,9 @@
       "kind": "tap",
       "theme": "interieur",
       "ask": "Faites fonctionner l’essuie-glace arrière du véhicule.",
-      "reask": "La pluie brouille ta vitre arrière. Depuis ton siège, sur quoi agis-tu pour la balayer ?",
+      "reask": "La pluie brouille la vitre arrière. Sans bouger de ton siège, tu fais comment ?",
       "answer": "Actionner la commande de l’essuie-glace arrière.",
-      "why": "Voir derrière compte aussi sous la pluie, surtout avant de reculer ou de changer de file.",
+      "why": "Sous la pluie aussi, tu dois voir derrière avant de reculer ou de changer de file.",
       "scene": "poste",
       "targets": [
         "wiper_stalk"
@@ -759,9 +759,9 @@
       "kind": "tap",
       "theme": "exterieur",
       "ask": "Ouvrez et refermez le coffre, puis vérifiez sa bonne fermeture.",
-      "reask": "Tu as fini de charger tes bagages. Que dois-tu refermer et contrôler avant de partir ?",
+      "reask": "Tes bagages sont chargés. Qu’est-ce que tu refermes et contrôles avant de partir ?",
       "answer": "Ouvrir le coffre, le refermer et s’assurer qu’il est bien verrouillé.",
-      "why": "Un coffre mal fermé peut s’ouvrir en roulant et laisser tomber son contenu sur la route.",
+      "why": "Mal fermé, il peut s’ouvrir en roulant et semer tes affaires sur la route.",
       "scene": "arriere",
       "targets": [
         "boot"
@@ -772,37 +772,37 @@
       "kind": "tap",
       "theme": "interieur",
       "ask": "Indiquez où se situent les attaches de type Isofix dans le véhicule.",
-      "reask": "Un ami te confie son siège enfant à fixer sans la ceinture. Où cherches-tu les points d’ancrage ?",
+      "reask": "Un ami te confie un siège enfant qui se fixe sans la ceinture. Tu cherches les points d’ancrage où ?",
       "answer": "Montrer les attaches Isofix.",
-      "why": "Elles fixent le siège directement à la structure de la voiture, ce qui limite les erreurs d’installation.",
+      "why": "Le siège tient directement à la carrosserie. On risque moins de mal l’installer.",
       "scene": "habitacle",
       "targets": [
         "isofix"
       ],
-      "note": "Remarque de la banque officielle : les attaches de type Isofix sont obligatoires sur les véhicules neufs depuis 2011."
+      "note": "La banque officielle ajoute que les attaches Isofix sont obligatoires sur les véhicules neufs depuis 2011."
     },
     "geste-voyant-pression-pneus": {
       "id": "geste-voyant-pression-pneus",
       "kind": "tap",
       "theme": "interieur",
       "ask": "Montrez sur le tableau de bord le voyant indiquant une baisse de pression d’air d’un pneumatique.",
-      "reask": "En roulant, la voiture détecte qu’une roue se dégonfle. Quel voyant s’allume ?",
+      "reask": "En roulant, la voiture sent qu’une roue se dégonfle. Quel voyant s’allume ?",
       "answer": "Montrer le voyant de pression des pneus.",
-      "why": "Son dessin évoque un pneu en coupe. Contrôle alors la pression dès que possible.",
+      "why": "On dirait un pneu coupé en deux. Contrôle la pression dès que possible.",
       "scene": "voyants",
       "targets": [
         "light_tpms"
       ],
-      "note": "Remarque de la banque officielle : obligatoire sur tous les véhicules neufs mis en circulation à compter du 01/11/2014."
+      "note": "La banque officielle ajoute que ce voyant est obligatoire sur tous les véhicules neufs mis en circulation à compter du 01/11/2014."
     },
     "geste-gicleurs-lave-glace": {
       "id": "geste-gicleurs-lave-glace",
       "kind": "tap",
       "theme": "exterieur",
       "ask": "Montrez où se situent les gicleurs de lave-glace avant.",
-      "reask": "Le produit n’atteint pas ton pare-brise. Quelles petites pièces vas-tu inspecter à l’extérieur ?",
+      "reask": "Le produit n’arrive pas sur le pare-brise. Dehors, tu vas inspecter quelles petites pièces ?",
       "answer": "Montrer les gicleurs de lave-glace avant.",
-      "why": "Un gicleur bouché prive une partie du pare-brise de liquide.",
+      "why": "S’il y en a un de bouché, un bout du pare-brise reste sale.",
       "scene": "avant",
       "targets": [
         "washer_jets"
@@ -813,9 +813,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "Pourquoi doit-on régler la hauteur des feux ?",
-      "reask": "Tu pars de nuit avec trois amis et des valises. Pourquoi touches-tu au réglage des phares ?",
+      "reask": "Tu pars de nuit avec trois amis et des valises. Pourquoi tu touches au réglage des phares ?",
       "answer": "Pour ne pas éblouir les autres usagers.",
-      "why": "Une voiture chargée à l’arrière pointe ses feux vers les yeux des conducteurs d’en face.",
+      "why": "Chargée à l’arrière, ta voiture pointe ses phares vers les yeux de ceux d’en face.",
       "points": [
         {
           "text": "Ne pas éblouir les autres usagers",
@@ -828,9 +828,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "Pourquoi est-il préférable d’utiliser un liquide lave-glace spécial en hiver ?",
-      "reask": "En janvier, quelqu’un remplit son lave-glace avec de l’eau du robinet. Qu’est-ce qu’il risque ?",
+      "reask": "En janvier, quelqu’un met de l’eau du robinet dans son lave-glace. Il risque quoi ?",
       "answer": "Pour éviter le gel du liquide.",
-      "why": "Un liquide gelé ne sort plus, juste au moment où le sel et la boue salissent ton pare-brise.",
+      "why": "Et c’est justement l’hiver que le sel et la boue salissent ton pare-brise.",
       "points": [
         {
           "text": "Éviter que le liquide gèle",
@@ -843,9 +843,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "Quel est l’intérêt de la position nuit du rétroviseur intérieur ?",
-      "reask": "Une voiture te suit de près, phares allumés. Qu’est-ce que la petite languette du rétroviseur t’apporte ?",
+      "reask": "Une voiture te colle, phares allumés. Tu bascules la languette du rétro : ça change quoi pour toi ?",
       "answer": "Ne pas être ébloui par les feux du véhicule suiveur.",
-      "why": "Ébloui, tu vois mal la route pendant quelques instants alors que la voiture continue d’avancer.",
+      "why": "Quand tu es ébloui, tu vois mal pendant quelques instants, et tu continues d’avancer.",
       "points": [
         {
           "text": "Ne pas être ébloui par les feux de derrière",
@@ -858,9 +858,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "Citez un endroit où l’on peut trouver les pressions préconisées pour les pneumatiques.",
-      "reask": "Tu es à la borne de gonflage et tu ne connais pas la bonne pression. Où la cherches-tu ?",
+      "reask": "Tu es à la station de gonflage et tu ne connais pas la bonne pression. Tu la trouves où ?",
       "answer": "Sur une plaque sur une portière, dans la notice d’utilisation du véhicule ou au niveau de la trappe à carburant.",
-      "why": "Ces valeurs sont propres à ta voiture : la borne de gonflage ne les devine pas.",
+      "why": "La borne ne connaît pas ta voiture.",
       "points": [
         {
           "text": "Plaque sur une portière",
@@ -882,9 +882,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "Comment détecter l’usure des essuie-glaces en circulation ?",
-      "reask": "Tu roules sous la pluie. Qu’est-ce qui t’indique qu’il faudra changer les balais ?",
+      "reask": "Tu roules sous la pluie. À quoi tu vois qu’il faut changer les balais ?",
       "answer": "En cas de pluie, lorsqu’ils laissent des traces sur le pare-brise.",
-      "why": "Un balai en bon état essuie net. Des traces montrent que le caoutchouc ne plaque plus.",
+      "why": "Un bon balai essuie net.",
       "points": [
         {
           "text": "Ils laissent des traces sur le pare-brise sous la pluie",
@@ -897,9 +897,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "Quelles sont les précautions à prendre en cas d’installation d’un porte-vélo ?",
-      "reask": "Tu accroches deux vélos à l’arrière. Qu’est-ce que tu vérifies en te reculant de quelques pas ?",
+      "reask": "Tu accroches deux vélos derrière. Tu recules de quelques pas : tu vérifies quoi ?",
       "answer": "La plaque d’immatriculation et les feux doivent être visibles.",
-      "why": "Les autres doivent continuer à lire ta plaque et à voir que tu freines ou que tu tournes.",
+      "why": "Derrière toi, on doit toujours pouvoir lire ta plaque et te voir freiner ou tourner.",
       "points": [
         {
           "text": "La plaque reste visible",
@@ -916,9 +916,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "En cas de panne ou d’accident, en plus du gilet, quel autre accessoire de sécurité est obligatoire ?",
-      "reask": "Ton gilet est enfilé. Quel second objet obligatoire peut avertir les autres avant qu’ils arrivent sur toi ?",
+      "reask": "Tu as mis ton gilet. Quel autre objet obligatoire prévient les gens avant qu’ils arrivent sur toi ?",
       "answer": "Le triangle de pré-signalisation.",
-      "why": "Le gilet te protège toi, ce second objet annonce de loin le véhicule arrêté.",
+      "why": "Le gilet te protège. Lui signale la voiture de loin.",
       "points": [
         {
           "text": "Le triangle de pré-signalisation",
@@ -931,9 +931,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "Quelle est la conséquence d’un niveau insuffisant du liquide de frein ?",
-      "reask": "Tu découvres que le bocal de liquide de frein est sous le mini. Que risques-tu en roulant ?",
+      "reask": "Le liquide de frein est sous le mini. Qu’est-ce que tu risques si tu roules comme ça ?",
       "answer": "Une perte d’efficacité du freinage.",
-      "why": "C’est ce liquide qui transmet la force de ton pied aux freins.",
+      "why": "C’est lui qui transmet la force de ton pied aux freins.",
       "points": [
         {
           "text": "Le freinage perd en efficacité",
@@ -946,9 +946,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "En plus de la carte grise, quels sont les deux autres documents obligatoires à présenter en cas de contrôle par les forces de l’ordre ?",
-      "reask": "Contrôle routier : tu as tendu le certificat d’immatriculation. Qu’attend-on encore de toi, selon l’épreuve ?",
+      "reask": "Contrôle routier, tu as tendu la carte grise. D’après l’examen, il reste quoi à montrer ?",
       "answer": "L’attestation d’assurance et le permis de conduire.",
-      "why": "L’un prouve que tu as le droit de conduire, l’autre que la voiture est assurée.",
+      "why": "Un papier pour toi, un pour la voiture.",
       "points": [
         {
           "text": "L’attestation d’assurance",
@@ -959,16 +959,16 @@
           "required": true
         }
       ],
-      "note": "Depuis le 1er avril 2024, tu n’as plus à présenter d’attestation d’assurance (carte verte) : l’assurance est vérifiée dans un fichier national. La réponse officielle n’a pas été mise à jour."
+      "note": "Depuis le 1er avril 2024, tu n’as plus d’attestation d’assurance (carte verte) à montrer : c’est vérifié dans un fichier national. La réponse officielle n’a pas été mise à jour."
     },
     "documents-en-plus-assurance": {
       "id": "documents-en-plus-assurance",
       "kind": "recall",
       "theme": "securite",
       "ask": "En plus de l’attestation d’assurance, quels sont les deux autres documents obligatoires à présenter en cas de contrôle par les forces de l’ordre ?",
-      "reask": "Au contrôle, tu viens de tendre ton assurance. Selon l’épreuve, que te reste-t-il à sortir ?",
+      "reask": "Au contrôle, tu viens de donner ton assurance. D’après l’examen, tu sors quoi d’autre ?",
       "answer": "Le certificat d’immatriculation et le permis de conduire. Le terme « carte grise » est accepté.",
-      "why": "L’un identifie le véhicule, l’autre prouve que tu as le droit de le conduire.",
+      "why": "Ils veulent savoir quelle est cette voiture et si tu as le droit de la conduire.",
       "points": [
         {
           "text": "Le certificat d’immatriculation (carte grise)",
@@ -979,16 +979,16 @@
           "required": true
         }
       ],
-      "note": "Depuis le 1er avril 2024, l’attestation d’assurance n’est plus à présenter : l’assurance est vérifiée dans un fichier national."
+      "note": "Depuis le 1er avril 2024, tu n’as plus à montrer l’attestation d’assurance : c’est vérifié dans un fichier national."
     },
     "risque-balais-defectueux": {
       "id": "risque-balais-defectueux",
       "kind": "recall",
       "theme": "securite",
       "ask": "Quel est le risque de circuler avec des balais d’essuie-glace défectueux ?",
-      "reask": "Tes balais sont fendus et la météo annonce de l’orage. Quel est le problème au volant ?",
+      "reask": "Balais fendus, orage annoncé. Au volant, c’est quoi le problème ?",
       "answer": "Une mauvaise visibilité en cas d’intempéries.",
-      "why": "Tu conduis d’abord avec les yeux : un pare-brise mal essuyé masque les dangers.",
+      "why": "Un pare-brise mal essuyé te cache les dangers.",
       "points": [
         {
           "text": "Mauvaise visibilité par mauvais temps",
@@ -1001,9 +1001,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "Quelles sont les précautions à prendre lors du remplissage du réservoir ?",
-      "reask": "Tu t’arrêtes à la pompe. Qu’est-ce que tu fais, et ne fais pas, avant et pendant le plein ?",
+      "reask": "Tu t’arrêtes pour faire le plein. Qu’est-ce que tu fais, ou ne fais surtout pas ?",
       "answer": "Arrêter le moteur, ne pas fumer, ne pas téléphoner.",
-      "why": "Les vapeurs de carburant s’enflamment facilement : on écarte tout ce qui pourrait les allumer.",
+      "why": "Les vapeurs de carburant s’enflamment facilement.",
       "points": [
         {
           "text": "Arrêter le moteur",
@@ -1024,9 +1024,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "Quel est le danger si l’on complète le niveau du liquide de refroidissement lorsque le moteur est chaud ?",
-      "reask": "Après un long trajet, tu veux ouvrir tout de suite le bocal de refroidissement. Pourquoi attendre ?",
+      "reask": "Tu rentres d’un long trajet et tu veux ouvrir le bocal de refroidissement tout de suite. Pourquoi attendre ?",
       "answer": "Un risque de brûlure.",
-      "why": "Chaud, le circuit est sous pression et le liquide peut jaillir à l’ouverture.",
+      "why": "Chaud, c’est sous pression. Ça peut jaillir quand tu ouvres.",
       "points": [
         {
           "text": "Risque de se brûler",
@@ -1039,9 +1039,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "Quelle peut être la conséquence d’une panne de dégivrage de la lunette arrière ?",
-      "reask": "Il gèle et le bouton de dégivrage arrière ne fait rien. Quel est le problème pour conduire ?",
+      "reask": "Il gèle et le dégivrage arrière ne marche pas. En quoi ça te gêne pour conduire ?",
       "answer": "Une insuffisance ou une absence de visibilité vers l’arrière.",
-      "why": "Sans vision arrière, tu ne sais plus ce qui arrive quand tu freines, recules ou changes de file.",
+      "why": "Tu as besoin de voir derrière pour freiner, reculer ou changer de file.",
       "points": [
         {
           "text": "Mauvaise ou aucune visibilité vers l’arrière",
@@ -1054,9 +1054,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "Quelle est la signification d’un clignotement plus rapide du clignotant ?",
-      "reask": "Tu mets ton clignotant et le tic-tac s’emballe d’un seul côté. Que t’apprend la voiture ?",
+      "reask": "Tu mets le clignotant et le tic-tac s’emballe, d’un seul côté. Ça veut dire quoi ?",
       "answer": "Non-fonctionnement de l’une des ampoules.",
-      "why": "Le rythme accéléré est une alerte : un des feux de ce côté ne signale plus ton intention.",
+      "why": "De ce côté, un de tes feux ne dit plus que tu tournes.",
       "points": [
         {
           "text": "Une des ampoules ne fonctionne pas",
@@ -1069,9 +1069,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "Quelles sont les conditions à respecter pour contrôler ou compléter le niveau d’huile ?",
-      "reask": "Tu veux vérifier ton huile au retour d’un trajet, garé en pente. Que faut-il changer avant ?",
+      "reask": "Tu viens de rouler, tu es garé en pente et tu veux vérifier ton huile. Il te faut quoi d’abord ?",
       "answer": "Moteur froid et sur un terrain plat.",
-      "why": "Chaud, une partie de l’huile est encore dans le moteur, et une pente fausse la lecture.",
+      "why": "Moteur chaud, toute l’huile n’est pas redescendue. Et en pente, la jauge ment.",
       "points": [
         {
           "text": "Moteur froid",
@@ -1088,9 +1088,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "Dans quels cas utilise-t-on les feux de brouillard arrière ?",
-      "reask": "Par quels temps as-tu une bonne raison d’allumer le feu rouge puissant à l’arrière ?",
+      "reask": "Par quels temps tu peux allumer le gros feu rouge à l’arrière ?",
       "answer": "Par temps de brouillard et neige.",
-      "why": "Ce feu est très intense : utile quand on voit mal, il éblouit dans les autres cas.",
+      "why": "Le reste du temps, il éblouit.",
       "points": [
         {
           "text": "Brouillard",
@@ -1107,16 +1107,16 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "À partir de quel taux d’alcoolémie, en période de permis probatoire, est-on en infraction ?",
-      "reask": "Tu viens d’avoir ton permis et on t’offre un verre avant de rentrer en voiture. Quelle est ta limite ?",
+      "reask": "Tu viens d’avoir le permis, on t’offre un verre et tu rentres en voiture. C’est quoi ta limite ?",
       "answer": "0,2 g/l, c’est-à-dire 0 verre, car dès le premier verre ce seuil peut être dépassé.",
-      "why": "Un seul verre peut suffire à franchir ce seuil. La règle simple pour toi : zéro verre.",
+      "why": "Un seul verre peut suffire à la dépasser.",
       "points": [
         {
           "text": "0,2 g/l de sang",
           "required": true
         },
         {
-          "text": "Aucun verre en pratique",
+          "text": "En pratique, zéro verre",
           "required": false
         }
       ]
@@ -1126,9 +1126,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "Dans quels cas doit-on utiliser les feux de détresse ?",
-      "reask": "Cite les situations de la route qui justifient de faire clignoter tous tes feux orange.",
+      "reask": "Dans quelles situations tu fais clignoter tous tes feux orange ?",
       "answer": "En cas de panne, d’accident ou de ralentissement important.",
-      "why": "Ils signalent aux autres une situation anormale devant eux, pour qu’ils ralentissent à temps.",
+      "why": "Tu préviens qu’il se passe quelque chose d’anormal, pour qu’on ralentisse à temps.",
       "points": [
         {
           "text": "En cas de panne",
@@ -1149,9 +1149,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "Pourquoi est-il important de bien régler son volant ? Citez deux exemples.",
-      "reask": "Tu reprends la voiture après quelqu’un de bien plus grand. Qu’est-ce que tu gagnes à replacer le volant ? Deux idées.",
+      "reask": "Tu reprends la voiture après quelqu’un de beaucoup plus grand. Tu gagnes quoi à régler le volant ? Donne deux idées.",
       "answer": "Le confort de conduite, l’accessibilité aux commandes, la visibilité du tableau de bord, l’efficacité des airbags.",
-      "why": "Sa position influence ce que tu vois, ce que tu atteins et la façon dont l’airbag te protège.",
+      "why": "Pense à ce que tu vois, à ce que tu atteins et à l’airbag.",
       "points": [
         {
           "text": "Confort de conduite",
@@ -1166,7 +1166,7 @@
           "required": false
         },
         {
-          "text": "Airbags efficaces",
+          "text": "Des airbags qui protègent bien",
           "required": false
         }
       ],
@@ -1177,9 +1177,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "Citez un cas d’utilisation de l’appel lumineux.",
-      "reask": "De nuit, dans quelle situation peux-tu faire un bref coup de phares ? Donne un exemple.",
+      "reask": "La nuit, à quoi peut servir un petit coup de phares ? Donne un exemple.",
       "answer": "Pour avertir de son approche, en cas de danger ou à la place de l’avertisseur sonore.",
-      "why": "C’est un avertissement par la lumière, utile pour se faire remarquer sans bruit.",
+      "why": "Tu te fais remarquer sans bruit.",
       "points": [
         {
           "text": "Avertir de son approche",
@@ -1201,9 +1201,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "Citez deux éléments complémentaires permettant un désembuage efficace.",
-      "reask": "L’air va déjà vers le pare-brise mais la buée reste. Quels autres réglages t’aident ? Deux suffisent.",
+      "reask": "L’air va déjà sur le pare-brise mais la buée reste. Tu ajoutes quoi ? Deux réglages suffisent.",
       "answer": "La commande de vitesse de ventilation, la commande d’air chaud et la climatisation.",
-      "why": "La buée part plus vite avec davantage d’air, plus chaud ou asséché par la climatisation.",
+      "why": "Plus d’air, plus chaud ou plus sec, et la buée part plus vite.",
       "points": [
         {
           "text": "Augmenter la ventilation",
@@ -1225,9 +1225,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "Quel est le principal risque d’un manque d’huile moteur ?",
-      "reask": "Un conducteur ignore depuis des semaines que son moteur manque d’huile. Comment ça peut finir ?",
+      "reask": "Quelqu’un roule depuis des semaines sans assez d’huile. Ça peut finir comment ?",
       "answer": "Un risque de détérioration ou de casse du moteur.",
-      "why": "L’huile empêche les pièces de frotter à sec et de s’abîmer.",
+      "why": "Sans elle, les pièces frottent à sec.",
       "points": [
         {
           "text": "Moteur abîmé ou cassé",
@@ -1240,9 +1240,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "Qu’est-ce qui peut provoquer la décharge de la batterie, moteur éteint ?",
-      "reask": "Le soir tu te gares, le matin la voiture ne démarre plus. Qu’as-tu pu oublier ?",
+      "reask": "Garé le soir, et le matin plus rien. Qu’est-ce que tu as pu oublier ?",
       "answer": "Les feux ou accessoires électriques en fonctionnement.",
-      "why": "Moteur arrêté, rien ne recharge la batterie : tout ce qui reste allumé la vide.",
+      "why": "Moteur coupé, rien ne recharge la batterie.",
       "points": [
         {
           "text": "Des feux restés allumés",
@@ -1260,9 +1260,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "Quelle est la solution en cas de panne de batterie pour démarrer le véhicule sans le déplacer ?",
-      "reask": "Ta batterie est à plat dans un parking et tu ne veux pas pousser la voiture. Que peux-tu faire ?",
+      "reask": "Batterie à plat sur un parking, et pas question de pousser. Des solutions ?",
       "answer": "Brancher une deuxième batterie en parallèle (les « + » ensemble et les « − » ensemble) ou la remplacer.",
-      "why": "Une seconde batterie fournit le courant qui manque pour lancer le moteur.",
+      "why": "Il manque juste du courant pour lancer le moteur.",
       "points": [
         {
           "text": "Brancher une 2e batterie (+ avec +, − avec −)",
@@ -1280,9 +1280,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "Quel est le risque de circuler avec un frein de parking mal desserré ?",
-      "reask": "Tu as roulé plusieurs kilomètres sans baisser complètement le frein à main. Qu’est-ce qui en souffre ?",
+      "reask": "Tu as fait plusieurs kilomètres avec le frein à main pas complètement baissé. Qu’est-ce qui trinque ?",
       "answer": "Une dégradation du système de freinage.",
-      "why": "Les freins frottent en permanence, chauffent et s’usent.",
+      "why": "Ça frotte tout le long, ça chauffe et ça s’use.",
       "points": [
         {
           "text": "Le système de freinage s’abîme",
@@ -1295,9 +1295,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "Quelles sont les conséquences d’un mauvais réglage des feux de croisement ?",
-      "reask": "Tes feux de croisement pointent n’importe où. Quels problèmes pour toi et pour ceux d’en face ?",
+      "reask": "Tes feux de croisement sont mal réglés. Quels problèmes pour toi et pour ceux d’en face ?",
       "answer": "Une mauvaise vision vers l’avant et un risque d’éblouissement des autres usagers.",
-      "why": "Trop bas, tu ne vois pas assez loin. Trop haut, tu aveugles ceux que tu croises.",
+      "why": "Trop bas, tu ne vois pas assez loin. Trop haut, tu aveugles les autres.",
       "points": [
         {
           "text": "Tu vois mal devant toi",
@@ -1314,9 +1314,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "Quelle est la conséquence d’une température trop élevée du liquide de refroidissement ?",
-      "reask": "L’aiguille de température est dans le rouge et tu continues de rouler. Que risques-tu ?",
+      "reask": "L’aiguille de température est dans le rouge et tu continues. Qu’est-ce qui peut arriver ?",
       "answer": "Une surchauffe ou une casse moteur.",
-      "why": "Si le liquide n’évacue plus la chaleur, les pièces du moteur peuvent se déformer.",
+      "why": "Quand la chaleur ne part plus, des pièces du moteur peuvent se déformer.",
       "points": [
         {
           "text": "Surchauffe du moteur",
@@ -1334,9 +1334,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "Quelle est l’utilité des dispositifs réfléchissants ?",
-      "reask": "Ta voiture est à l’arrêt de nuit, sans aucun feu. À quoi servent alors ses catadioptres ?",
+      "reask": "De nuit, ta voiture est arrêtée sans aucun feu. À quoi servent encore ses catadioptres ?",
       "answer": "Rendre visible le véhicule la nuit.",
-      "why": "Ils renvoient la lumière des phares, même quand ta batterie est à plat.",
+      "why": "Ils marchent même avec la batterie à plat.",
       "points": [
         {
           "text": "Rendre le véhicule visible la nuit",
@@ -1349,9 +1349,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "Quelle précaution dois-je prendre pour que les enfants installés à l’arrière ne puissent pas ouvrir leur portière ?",
-      "reask": "Tu emmènes deux enfants qui adorent tirer les poignées. Que fais-tu avant de démarrer ?",
+      "reask": "Tu emmènes deux enfants qui adorent tirer sur les poignées. Tu fais quoi avant de démarrer ?",
       "answer": "Actionner la sécurité enfant sur les deux portières arrière.",
-      "why": "Chaque portière a sa propre sécurité : en n’en réglant qu’une, l’autre reste ouvrable.",
+      "why": "Chaque portière a la sienne. Une seule réglée, ça ne suffit pas.",
       "points": [
         {
           "text": "Mettre la sécurité enfant",
@@ -1368,9 +1368,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "Par temps clair, à quelle distance les feux de position doivent-ils être visibles ?",
-      "reask": "La nuit est claire. De combien loin un autre usager doit-il pouvoir apercevoir tes petits feux ?",
+      "reask": "Nuit claire. À partir de quelle distance on doit voir tes petits feux ?",
       "answer": "À 150 mètres.",
-      "why": "Cela laisse aux autres le temps de repérer ta voiture et d’adapter leur conduite.",
+      "why": "Ça laisse aux autres le temps de te repérer.",
       "points": [
         {
           "text": "150 mètres",
@@ -1383,9 +1383,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "Qu’est-ce que l’aquaplanage, et quelle peut être sa conséquence ?",
-      "reask": "Sur une chaussée inondée, ton volant devient soudain tout léger. Que se passe-t-il, et que risques-tu ?",
+      "reask": "Route inondée, d’un coup ton volant devient tout léger. Il se passe quoi, et tu risques quoi ?",
       "answer": "La présence d’un film d’eau entre le pneumatique et la chaussée, pouvant entraîner une perte de contrôle du véhicule.",
-      "why": "Quand le pneu flotte sur l’eau, il ne peut plus ni diriger ni freiner la voiture.",
+      "why": "Un pneu qui flotte ne dirige plus et ne freine plus.",
       "points": [
         {
           "text": "Un film d’eau entre le pneu et la route",
@@ -1402,9 +1402,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "Sans actionner la commande du régulateur, comment le désactiver rapidement ?",
-      "reask": "Le régulateur est enclenché et la circulation ralentit devant toi. Avec tes pieds, que peux-tu faire ?",
+      "reask": "Le régulateur est en marche et ça ralentit devant. Avec tes pieds, tu peux faire quoi ?",
       "answer": "En appuyant sur la pédale de frein ou d’embrayage.",
-      "why": "Tes réflexes habituels suffisent : la voiture comprend que tu reprends la main.",
+      "why": "Fais comme d’habitude, la voiture comprend que tu reprends la main.",
       "points": [
         {
           "text": "Appuyer sur la pédale de frein",
@@ -1422,9 +1422,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "Dans quel cas peut-on utiliser l’avertisseur sonore en agglomération ?",
-      "reask": "En ville, le conducteur devant toi tarde au feu vert et tu as envie de klaxonner. Quand en as-tu le droit ?",
+      "reask": "En ville, le type devant ne démarre pas au vert et ça te démange. Tu as le droit de klaxonner quand ?",
       "answer": "En cas de danger immédiat.",
-      "why": "En ville, le klaxon n’est pas un moyen d’exprimer son impatience : on le garde pour éviter un accident.",
+      "why": "Pas pour râler. Seulement pour éviter un accident.",
       "points": [
         {
           "text": "Seulement en cas de danger immédiat",
@@ -1437,9 +1437,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "Dans quelle situation doit-on désactiver l’airbag du passager avant ?",
-      "reask": "Quel passager, et installé comment, serait mis en danger par le coussin gonflable à côté de toi ?",
+      "reask": "L’airbag à côté de toi peut mettre quel passager en danger, et installé comment ?",
       "answer": "Lors du transport d’un enfant à l’avant dans un siège auto dos à la route.",
-      "why": "En se gonflant, l’airbag frapperait violemment le dossier du siège, tout près de la tête de l’enfant.",
+      "why": "En se gonflant, il frapperait fort le dossier du siège, tout près de la tête de l’enfant.",
       "points": [
         {
           "text": "Enfant à l’avant dans un siège auto",
@@ -1456,9 +1456,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "À quelle fréquence est-il préconisé de vérifier la pression des pneus ?",
-      "reask": "Un ami n’a pas contrôlé ses pneus depuis l’an dernier et part demain à 600 km. Quel rythme lui conseilles-tu ?",
+      "reask": "Un ami n’a pas vérifié ses pneus depuis un an et part demain à 600 km. Tu lui dis de le faire à quel rythme ?",
       "answer": "Chaque mois pour une utilisation normale de son véhicule et avant chaque long trajet.",
-      "why": "Un pneu se dégonfle peu à peu sans que cela se voie à l’œil.",
+      "why": "Un pneu se dégonfle petit à petit, et à l’œil on ne voit rien.",
       "points": [
         {
           "text": "Tous les mois",
@@ -1475,9 +1475,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "En règle générale, à partir de quel âge un enfant peut-il être installé sur le siège passager avant du véhicule ?",
-      "reask": "Ta petite cousine veut monter à côté de toi. Quel âge doit-elle avoir, en règle générale ?",
+      "reask": "Ta petite cousine veut monter devant. En général, à partir de quel âge elle peut ?",
       "answer": "10 ans.",
-      "why": "Avant cet âge, l’arrière est la place normale de l’enfant, sauf exceptions.",
+      "why": "Avant, sa place est à l’arrière, sauf exceptions.",
       "points": [
         {
           "text": "À partir de 10 ans",
@@ -1490,9 +1490,9 @@
       "kind": "choice",
       "theme": "securite",
       "ask": "Un défaut d’éclairage de la plaque lors du contrôle technique entraîne-t-il une contre-visite ?",
-      "reask": "Ta petite lampe de plaque est grillée le jour du contrôle technique. Devras-tu revenir ?",
+      "reask": "La lampe de ta plaque est grillée le jour du contrôle technique. Tu devras revenir ?",
       "answer": "Oui.",
-      "why": "La plaque doit rester lisible la nuit : son éclairage fait partie des points contrôlés.",
+      "why": "Son éclairage fait partie des points contrôlés.",
       "choices": [
         "Oui",
         "Non"
@@ -1504,9 +1504,9 @@
       "kind": "choice",
       "theme": "securite",
       "ask": "Si la sécurité enfant est enclenchée, est-il possible d’ouvrir la portière arrière depuis l’extérieur ?",
-      "reask": "La sécurité enfant est mise. Arrivé à destination, peux-tu faire descendre l’enfant en ouvrant de dehors ?",
+      "reask": "La sécurité enfant est mise. À l’arrivée, tu peux faire sortir l’enfant en ouvrant de dehors ?",
       "answer": "Oui.",
-      "why": "La sécurité ne neutralise que la poignée intérieure.",
+      "why": "Elle ne bloque que la poignée intérieure.",
       "choices": [
         "Oui",
         "Non"
@@ -1518,9 +1518,9 @@
       "kind": "choice",
       "theme": "securite",
       "ask": "Pouvez-vous utiliser les feux de brouillard arrière par forte pluie ?",
-      "reask": "Il pleut des cordes et on voit mal. As-tu le droit d’allumer ton feu de brouillard arrière ?",
+      "reask": "Il pleut des cordes, on ne voit rien. Tu as le droit d’allumer le feu de brouillard arrière ?",
       "answer": "Non.",
-      "why": "Sur route mouillée, ce feu très puissant éblouit celui qui te suit. Il est réservé au brouillard et à la neige.",
+      "why": "Sur route mouillée, il éblouit celui qui te suit. Garde-le pour le brouillard et la neige.",
       "choices": [
         "Oui",
         "Non"
@@ -1532,9 +1532,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "Quelles sont les deux utilités des feux de recul ?",
-      "reask": "Tu passes la marche arrière dans une rue sombre et deux feux blancs s’allument. Que t’apportent-ils ?",
+      "reask": "Tu passes la marche arrière dans une rue sombre, deux feux blancs s’allument. Ils servent à quoi ?",
       "answer": "Éclairer la zone de recul la nuit et avertir les autres usagers de la manœuvre.",
-      "why": "Ils servent dans les deux sens : toi pour voir, les autres pour comprendre ce que tu fais.",
+      "why": "Une chose pour toi, une pour les autres.",
       "points": [
         {
           "text": "Éclairer derrière la nuit",
@@ -1551,9 +1551,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "Quelle est l’utilité de l’appui-tête ?",
-      "reask": "Un passager retire ce qui est derrière sa tête pour mieux voir. Qu’est-ce qu’il perd en cas de choc ?",
+      "reask": "Ton passager enlève son appui-tête pour mieux voir. Il perd quoi en cas de choc ?",
       "answer": "Il permet de retenir le mouvement de la tête en cas de choc et de limiter les blessures.",
-      "why": "Lors d’un choc par l’arrière, la tête part brusquement : le cou souffre moins si elle est retenue.",
+      "why": "Si on te percute par derrière, ta tête part d’un coup et c’est le cou qui prend.",
       "points": [
         {
           "text": "Retenir la tête en cas de choc",
@@ -1570,9 +1570,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "Quelle est la conséquence en cas de panne des feux de stop ?",
-      "reask": "Tu freines, mais rien ne s’allume à l’arrière. Que se passe-t-il pour celui qui te suit, et pour toi ?",
+      "reask": "Tu freines et rien ne s’allume derrière. Il se passe quoi pour celui qui te suit, et pour toi ?",
       "answer": "Un manque d’information pour les usagers suiveurs et un risque de collision.",
-      "why": "Celui qui te suit découvre trop tard que tu ralentis.",
+      "why": "Il comprend trop tard que tu ralentis.",
       "points": [
         {
           "text": "Les suiveurs ne savent pas que tu freines",
@@ -1589,9 +1589,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "Quelle est la différence entre un voyant orange et un voyant rouge ?",
-      "reask": "Deux voyants s’allument, un orange et un rouge. Comment les hiérarchises-tu ?",
+      "reask": "Un voyant orange et un rouge s’allument. C’est quoi la différence ?",
       "answer": "Rouge : une anomalie de fonctionnement ou un danger. Orange : un élément important.",
-      "why": "La couleur donne l’urgence avant même que tu aies reconnu le dessin.",
+      "why": "Tu sais si c’est urgent avant même de reconnaître le dessin.",
       "points": [
         {
           "text": "Rouge : anomalie ou danger",
@@ -1608,16 +1608,16 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "En roulant, quel est le risque d’une mauvaise fermeture du capot ?",
-      "reask": "Tu as juste laissé retomber le capot sans vérifier. Que peut-il arriver sur la route ?",
+      "reask": "Tu as laissé retomber le capot sans vérifier. Et sur la route, qu’est-ce que ça peut donner ?",
       "answer": "Un risque d’ouverture du capot pouvant entraîner un accident.",
-      "why": "Le vent peut le soulever d’un coup et te masquer toute la route.",
+      "why": "Le vent peut le lever d’un coup, et tu ne vois plus rien.",
       "points": [
         {
           "text": "Le capot peut s’ouvrir",
           "required": true
         },
         {
-          "text": "Cela peut provoquer un accident",
+          "text": "Ça peut provoquer un accident",
           "required": true
         }
       ]
@@ -1627,9 +1627,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "Quel peut être le risque de maintenir le recyclage de l’air de manière prolongée ?",
-      "reask": "Tu as laissé le recyclage activé depuis une heure, un jour de pluie. Que risque-t-il d’arriver ?",
+      "reask": "Il pleut et ton recyclage d’air tourne depuis une heure. Il risque d’arriver quoi ?",
       "answer": "Un risque de mauvaise visibilité par l’apparition de buée sur les surfaces vitrées.",
-      "why": "L’air enfermé se charge de l’humidité de la respiration, qui se dépose sur les vitres.",
+      "why": "Ta respiration humidifie l’air enfermé, et ça se dépose sur les vitres.",
       "points": [
         {
           "text": "De la buée se forme sur les vitres",
@@ -1646,9 +1646,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "Quel est le principal risque d’une absence de liquide lave-glace ?",
-      "reask": "Ton bocal de lave-glace est vide et un camion projette de la boue sur ton pare-brise. Quel est le problème ?",
+      "reask": "Plus de lave-glace, et un camion t’envoie de la boue. C’est quoi le problème ?",
       "answer": "Une mauvaise visibilité.",
-      "why": "Des balais à sec étalent la saleté au lieu de l’enlever.",
+      "why": "Des balais à sec étalent la saleté.",
       "points": [
         {
           "text": "Mauvaise visibilité",
@@ -1661,9 +1661,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "Quel est le risque de maintenir les feux de route lors d’un croisement avec d’autres usagers ?",
-      "reask": "Une voiture arrive en face et tu restes en pleins phares. Que lui fais-tu subir ?",
+      "reask": "Une voiture arrive en face et tu restes en pleins phares. Tu lui fais quoi ?",
       "answer": "Un risque d’éblouissement des autres usagers.",
-      "why": "Un conducteur ébloui peut dévier de sa route, vers toi par exemple.",
+      "why": "Ébloui, il peut dévier, peut-être vers toi.",
       "points": [
         {
           "text": "Éblouir les autres usagers",
@@ -1676,9 +1676,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "Quelle est l’utilité des feux diurnes ?",
-      "reask": "En plein soleil, pourquoi ta voiture allume-t-elle quand même de petits feux à l’avant ?",
+      "reask": "En plein soleil, pourquoi ta voiture allume quand même des petits feux à l’avant ?",
       "answer": "Rendre le véhicule plus visible le jour.",
-      "why": "Une voiture éclairée se remarque plus tôt, surtout à l’ombre ou sur une route grise.",
+      "why": "À l’ombre ou sur une route grise, ça fait une vraie différence.",
       "points": [
         {
           "text": "Être mieux vu le jour",
@@ -1691,25 +1691,25 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "En cas d’accident, dans quel délai le constat amiable doit-il être transmis à l’assureur ?",
-      "reask": "Tu as eu un accrochage lundi et rempli le constat. Tu comptes l’envoyer le mois prochain. De combien de temps disposes-tu ?",
+      "reask": "Accrochage lundi, constat rempli. Tu comptes l’envoyer le mois prochain. Tu as combien de temps, en fait ?",
       "answer": "5 jours.",
-      "why": "Ce délai court permet à l’assureur de traiter le dossier pendant que les faits sont frais.",
+      "why": "Plus c’est frais, plus c’est facile à traiter pour l’assureur.",
       "points": [
         {
           "text": "5 jours",
           "required": true
         }
       ],
-      "note": "Pour un accident, ce délai se compte en jours ouvrés : vérifie ton contrat."
+      "note": "Pour un accident, ce délai se compte en jours ouvrés : regarde ton contrat."
     },
     "triangle-sur-autoroute": {
       "id": "triangle-sur-autoroute",
       "kind": "choice",
       "theme": "securite",
       "ask": "Utilise-t-on le triangle de pré-signalisation sur autoroute ?",
-      "reask": "Panne sur la bande d’arrêt d’urgence de l’autoroute : vas-tu marcher poser ton triangle ?",
+      "reask": "Panne sur la bande d’arrêt d’urgence, sur l’autoroute. Tu vas marcher pour poser ton triangle ?",
       "answer": "Non.",
-      "why": "Marcher au bord de l’autoroute pour le poser t’exposerait à être renversé. Mets-toi à l’abri et alerte.",
+      "why": "Tu pourrais te faire renverser en y allant. Mets-toi à l’abri et appelle.",
       "choices": [
         "Oui",
         "Non"
@@ -1721,9 +1721,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "Quelles sont les conséquences en cas de panne d’un feu de croisement ?",
-      "reask": "De nuit, un seul de tes deux feux de croisement fonctionne. Quels problèmes cela pose-t-il ?",
+      "reask": "De nuit, il ne te reste qu’un feu de croisement sur deux. Ça pose quels problèmes ?",
       "answer": "Une mauvaise visibilité et le risque d’être confondu avec un deux-roues.",
-      "why": "Avec un seul point lumineux, les autres peuvent mal juger ta largeur.",
+      "why": "Avec une seule lumière, les autres se trompent sur ta largeur.",
       "points": [
         {
           "text": "Tu vois moins bien",
@@ -1740,9 +1740,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "Quelle est l’utilité d’un limiteur de vitesse ?",
-      "reask": "Tu as réglé le limiteur sur 50 et ton pied appuie un peu trop. Qu’est-ce que la voiture fait pour toi ?",
+      "reask": "Limiteur sur 50, et ton pied appuie un peu trop. Qu’est-ce que la voiture fait pour toi ?",
       "answer": "Ne pas dépasser la vitesse programmée par le conducteur.",
-      "why": "Tu peux surveiller la route plutôt que le compteur, sans risque de dérive de la vitesse.",
+      "why": "Tu regardes la route au lieu du compteur.",
       "points": [
         {
           "text": "Ne pas dépasser la vitesse réglée",
@@ -1755,9 +1755,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "Quelles sont les conséquences en cas de panne d’un feu de position arrière ?",
-      "reask": "À la tombée de la nuit, un de tes petits feux arrière est éteint. Que risques-tu ?",
+      "reask": "La nuit tombe et un de tes petits feux arrière est mort. C’est quoi le danger ?",
       "answer": "Être mal vu et un risque de collision.",
-      "why": "Ceux qui arrivent derrière te repèrent tard ou jugent mal ta position.",
+      "why": "Derrière, on te voit tard ou on juge mal où tu es.",
       "points": [
         {
           "text": "Être mal vu",
@@ -1774,9 +1774,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "Pour une bonne visibilité vers l’arrière, en plus de l’utilisation de l’essuie-glace, quelle commande pouvez-vous actionner par temps de pluie ?",
-      "reask": "L’essuie-glace arrière fonctionne, mais la vitre reste voilée de l’intérieur. Qu’actionnes-tu ?",
+      "reask": "L’essuie-glace arrière marche, mais la vitre reste embuée à l’intérieur. Tu actionnes quoi ?",
       "answer": "La commande de désembuage arrière (le terme « dégivrage » est accepté).",
-      "why": "L’essuie-glace nettoie l’extérieur, la buée se forme à l’intérieur : il faut traiter les deux.",
+      "why": "L’essuie-glace ne nettoie que dehors.",
       "points": [
         {
           "text": "Le désembuage (dégivrage) arrière",
@@ -1789,9 +1789,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "Lorsque vous transportez un poids important dans le coffre, quelles sont les précautions à prendre en ce qui concerne les pneumatiques et l’éclairage avant ?",
-      "reask": "Tu déménages des cartons de livres dans ton coffre. Qu’ajustes-tu sur les roues et sur les phares ?",
+      "reask": "Ton coffre est rempli de cartons de livres. Tu changes quoi pour les pneus et les phares ?",
       "answer": "Augmenter la pression des pneumatiques et régler la hauteur des feux avant.",
-      "why": "La charge écrase les pneus et relève le nez de la voiture.",
+      "why": "Le poids écrase les pneus et relève l’avant.",
       "points": [
         {
           "text": "Augmenter la pression des pneus",
@@ -1808,9 +1808,9 @@
       "kind": "choice",
       "theme": "securite",
       "ask": "Peut-on fixer tous les sièges enfant sur des attaches de type Isofix ?",
-      "reask": "Ta voiture a des ancrages Isofix. N’importe quel siège enfant peut-il s’y accrocher ?",
+      "reask": "Ta voiture a des ancrages Isofix. Tous les sièges enfant peuvent s’y accrocher ?",
       "answer": "Non, uniquement ceux compatibles avec ce type d’attache.",
-      "why": "Un siège sans le système prévu ne s’y accroche pas et se fixe autrement.",
+      "why": "Il faut que le siège soit prévu pour. Sinon il se fixe autrement.",
       "choices": [
         "Oui",
         "Non"
@@ -1822,9 +1822,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "Quels sont les risques de circuler avec des objets sur la plage arrière ?",
-      "reask": "Tu poses un gros sac et une boîte à outils sur la tablette derrière les sièges. Pourquoi est-ce une mauvaise idée ?",
+      "reask": "Tu poses un gros sac et une caisse à outils sur la plage arrière. Pourquoi c’est une mauvaise idée ?",
       "answer": "Une mauvaise visibilité vers l’arrière et un risque de projection en cas de freinage brusque ou de choc.",
-      "why": "Au freinage, un objet libre continue sa course vers les occupants.",
+      "why": "Quand tu freines fort, l’objet continue tout droit, vers vous.",
       "points": [
         {
           "text": "Ils gênent la vue vers l’arrière",
@@ -1841,9 +1841,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "Pour un capot s’ouvrant depuis l’avant du véhicule, quelle est l’utilité du dispositif de sécurité ?",
-      "reask": "Après avoir tiré la manette, le capot résiste encore : un second crochet le retient. Pourquoi existe-t-il ?",
+      "reask": "Tu as tiré la manette, et un crochet retient encore le capot. Il sert à quoi ?",
       "answer": "Empêcher l’ouverture du capot en circulation en cas de mauvais verrouillage.",
-      "why": "C’est un filet de secours si la serrure principale n’a pas été bien enclenchée.",
+      "why": "Il rattrape le coup si le capot a été mal refermé.",
       "points": [
         {
           "text": "Empêcher le capot de s’ouvrir en roulant",
@@ -1860,9 +1860,9 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "Quelle est la principale conséquence d’un dispositif de lave-glace défaillant ?",
-      "reask": "Le bocal est plein mais rien ne sort sur ton pare-brise couvert de poussière. Quel est l’enjeu ?",
+      "reask": "Le bocal est plein, mais rien n’arrive sur ton pare-brise poussiéreux. En quoi c’est gênant ?",
       "answer": "Une mauvaise visibilité due à l’impossibilité de nettoyer le pare-brise.",
-      "why": "La saleté reste devant tes yeux, et les reflets au soleil l’aggravent.",
+      "why": "Avec le soleil dans les reflets, c’est encore pire.",
       "points": [
         {
           "text": "Impossible de nettoyer le pare-brise",
@@ -1879,9 +1879,9 @@
       "kind": "recall",
       "theme": "secours",
       "ask": "Comment et pourquoi protéger une zone de danger en cas d’accident de la route ?",
-      "reask": "Tu arrives le premier sur un accident juste après un virage. Que fais-tu autour des lieux, et dans quel but ?",
+      "reask": "Tu arrives le premier sur un accident, juste après un virage. Autour, tu fais quoi et pourquoi ?",
       "answer": "En délimitant clairement et largement la zone de danger de façon visible pour protéger les victimes et éviter un sur-accident.",
-      "why": "Un accident mal signalé peut en provoquer un second, qui frappe victimes et sauveteurs.",
+      "why": "Si on le voit trop tard, un deuxième accident peut toucher les victimes et toi.",
       "points": [
         {
           "text": "Délimiter la zone clairement et largement",
@@ -1906,16 +1906,16 @@
       "kind": "recall",
       "theme": "secours",
       "ask": "Quels comportements adopter en cas de diffusion du signal d’alerte du Système d’Alerte et d’Information des Populations (SAIP) ?",
-      "reask": "Les sirènes d’alerte retentissent dans ta ville. Que fais-tu ?",
+      "reask": "Les sirènes d’alerte sonnent dans ta ville. Tu fais quoi ?",
       "answer": "Se mettre en sécurité. S’informer grâce aux médias et sites internet des autorités dès que leur consultation est possible. Respecter les consignes des autorités.",
-      "why": "D’abord te protéger, ensuite comprendre, puis suivre ce qu’on te demande.",
+      "why": "D’abord te protéger. Ensuite t’informer, et suivre les consignes.",
       "points": [
         {
           "text": "Se mettre en sécurité",
           "required": true
         },
         {
-          "text": "S’informer via médias et sites des autorités",
+          "text": "S’informer : médias et sites des autorités",
           "required": true
         },
         {
@@ -1923,16 +1923,16 @@
           "required": true
         }
       ],
-      "note": "L’application SAIP a été arrêtée en 2018. Aujourd’hui, l’alerte passe aussi par FR-Alert, des notifications envoyées aux téléphones présents dans la zone de danger. À l’examen, réponds avec le texte officiel."
+      "note": "L’application SAIP a été arrêtée en 2018. Aujourd’hui, il y a aussi FR-Alert, des notifications envoyées aux téléphones dans la zone de danger. À l’examen, réponds avec le texte officiel."
     },
     "saip-composition-signal": {
       "id": "saip-composition-signal",
       "kind": "recall",
       "theme": "secours",
       "ask": "Comment est composé le signal d’alerte du Système d’Alerte et d’Information des Populations (SAIP) diffusé par les sirènes ?",
-      "reask": "Une sirène sonne. Comment distingues-tu l’annonce du danger de l’annonce de sa fin ?",
+      "reask": "Une sirène sonne. Comment tu sais si elle annonce le danger ou la fin ?",
       "answer": "Deux codes distincts : le Signal National d’Alerte (SNA), variation du signal sur trois cycles successifs, et le signal de fin d’alerte, signal continu.",
-      "why": "Un son qui monte et descend annonce le danger, un son qui ne change pas annonce la fin.",
+      "why": "Si le son monte et descend, c’est le danger. S’il ne bouge pas, c’est fini.",
       "points": [
         {
           "text": "Alerte : son qui varie, sur trois cycles",
@@ -1943,16 +1943,16 @@
           "required": true
         }
       ],
-      "note": "Le sigle SAIP date de la banque officielle de 2018. Aujourd’hui, les sirènes sont complétées par FR-Alert sur les téléphones."
+      "note": "Le nom SAIP vient de la banque officielle de 2018. Aujourd’hui, FR-Alert sur les téléphones complète les sirènes."
     },
     "localiser-accident-autoroute": {
       "id": "localiser-accident-autoroute",
       "kind": "recall",
       "theme": "secours",
       "ask": "Sur autoroute, comment indiquer avec précision les lieux de l’accident depuis un téléphone portable ?",
-      "reask": "Tu appelles les secours depuis l’autoroute. Qu’est-ce que tu leur donnes pour qu’ils arrivent au bon endroit ?",
+      "reask": "Tu appelles les secours depuis l’autoroute. Tu leur donnes quoi pour qu’ils vous trouvent ?",
       "answer": "En indiquant le numéro de l’autoroute, le sens de circulation et le point kilométrique.",
-      "why": "Sans le sens de circulation, les secours peuvent arriver de l’autre côté des glissières.",
+      "why": "Sans le sens, ils peuvent arriver de l’autre côté des glissières.",
       "points": [
         {
           "text": "Le numéro de l’autoroute",
@@ -1973,9 +1973,9 @@
       "kind": "recall",
       "theme": "secours",
       "ask": "Comment vérifier la respiration d’une victime ?",
-      "reask": "Une personne est au sol, immobile. Comment sais-tu si elle respire ?",
+      "reask": "Quelqu’un est par terre et ne bouge pas. Comment tu sais s’il respire ?",
       "answer": "Regarder si le ventre et la poitrine se soulèvent et sentir de l’air à l’expiration.",
-      "why": "La réponse à cette question décide des gestes à faire ensuite.",
+      "why": "La suite dépend de cette réponse.",
       "points": [
         {
           "text": "Regarder le ventre et la poitrine se soulever",
@@ -1992,9 +1992,9 @@
       "kind": "recall",
       "theme": "secours",
       "ask": "Qu’est-ce qu’une perte de connaissance ?",
-      "reask": "Comment décris-tu l’état d’une personne qui a perdu connaissance, sans être en arrêt cardiaque ?",
+      "reask": "Une personne a perdu connaissance, sans arrêt cardiaque. Décris son état.",
       "answer": "C’est lorsque la victime ne répond pas et ne réagit pas mais respire.",
-      "why": "La respiration est ce qui la distingue d’un arrêt cardiaque.",
+      "why": "Elle respire. C’est ça qui change tout avec l’arrêt cardiaque.",
       "points": [
         {
           "text": "Elle ne répond pas",
@@ -2015,9 +2015,9 @@
       "kind": "recall",
       "theme": "secours",
       "ask": "Si un dégagement d’urgence de la victime est nécessaire, où doit-elle être déplacée ?",
-      "reask": "La voiture accidentée commence à fumer et tu dois sortir le blessé. Jusqu’où l’emmènes-tu ?",
+      "reask": "La voiture accidentée se met à fumer, tu dois sortir le blessé. Tu l’emmènes jusqu’où ?",
       "answer": "Dans un endroit suffisamment éloigné du danger et de ses conséquences.",
-      "why": "La déplacer n’a de sens que si elle est ensuite réellement hors d’atteinte.",
+      "why": "Si le danger peut encore l’atteindre, le déplacement n’a servi à rien.",
       "points": [
         {
           "text": "Loin du danger",
@@ -2034,9 +2034,9 @@
       "kind": "recall",
       "theme": "secours",
       "ask": "En cas de panne ou d’accident, quel équipement de sécurité doit être porté avant de quitter le véhicule ?",
-      "reask": "Ta voiture s’arrête au bord d’une route. Avant de poser le pied dehors, que fais-tu pour être vu ?",
+      "reask": "Ta voiture s’arrête au bord de la route. Avant de poser le pied dehors, tu fais quoi pour qu’on te voie ?",
       "answer": "Le gilet de haute visibilité, à porter avant de sortir du véhicule.",
-      "why": "Un piéton sans rien de réfléchissant se voit très tard, surtout la nuit.",
+      "why": "La nuit, un piéton sans rien de réfléchissant se voit très tard.",
       "points": [
         {
           "text": "Le gilet de haute visibilité (gilet jaune)",
@@ -2049,9 +2049,9 @@
       "kind": "recall",
       "theme": "secours",
       "ask": "Pourquoi l’alerte auprès des services de secours doit-elle être rapide et précise ?",
-      "reask": "Au téléphone, pourquoi est-il si important de ne pas traîner et de ne pas rester vague ?",
+      "reask": "Au téléphone avec les secours, pourquoi il faut être rapide et précis ?",
       "answer": "Pour permettre aux services de secours d’apporter les moyens adaptés aux victimes dans le délai le plus court.",
-      "why": "Ce que tu dis détermine qui part, avec quel matériel et vers où.",
+      "why": "Ce que tu dis décide qui part, avec quel matériel et où.",
       "points": [
         {
           "text": "Envoyer des moyens adaptés aux victimes",
@@ -2068,9 +2068,9 @@
       "kind": "recall",
       "theme": "secours",
       "ask": "Quels sont les numéros d’urgence à composer ?",
-      "reask": "Tu es témoin d’un accident grave. Quels numéros peux-tu appeler pour obtenir des secours ?",
+      "reask": "Tu vois un accident grave. Tu peux appeler quels numéros ?",
       "answer": "Le 18 (sapeurs-pompiers), le 15 (SAMU) et le 112, numéro réservé aux appels d’urgence et valide dans toute l’Union européenne.",
-      "why": "Le 112 est utile à retenir en voyage, car il fonctionne dans toute l’Union européenne.",
+      "why": "Retiens le 112 pour les voyages, il marche dans toute l’Union européenne.",
       "points": [
         {
           "text": "18 : les pompiers",
@@ -2091,9 +2091,9 @@
       "kind": "recall",
       "theme": "secours",
       "ask": "Quels comportements adopter en présence d’une victime qui ne répond pas et ne réagit pas, mais respire ?",
-      "reask": "Un motard à terre ne réagit pas à ta voix, mais sa poitrine se soulève. Que fais-tu ?",
+      "reask": "Un motard à terre ne répond pas quand tu lui parles, mais sa poitrine se soulève. Tu fais quoi ?",
       "answer": "La placer en position stable sur le côté ou position latérale de sécurité. Alerter les secours. Surveiller la respiration de la victime jusqu’à l’arrivée des secours.",
-      "why": "Sur le côté, elle risque moins de s’étouffer, et sa respiration peut changer à tout moment.",
+      "why": "Sur le côté, il risque moins de s’étouffer. Et sa respiration peut changer à tout moment.",
       "points": [
         {
           "text": "La mettre sur le côté (PLS)",
@@ -2114,9 +2114,9 @@
       "kind": "recall",
       "theme": "secours",
       "ask": "Comment arrêter une hémorragie ?",
-      "reask": "Ton passager saigne abondamment de l’avant-bras. Que fais-tu avec tes mains ?",
+      "reask": "Ton passager saigne beaucoup à l’avant-bras. Tu fais quoi avec tes mains ?",
       "answer": "En appuyant fortement sur l’endroit qui saigne avec les doigts ou avec la paume de la main en mettant un tissu propre sur la plaie.",
-      "why": "La pression directe sur la plaie freine la perte de sang.",
+      "why": "En appuyant dessus, tu freines la perte de sang.",
       "points": [
         {
           "text": "Appuyer fortement là où ça saigne",
@@ -2137,9 +2137,9 @@
       "kind": "recall",
       "theme": "secours",
       "ask": "Hors autoroute ou endroit dangereux, en cas de panne ou d’accident, où doit être placé le triangle de pré-signalisation ?",
-      "reask": "Panne sur une départementale, juste après un virage. Où poses-tu ton triangle ?",
+      "reask": "Panne sur une départementale, juste après un virage. Tu poses ton triangle où ?",
       "answer": "À une distance d’environ 30 m de la panne ou de l’accident, ou avant un virage ou un sommet de côte.",
-      "why": "Le triangle doit être vu assez tôt pour que les autres ralentissent avant le danger.",
+      "why": "Les autres doivent le voir assez tôt pour ralentir.",
       "points": [
         {
           "text": "À environ 30 m de la panne ou de l’accident",
@@ -2156,9 +2156,9 @@
       "kind": "recall",
       "theme": "secours",
       "ask": "Quelles sont les conditions pour réaliser le dégagement d’urgence d’une victime en présence d’un danger réel, immédiat et non contrôlable ?",
-      "reask": "Un blessé est menacé par un incendie. Avant de te précipiter pour le tirer de là, que dois-tu vérifier ?",
+      "reask": "Le feu menace un blessé. Avant de foncer le tirer de là, tu vérifies quoi ?",
       "answer": "La victime doit être visible, facile à atteindre et rien ne doit gêner son dégagement. Il faut être sûr(e) de pouvoir réaliser le dégagement.",
-      "why": "Un dégagement raté ajoute une victime et peut aggraver les blessures.",
+      "why": "Si tu rates, ça fait une victime de plus ou des blessures plus graves.",
       "points": [
         {
           "text": "La victime est visible",
@@ -2183,9 +2183,9 @@
       "kind": "recall",
       "theme": "secours",
       "ask": "Quelles sont les trois informations à transmettre aux services de secours ?",
-      "reask": "Les secours décrochent. Qu’est-ce qu’ils doivent absolument apprendre de toi ?",
+      "reask": "Les secours décrochent. Qu’est-ce qu’ils doivent absolument apprendre de toi ?",
       "answer": "Le numéro de téléphone à partir duquel l’appel est émis, la nature et la localisation la plus précise du problème.",
-      "why": "Avec ces éléments, ils peuvent te rappeler, savoir quoi envoyer et où.",
+      "why": "Avec ça, ils peuvent te rappeler et envoyer ce qu’il faut au bon endroit.",
       "points": [
         {
           "text": "Le numéro du téléphone utilisé",
@@ -2206,9 +2206,9 @@
       "kind": "recall",
       "theme": "secours",
       "ask": "Par quels moyens doit être réalisée l’alerte des secours ?",
-      "reask": "Tu dois prévenir les secours au bord d’une route. Avec quoi peux-tu le faire, par ordre de préférence ?",
+      "reask": "Tu dois prévenir les secours au bord d’une route. Avec quoi, et dans quel ordre de préférence ?",
       "answer": "À l’aide d’un téléphone portable ou, à défaut, d’un téléphone fixe ou d’une borne d’appel d’urgence.",
-      "why": "Le portable permet de rester près de la victime pendant que tu parles aux secours.",
+      "why": "Avec un portable, tu restes à côté de la victime pendant l’appel.",
       "points": [
         {
           "text": "Un téléphone portable",
@@ -2229,9 +2229,9 @@
       "kind": "recall",
       "theme": "secours",
       "ask": "Quel comportement doit-on adopter en présence d’une victime en arrêt cardiaque ?",
-      "reask": "Un homme s’effondre devant toi, ne réagit pas et ne respire pas. Que fais-tu ?",
+      "reask": "Un homme s’écroule devant toi. Il ne réagit pas, il ne respire pas. Tu fais quoi ?",
       "answer": "Alerter immédiatement les secours. Masser : pratiquer une réanimation cardio-pulmonaire. Défibriller : utiliser un défibrillateur automatique (DAE) si possible.",
-      "why": "Retiens trois verbes dans l’ordre : alerter, masser, défibriller.",
+      "why": "Trois mots dans l’ordre : alerter, masser, défibriller.",
       "points": [
         {
           "text": "Alerter immédiatement les secours",
@@ -2252,9 +2252,9 @@
       "kind": "recall",
       "theme": "secours",
       "ask": "Dans quel cas peut-on positionner une victime en Position Latérale de Sécurité (PLS) ?",
-      "reask": "Dans quel état doit être une personne pour que tu la tournes sur le côté ?",
+      "reask": "Une personne doit être dans quel état pour que tu la tournes sur le côté ?",
       "answer": "Si la victime ne répond pas, ne réagit pas et respire.",
-      "why": "Une personne qui ne respire pas a besoin d’un massage, pas d’être mise sur le côté.",
+      "why": "Si elle ne respire pas, il faut la masser, pas la tourner.",
       "points": [
         {
           "text": "Elle ne répond pas",
@@ -2275,9 +2275,9 @@
       "kind": "recall",
       "theme": "secours",
       "ask": "Dans quelle situation peut-on déplacer une victime ?",
-      "reask": "Un passant veut sortir un blessé de sa voiture « pour qu’il soit mieux ». Quand serait-ce justifié ?",
+      "reask": "Un passant veut sortir un blessé de sa voiture « pour qu’il soit mieux ». Ce serait justifié quand ?",
       "answer": "En présence d’un danger réel, immédiat, non contrôlable. Le déplacement de la victime doit rester exceptionnel.",
-      "why": "Bouger un blessé peut aggraver ses lésions : on ne le fait que si rester est pire.",
+      "why": "Le bouger peut aggraver ses blessures. On le fait seulement si rester est pire.",
       "points": [
         {
           "text": "Le danger est réel",
@@ -2292,7 +2292,7 @@
           "required": true
         },
         {
-          "text": "Cela reste exceptionnel",
+          "text": "Ça reste exceptionnel",
           "required": false
         }
       ]
@@ -2302,9 +2302,9 @@
       "kind": "recall",
       "theme": "secours",
       "ask": "Quel est l’objectif du Signal d’Alerte et d’Information des Populations (SAIP) ?",
-      "reask": "Les sirènes d’alerte se déclenchent en pleine journée, hors exercice. Dans quel but ?",
+      "reask": "Les sirènes se déclenchent en pleine journée, et ce n’est pas un exercice. Elles servent à quoi ?",
       "answer": "Avertir la population d’un danger imminent ou qu’un événement grave est en train de se produire.",
-      "why": "Prévenue à temps, la population peut se mettre à l’abri.",
+      "why": "Prévenus à temps, les gens peuvent se mettre à l’abri.",
       "points": [
         {
           "text": "Avertir la population",
@@ -2319,16 +2319,16 @@
           "required": false
         }
       ],
-      "note": "Aujourd’hui, cette alerte passe notamment par les sirènes et par FR-Alert sur les téléphones."
+      "note": "Aujourd’hui, l’alerte passe entre autres par les sirènes et par FR-Alert sur les téléphones."
     },
     "saip-diffusion": {
       "id": "saip-diffusion",
       "kind": "recall",
       "theme": "secours",
       "ask": "Comment est diffusée l’alerte émise par le Signal d’Alerte et d’Information aux Populations (SAIP) ?",
-      "reask": "Une catastrophe menace ta région. Par quels canaux l’alerte officielle peut-elle te parvenir, selon l’épreuve ?",
+      "reask": "Une catastrophe menace ta région. D’après l’examen, l’alerte officielle peut t’arriver par où ?",
       "answer": "Grâce aux sirènes, aux médias tels que Radio France et France Télévision ou encore grâce à l’application SAIP.",
-      "why": "Plusieurs canaux pour toucher le plus de monde possible, dehors comme chez soi.",
+      "why": "Il en faut plusieurs pour toucher les gens dehors comme chez eux.",
       "points": [
         {
           "text": "Les sirènes",
@@ -2343,16 +2343,16 @@
           "required": false
         }
       ],
-      "note": "L’application SAIP a été arrêtée en 2018. Aujourd’hui, l’alerte passe aussi par FR-Alert, des notifications envoyées aux téléphones présents dans la zone de danger. À l’examen, réponds avec le texte officiel."
+      "note": "L’application SAIP a été arrêtée en 2018. Aujourd’hui, il y a aussi FR-Alert, des notifications envoyées aux téléphones dans la zone de danger. À l’examen, réponds avec le texte officiel."
     },
     "age-formation-secours": {
       "id": "age-formation-secours",
       "kind": "recall",
       "theme": "secours",
       "ask": "À partir de quel âge peut-on suivre une formation aux premiers secours ?",
-      "reask": "Ton petit frère voudrait apprendre les gestes qui sauvent. Quel âge doit-il avoir au minimum ?",
+      "reask": "Ton petit frère veut apprendre les gestes qui sauvent. Il doit avoir quel âge au minimum ?",
       "answer": "À partir de 10 ans.",
-      "why": "Les gestes de base s’apprennent tôt, pas seulement à l’âge adulte.",
+      "why": "Pas besoin d’être adulte pour apprendre les gestes de base.",
       "points": [
         {
           "text": "À partir de 10 ans",
@@ -2365,9 +2365,9 @@
       "kind": "recall",
       "theme": "secours",
       "ask": "Pourquoi faut-il pratiquer immédiatement une réanimation cardio-pulmonaire sur une victime en arrêt cardiaque ?",
-      "reask": "Un témoin préfère attendre les secours sans rien faire. Pourquoi est-ce grave pour la victime ?",
+      "reask": "Un témoin préfère attendre les secours sans rien faire. Pourquoi c’est grave ?",
       "answer": "Car les lésions du cerveau surviennent dès les premières minutes.",
-      "why": "Le massage entretient une circulation en attendant mieux.",
+      "why": "Le massage fait circuler le sang en attendant les secours.",
       "points": [
         {
           "text": "Le cerveau s’abîme dès les premières minutes",
@@ -2380,7 +2380,7 @@
       "kind": "recall",
       "theme": "secours",
       "ask": "Lors d’un appel avec les services de secours, pourquoi devez-vous attendre que votre correspondant vous autorise à raccrocher ?",
-      "reask": "Tu as donné l’adresse et tu veux raccrocher pour retourner près du blessé. Pourquoi rester en ligne ?",
+      "reask": "Tu as donné l’adresse et tu veux raccrocher pour retourner voir le blessé. Pourquoi rester en ligne ?",
       "answer": "Car il peut nous conseiller ou nous guider dans la réalisation des gestes à faire, ou ne pas faire, jusqu’à l’arrivée des secours.",
       "why": "La personne au bout du fil peut te guider pas à pas.",
       "points": [
@@ -2403,9 +2403,9 @@
       "kind": "recall",
       "theme": "secours",
       "ask": "À quel moment pouvez-vous mettre fin à un appel avec les secours ?",
-      "reask": "Tu penses avoir tout dit au régulateur. Quand peux-tu couper l’appel ?",
+      "reask": "Tu penses avoir tout dit aux secours. À partir de quand tu peux raccrocher ?",
       "answer": "Uniquement lorsque notre correspondant nous invite à le faire.",
-      "why": "Il lui manque peut-être une information que toi seul peux donner.",
+      "why": "Il leur manque peut-être une info que toi seul as.",
       "points": [
         {
           "text": "Seulement quand le correspondant t’y invite",
@@ -2418,9 +2418,9 @@
       "kind": "recall",
       "theme": "secours",
       "ask": "Citez les trois manières d’évaluer l’état de conscience d’une victime.",
-      "reask": "Une cycliste est allongée au sol. Par quelles trois actions cherches-tu à savoir si elle est consciente ?",
+      "reask": "Une cycliste est allongée par terre. Comment tu vérifies qu’elle est consciente ? Trois façons.",
       "answer": "Lui poser des questions simples (« comment ça va ? », « vous m’entendez ? »). Lui secouer doucement les épaules. Lui prendre la main en lui demandant d’exécuter un geste simple (« serrez-moi la main »).",
-      "why": "Parler, toucher, demander un geste : une victime peut répondre à l’un et pas aux autres.",
+      "why": "Elle peut réagir à l’une et pas aux autres.",
       "points": [
         {
           "text": "Poser des questions simples",
@@ -2441,9 +2441,9 @@
       "kind": "recall",
       "theme": "secours",
       "ask": "Quels sont les risques pour une personne en perte de connaissance qui est allongée sur le dos ?",
-      "reask": "Un blessé inconscient qui respire est laissé à plat dos. Comment son état peut-il s’aggraver ?",
+      "reask": "Un blessé inconscient qui respire reste à plat sur le dos. Comment ça peut s’aggraver ?",
       "answer": "L’arrêt respiratoire et l’arrêt cardiaque.",
-      "why": "Ce qui gêne la respiration finit par toucher aussi le cœur.",
+      "why": "Quand la respiration est gênée, le cœur finit par suivre.",
       "points": [
         {
           "text": "Arrêt respiratoire",
@@ -2460,9 +2460,9 @@
       "kind": "recall",
       "theme": "secours",
       "ask": "Pourquoi ne faut-il pas laisser une personne en perte de connaissance allongée sur le dos ?",
-      "reask": "Qu’est-ce qui peut boucher les voies respiratoires d’une personne inconsciente restée à plat dos ?",
+      "reask": "Une personne inconsciente reste sur le dos. Qu’est-ce qui peut lui boucher les voies respiratoires ?",
       "answer": "Car elle risque un étouffement par des liquides présents dans la gorge ou par la chute de la langue en arrière.",
-      "why": "Inconsciente, elle ne peut plus ni déglutir ni dégager sa gorge toute seule.",
+      "why": "Elle ne peut plus avaler ni dégager sa gorge toute seule.",
       "points": [
         {
           "text": "Elle risque de s’étouffer",
@@ -2483,9 +2483,9 @@
       "kind": "choice",
       "theme": "secours",
       "ask": "L’utilisation d’un Défibrillateur Automatisé (DAE) sur une victime qui n’est pas en arrêt cardiaque présente-t-elle un risque ?",
-      "reask": "Tu as un doute sur l’arrêt cardiaque et tu poses quand même le défibrillateur. Est-ce dangereux pour la victime ?",
+      "reask": "Tu n’es pas sûr que ce soit un arrêt cardiaque et tu poses quand même le défibrillateur. C’est dangereux pour la victime ?",
       "answer": "Non, car le défibrillateur se déclenche uniquement quand la victime est en arrêt cardiaque.",
-      "why": "L’appareil analyse le cœur et ne choque que si c’est nécessaire.",
+      "why": "L’appareil analyse le cœur. Il choque seulement si c’est nécessaire.",
       "choices": [
         "Oui",
         "Non"
@@ -2497,9 +2497,9 @@
       "kind": "recall",
       "theme": "secours",
       "ask": "Qu’est-ce qu’une hémorragie ?",
-      "reask": "Comment reconnais-tu qu’un saignement est grave et non une simple égratignure ?",
+      "reask": "Comment tu reconnais un saignement grave, pas juste une égratignure ?",
       "answer": "C’est une perte de sang prolongée qui ne s’arrête pas. Elle imbibe de sang un mouchoir en quelques secondes.",
-      "why": "Le mouchoir rempli en quelques secondes est un repère facile à retenir.",
+      "why": "Retiens l’image du mouchoir.",
       "points": [
         {
           "text": "Perte de sang qui ne s’arrête pas",
@@ -2516,9 +2516,9 @@
       "kind": "recall",
       "theme": "secours",
       "ask": "Quels sont les risques pour une personne victime d’une hémorragie ?",
-      "reask": "Un blessé perd beaucoup de sang et personne n’intervient. Que peut-il lui arriver ?",
+      "reask": "Un blessé perd beaucoup de sang et personne ne fait rien. Il peut lui arriver quoi ?",
       "answer": "Une détresse circulatoire ou un arrêt cardiaque.",
-      "why": "Sans assez de sang, le cœur ne peut plus alimenter l’organisme.",
+      "why": "Sans assez de sang, le cœur ne peut plus nourrir le corps.",
       "points": [
         {
           "text": "Détresse circulatoire",
@@ -2536,9 +2536,9 @@
       "kind": "recall",
       "theme": "secours",
       "ask": "Quels sont les signes d’un arrêt cardiaque ?",
-      "reask": "Qu’observes-tu chez une personne pour conclure que son cœur s’est arrêté ?",
+      "reask": "Tu regardes quoi chez une personne pour dire que son cœur s’est arrêté ?",
       "answer": "La victime ne répond pas, ne réagit pas et ne respire pas, ou présente une respiration anormale.",
-      "why": "Des respirations bizarres et espacées ne sont pas une vraie respiration.",
+      "why": "Des respirations bizarres, très espacées, ce n’est pas respirer.",
       "points": [
         {
           "text": "Elle ne répond pas",
@@ -2559,9 +2559,9 @@
       "kind": "recall",
       "theme": "secours",
       "ask": "Qu’est-ce qu’un défibrillateur automatisé externe (DAE) ?",
-      "reask": "Tu vois un boîtier marqué DAE dans un hall de gare. Qu’est-ce que c’est et à quoi sert-il ?",
+      "reask": "Dans une gare, tu vois un boîtier marqué DAE. C’est quoi et ça sert à quoi ?",
       "answer": "C’est un appareil qui peut permettre de rétablir une activité cardiaque normale à une victime en arrêt cardiaque.",
-      "why": "Il est conçu pour être utilisé par un témoin, en suivant ses instructions.",
+      "why": "N’importe quel témoin peut l’utiliser, en suivant ses instructions.",
       "points": [
         {
           "text": "Un appareil pour une victime en arrêt cardiaque",
@@ -2578,9 +2578,9 @@
       "kind": "recall",
       "theme": "secours",
       "ask": "Qu’est-ce qu’un arrêt cardiaque ?",
-      "reask": "Que se passe-t-il dans la poitrine d’une personne que l’on dit en arrêt cardiaque ?",
+      "reask": "On dit que quelqu’un est en arrêt cardiaque. Il se passe quoi dans sa poitrine ?",
       "answer": "Le cœur ne fonctionne plus ou fonctionne d’une façon anarchique.",
-      "why": "Un cœur qui bat de façon désordonnée ne fait plus circuler le sang, comme un cœur arrêté.",
+      "why": "Un cœur qui bat n’importe comment ne fait plus circuler le sang.",
       "points": [
         {
           "text": "Le cœur ne fonctionne plus",
@@ -2598,9 +2598,9 @@
       "kind": "recall",
       "theme": "secours",
       "ask": "Quel est le risque principal d’un arrêt cardiaque sans intervention des secours ?",
-      "reask": "Personne n’agit auprès d’une victime en arrêt cardiaque. Comment cela se termine-t-il, et en combien de temps ?",
+      "reask": "Personne n’aide une victime en arrêt cardiaque. Ça finit comment, et en combien de temps ?",
       "answer": "La mort de la victime, qui survient en quelques minutes.",
-      "why": "C’est pour cela qu’un témoin ne doit pas rester spectateur.",
+      "why": "Ne reste pas spectateur.",
       "points": [
         {
           "text": "La mort de la victime",

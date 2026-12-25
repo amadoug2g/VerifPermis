@@ -7,23 +7,23 @@ const part = (id, name, role, look, frame, corner, mir) => ({
 });
 
 export const parts = [
-  part('coolant', 'le bocal de liquide de refroidissement', 'Il permet de vérifier le niveau du liquide qui refroidit le moteur.',
+  part('coolant', 'le bocal de liquide de refroidissement', 'On y voit le niveau du liquide qui refroidit le moteur.',
     'Vase translucide avec un liquide rose et un bouchon noir, au fond à gauche.', [112, 262, 276, 298], 0.3),
-  part('brake_fluid', 'le bocal de liquide de frein', 'Il permet de vérifier le niveau du liquide de frein.',
+  part('brake_fluid', 'le bocal de liquide de frein', 'On y voit le niveau du liquide de frein.',
     'Petit réservoir clair à bouchon jaune, au fond à droite.', [800, 252, 264, 270], 0.3),
-  part('battery', 'la batterie', 'Elle alimente le démarreur et les équipements électriques.',
+  part('battery', 'la batterie', 'Elle fait tourner le démarreur et tout l’électrique.',
     'Bloc rectangulaire avec deux bornes, à droite.', [772, 560, 318, 318], 0.2),
-  part('oil_fill', "le bouchon de remplissage d'huile", "Il sert à ajouter de l'huile dans le moteur.",
+  part('oil_fill', "le bouchon de remplissage d'huile", "C'est par là qu'on ajoute de l'huile.",
     'Bouchon rond marqué d’un symbole, sur le dessus du moteur.', [486, 470, 228, 214], 1),
-  part('air_filter', 'le filtre à air', "Il retient les poussières de l'air aspiré par le moteur.",
+  part('air_filter', 'le filtre à air', "Il arrête les poussières avant qu'elles entrent dans le moteur.",
     'Grand boîtier noir nervuré avec un gros conduit, à gauche.', [112, 592, 290, 262], 0.2),
-  part('oil_dipstick', "la jauge d'huile", "Elle permet de contrôler le niveau d'huile du moteur.",
+  part('oil_dipstick', "la jauge d'huile", "Avec elle, on contrôle le niveau d'huile.",
     'Petite poignée jaune en boucle, devant le moteur.', [580, 826, 204, 206], 0.5),
-  part('washer_fill', 'le remplissage du lave-glace', 'Il sert à ajouter le liquide qui nettoie le pare-brise.',
+  part('washer_fill', 'le remplissage du lave-glace', 'C’est là qu’on verse le produit pour le pare-brise.',
     'Bouchon bleu au bout d’un col, à l’avant à gauche.', [128, 872, 224, 208], 0.6),
-  part('front_bulb', 'le bloc de l’ampoule avant', "Il donne accès à l'ampoule du feu avant pour la remplacer.",
+  part('front_bulb', 'le bloc de l’ampoule avant', "Par là, on change l'ampoule du feu avant.",
     'Arrière d’un phare avec un couvercle rond et son câble, au coin avant.', [852, 1088, 250, 222], 0.5, [98, 1088, 250, 222]),
-  part('bonnet_latch', 'le crochet du capot', 'Il retient le capot fermé et se déverrouille à la main avant de l’ouvrir.',
+  part('bonnet_latch', 'le crochet du capot', 'Il retient le capot. Tu le lâches à la main pour ouvrir.',
     'Serrure en métal au milieu de la traverse avant.', [470, 1108, 260, 208], 0.3),
 ];
 

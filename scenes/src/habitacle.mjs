@@ -5,21 +5,21 @@ const zone = (x, y, w, h) => [+(x / 1200).toFixed(4), +(y / 1500).toFixed(4), +(
 const part = (id, name, role, look, frame, corner) => ({ id, scene: 'habitacle', name, role, look, frame: zone(...frame), corner });
 
 export const parts = [
-  part('mirror', 'le rétroviseur intérieur', 'Il permet de voir derrière la voiture à travers la lunette arrière.',
+  part('mirror', 'le rétroviseur intérieur', 'Tu y vois derrière, à travers la lunette arrière.',
     'Miroir horizontal fixé en haut du pare-brise.', [444, 150, 312, 164], 0.4),
-  part('headrest', "l'appui-tête", 'Il limite le mouvement de la nuque en cas de choc.',
+  part('headrest', "l'appui-tête", 'En cas de choc, il limite le mouvement de la nuque.',
     'Coussin sur deux tiges, au sommet du siège avant gauche.', [168, 462, 296, 232], 0.4),
-  part('seatbelt', 'la ceinture de sécurité', 'Elle retient le corps en cas de choc.',
+  part('seatbelt', 'la ceinture de sécurité', 'Elle retient ton corps en cas de choc.',
     'Sangle avec une languette en métal, contre le montant gauche.', [28, 704, 148, 332], 0.3),
-  part('breathalyser', "l'éthylotest", "Il permet d'estimer son alcoolémie avant de conduire.",
+  part('breathalyser', "l'éthylotest", 'Il estime ton alcoolémie avant de conduire.',
     'Petit appareil avec un embout, dans le vide-poche central.', [488, 900, 224, 210], 0.4),
-  part('documents', 'les documents du véhicule', 'Permis, certificat d’immatriculation et assurance sont présentés en cas de contrôle.',
+  part('documents', 'les documents du véhicule', 'Permis, certificat d’immatriculation, assurance : on te les demande au contrôle.',
     'Pochette avec des papiers, dans la boîte à gants ouverte.', [786, 692, 324, 214], 0.2),
-  part('vest', 'le gilet de haute visibilité', 'On l’enfile avant de sortir du véhicule arrêté au bord de la route.',
+  part('vest', 'le gilet de haute visibilité', 'Tu l’enfiles avant de sortir, si la voiture est arrêtée au bord de la route.',
     'Tissu jaune à bandes grises plié dans le rangement de la porte.', [870, 958, 290, 208], 0.3),
-  part('isofix', 'les fixations Isofix', 'Elles accrochent solidement un siège pour enfant.',
+  part('isofix', 'les fixations Isofix', 'Elles tiennent solidement un siège enfant.',
     'Deux ancrages métalliques dans le pli de la banquette arrière.', [130, 1218, 390, 190], 0.3),
-  part('triangle', 'le triangle de présignalisation', 'Placé en amont d’un véhicule en panne, il prévient les autres conducteurs.',
+  part('triangle', 'le triangle de présignalisation', 'Posé avant la voiture en panne, il prévient les autres.',
     'Long étui rouge posé sur la banquette.', [622, 1220, 500, 182], 0.2),
 ];
 

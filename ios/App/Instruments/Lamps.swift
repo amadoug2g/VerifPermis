@@ -36,7 +36,7 @@ struct PointLamps: View {
             }
         }
         .accessibilityElement()
-        .accessibilityLabel("\(won.values.filter { $0 }.count) point sur 3")
+        .accessibilityLabel("\(won.values.filter { $0 }.count) sur 3 points")
         .accessibilityIdentifier("lamps")
     }
 }

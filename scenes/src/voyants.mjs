@@ -9,16 +9,16 @@ const BLUE = '#409cff';
 
 // id, x, y, colour, name, role, look
 const LIGHTS = [
-  ['light_indicator', 215, 325, GREEN, 'le voyant des clignotants', 'Il clignote quand un clignotant est en marche.', 'Voyant vert en forme de flèche.'],
-  ['light_highbeam', 470, 325, BLUE, 'le voyant des feux de route', 'Il signale que les feux de route sont allumés.', 'Voyant bleu, un phare avec des traits droits.'],
-  ['light_rearfog', 730, 325, AMBER, 'le voyant du feu de brouillard arrière', 'Il signale que le feu de brouillard arrière est allumé.', 'Voyant orange, un phare avec des traits barrés d’une ligne ondulée.'],
-  ['light_oil', 310, 620, RED, "le voyant de pression d'huile", "Il signale une pression d'huile insuffisante : il faut s'arrêter.", 'Voyant rouge en forme de burette avec une goutte.'],
-  ['light_temp', 600, 620, RED, 'le voyant de température du liquide de refroidissement', "Il signale que le moteur surchauffe : il faut s'arrêter.", 'Voyant rouge, un thermomètre dans un liquide.'],
-  ['light_battery', 890, 620, RED, 'le voyant de charge de la batterie', "Il signale que la batterie n'est plus rechargée.", 'Voyant rouge en forme de batterie avec deux bornes.'],
-  ['light_brake', 310, 865, RED, 'le voyant de frein', 'Il signale le frein à main serré ou un défaut du circuit de freinage.', 'Voyant rouge, un point d’exclamation dans un cercle entre parenthèses.'],
-  ['light_door', 600, 865, RED, 'le voyant de porte ouverte', 'Il signale une porte ou le coffre mal fermé.', 'Voyant rouge, une voiture vue de dessus portières ouvertes.'],
-  ['light_belt', 890, 865, RED, 'le voyant de ceinture', "Il signale qu'une ceinture de sécurité n'est pas attachée.", 'Voyant rouge, une personne assise avec sa ceinture.'],
-  ['light_tpms', 600, 1115, AMBER, 'le voyant de pression des pneus', 'Il signale un pneu sous-gonflé.', 'Voyant orange, un pneu en coupe avec un point d’exclamation.'],
+  ['light_indicator', 215, 325, GREEN, 'le voyant des clignotants', 'Il clignote avec ton clignotant.', 'Voyant vert en forme de flèche.'],
+  ['light_highbeam', 470, 325, BLUE, 'le voyant des feux de route', 'Tes feux de route sont allumés.', 'Voyant bleu, un phare avec des traits droits.'],
+  ['light_rearfog', 730, 325, AMBER, 'le voyant du feu de brouillard arrière', 'Ton feu de brouillard arrière est allumé.', 'Voyant orange, un phare avec des traits barrés d’une ligne ondulée.'],
+  ['light_oil', 310, 620, RED, "le voyant de pression d'huile", "La pression d'huile est trop basse : il faut s'arrêter.", 'Voyant rouge en forme de burette avec une goutte.'],
+  ['light_temp', 600, 620, RED, 'le voyant de température du liquide de refroidissement', "Le moteur surchauffe : il faut s'arrêter.", 'Voyant rouge, un thermomètre dans un liquide.'],
+  ['light_battery', 890, 620, RED, 'le voyant de charge de la batterie', 'La batterie ne se recharge plus.', 'Voyant rouge en forme de batterie avec deux bornes.'],
+  ['light_brake', 310, 865, RED, 'le voyant de frein', 'Le frein à main est serré, ou le freinage a un défaut.', 'Voyant rouge, un point d’exclamation dans un cercle entre parenthèses.'],
+  ['light_door', 600, 865, RED, 'le voyant de porte ouverte', 'Une porte ou le coffre est mal fermé.', 'Voyant rouge, une voiture vue de dessus portières ouvertes.'],
+  ['light_belt', 890, 865, RED, 'le voyant de ceinture', "Une ceinture n'est pas attachée.", 'Voyant rouge, une personne assise avec sa ceinture.'],
+  ['light_tpms', 600, 1115, AMBER, 'le voyant de pression des pneus', 'Un pneu est sous-gonflé.', 'Voyant orange, un pneu en coupe avec un point d’exclamation.'],
 ];
 const SIZE = { light_indicator: [180, 200], light_highbeam: [230, 200], light_rearfog: [230, 200] };
 

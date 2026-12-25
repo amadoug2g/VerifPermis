@@ -67,7 +67,7 @@
       lamp.classList.add('right');
       lampsBox.classList.add('solved');
       hint.className = 'hint js-only good';
-      hint.textContent = (tries ? 'C’est lui. Au second essai, le point ne compte pas. ' : 'C’est lui, un point. ') + DATA.hero.why;
+      hint.textContent = (tries ? 'C’est lui. Au deuxième essai, pas de point. ' : 'C’est lui, un point. ') + DATA.hero.why;
       more.hidden = false;
     } else {
       tries++;
@@ -77,7 +77,7 @@
       else {
         lamps.find((l) => l.dataset.id === DATA.hero.target).classList.add('right');
         lampsBox.classList.add('solved');
-        hint.textContent = 'Le voilà, resté allumé : la burette. ' + DATA.hero.why;
+        hint.textContent = 'C’était la burette, elle reste allumée. ' + DATA.hero.why;
         more.hidden = false;
       }
     }
@@ -110,13 +110,13 @@
       firstTry = false;
       zone.classList.add('wrong');
       lampState(0, 'miss');
-      say.textContent = 'Ça, c’est ' + DATA.names[zone.dataset.id] + '. Encore un essai, pour la trouver.';
+      say.textContent = 'Ça, c’est ' + DATA.names[zone.dataset.id] + '. Essaie encore.';
       return;
     }
     zones.filter((z) => gesture.targets.includes(z.dataset.id)).forEach((z) => z.classList.add('right'));
     zones.forEach((z) => { z.disabled = true; });
     if (right && firstTry) { score++; lampState(0, 'on'); say.textContent = 'Bonne pièce. Un point.'; }
-    else { lampState(0, 'miss'); say.textContent = (right ? 'Trouvé, au second essai.' : 'La bonne pièce est entourée en vert.') + ' Pas de point cette fois.'; }
+    else { lampState(0, 'miss'); say.textContent = (right ? 'Trouvé, au deuxième essai.' : 'La bonne pièce est en vert.') + ' Pas de point cette fois.'; }
     show(...heading('Le geste', gesture.ask), el('p', { className: 'why-line' }, gesture.why), button('Question suivante', 'primary', () => askRecall(1)));
     follow(steps.querySelector('button'));
   };
@@ -154,14 +154,14 @@
     lampState(i, 'now');
     say.textContent = '';
     show(...heading(KINDS[i - 1], q.ask),
-      el('p', { className: 'how' }, 'Réponds à voix haute. Ensuite, regarde ce qui était attendu.'),
+      el('p', { className: 'how' }, 'Réponds à voix haute, puis regarde ce qu’il fallait dire.'),
       button('Voir les points attendus', 'primary', () => reveal(i)));
     focusHeading();
   };
   const reveal = (i) => {
     const q = recalls[i - 1];
     const boxes = q.points.map(() => el('input', { type: 'checkbox' }));
-    const list = el('ul', { className: 'expected' }, ...q.points.map((p, n) => el('li', {}, el('label', {}, boxes[n], el('span', {}, p.text, ...(!p.required && !q.need ? [el('small', {}, ' En plus, pas exigé')] : []))))));
+    const list = el('ul', { className: 'expected' }, ...q.points.map((p, n) => el('li', {}, el('label', {}, boxes[n], el('span', {}, p.text, ...(!p.required && !q.need ? [el('small', {}, ' Pas obligatoire pour le point')] : []))))));
     const ok = button('Valider', 'primary', () => {
       const ticked = boxes.map((b) => b.checked);
       // The app's rule: enough among many, or every required point.
@@ -169,7 +169,7 @@
       boxes.forEach((b) => { b.disabled = true; });
       if (win) score++;
       lampState(i, win ? 'on' : 'miss');
-      say.textContent = win ? 'Un point.' : 'Pas de point. Dans l’app, cette question revient à la fin de la séance, posée autrement.';
+      say.textContent = win ? 'Un point.' : 'Pas de point. Dans l’app, elle reviendrait à la fin, posée autrement.';
       const next = button(i < recalls.length ? 'Question suivante' : 'Voir le résultat', 'primary', () => (i < recalls.length ? askRecall(i + 1) : result()));
       ok.replaceWith(el('p', { className: 'why-line' }, q.why), next);
       follow(next);

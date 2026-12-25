@@ -73,7 +73,7 @@ struct HomeView: View {
             }
             .buttonStyle(BareButton())
             .dynamicTypeSize(...DynamicTypeSize.accessibility1)
-            .accessibilityHint("Explique ce que mesure ce pourcentage")
+            .accessibilityHint("Ce que veut dire ce pourcentage")
             .accessibilityIdentifier("readiness")
             Odometer(reels: reels, rolling: rolling, height: drum, number: number)
                 .padding(.top, type.isAccessibilitySize ? 0 : 6)
@@ -96,7 +96,7 @@ struct HomeView: View {
                     .accessibilityIdentifier("launch")
                 let due = model.due.count
                 Button { model.startReview() } label: {
-                    Text(due == 0 ? "Rien à réviser pour l’instant" : due == 1 ? "Réviser 1 question" : "Réviser \(due) questions")
+                    Text(due == 0 ? "Rien à réviser" : due == 1 ? "Réviser 1 question" : "Réviser \(due) questions")
                 }
                 .buttonStyle(QuietButton())
                 .disabled(due == 0 || launching)
@@ -180,9 +180,9 @@ struct ReadinessSheet: View {
                 Text("Prêt à \(model.readiness)\u{00A0}%")
                     .font(.title.weight(.bold).monospacedDigit())
                     .accessibilityAddTraits(.isHeader)
-                Text("Une question devient solide quand tu y as répondu juste deux jours différents. Juste un seul jour, elle compte pour moitié.")
-                Text("Le pourcentage est la moyenne sur les \(model.library.scenarios.count) scénarios de la part solide de leurs trois questions.")
-                Text("Une question ratée repart de zéro. Elle revient à la fin de la séance, posée autrement.")
+                Text("Tu réponds juste à une question deux jours différents : elle est solide. Un seul jour, elle compte à moitié.")
+                Text("Le pourcentage, c’est la part solide de chaque scénario, en moyenne sur les \(model.library.scenarios.count).")
+                Text("Si tu en rates une, elle repart de zéro. Elle revient à la fin, posée autrement.")
                     .foregroundStyle(Color.softText)
                 Hairline()
                 Text("\(model.solidCount) questions solides sur \(model.library.questions.count)")

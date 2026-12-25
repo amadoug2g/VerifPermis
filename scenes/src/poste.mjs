@@ -5,23 +5,23 @@ const zone = (x, y, w, h) => [+(x / 1200).toFixed(4), +(y / 1500).toFixed(4), +(
 const part = (id, name, role, look, frame, corner) => ({ id, scene: 'poste', name, role, look, frame: zone(...frame), corner });
 
 export const parts = [
-  part('speedometer', 'le compteur de vitesse', 'Il indique la vitesse de la voiture en kilomètres par heure.',
+  part('speedometer', 'le compteur de vitesse', 'Il donne ta vitesse en kilomètres par heure.',
     'Grand cadran rond à gauche du combiné, gradué, avec une aiguille.', [313, 262, 270, 270], 1),
-  part('fuel_gauge', 'la jauge de carburant', 'Elle indique la quantité de carburant qui reste dans le réservoir.',
+  part('fuel_gauge', 'la jauge de carburant', 'Elle dit ce qu’il reste dans le réservoir.',
     'Cadran rond à droite du combiné, avec une aiguille entre deux repères.', [620, 262, 270, 270], 1),
-  part('light_stalk', 'la commande des feux', 'Elle allume les feux et actionne les clignotants.',
+  part('light_stalk', 'la commande des feux', 'Avec elle, tu allumes les feux et tu mets le clignotant.',
     'Levier à gauche derrière le volant, avec une bague tournante à symboles.', [58, 640, 240, 165], 0.35),
-  part('wiper_stalk', 'la commande des essuie-glaces', 'Elle met en route les essuie-glaces et le lave-glace.',
+  part('wiper_stalk', 'la commande des essuie-glaces', 'Elle commande les essuie-glaces et le lave-glace.',
     'Levier à droite derrière le volant, avec des positions gravées.', [902, 640, 240, 165], 0.35),
-  part('cruise', 'le régulateur de vitesse', 'Il maintient la vitesse choisie sans toucher à l’accélérateur.',
+  part('cruise', 'le régulateur de vitesse', 'Il garde ta vitesse sans que tu accélères.',
     'Groupe de boutons sur la branche gauche du volant.', [284, 912, 166, 188], 0.3),
-  part('horn', "l'avertisseur sonore", 'Il sert à signaler un danger immédiat.',
+  part('horn', "l'avertisseur sonore", 'C’est pour signaler un danger immédiat.',
     'Grand coussin au centre du volant.', [458, 884, 284, 236], 0.5),
-  part('limiter', 'le limiteur de vitesse', 'Il empêche de dépasser la vitesse choisie.',
+  part('limiter', 'le limiteur de vitesse', 'Il t’empêche de dépasser la vitesse choisie.',
     'Groupe de boutons sur la branche droite du volant.', [750, 912, 166, 188], 0.3),
-  part('headlamp_level', 'la commande de réglage de hauteur des feux', 'Elle abaisse le faisceau quand la voiture est chargée.',
+  part('headlamp_level', 'la commande de réglage de hauteur des feux', 'On baisse les feux avec quand la voiture est chargée.',
     'Molette verticale numérotée sur le bas de la planche, à gauche du volant.', [38, 1122, 180, 215], 0.2),
-  part('wheel_adjust', 'la commande de réglage du volant', 'Elle débloque la colonne pour régler la hauteur et la profondeur du volant.',
+  part('wheel_adjust', 'la commande de réglage du volant', 'Elle débloque le volant pour régler sa hauteur et sa profondeur.',
     'Levier sous la colonne de direction, au-dessous du volant.', [465, 1340, 270, 142], 0.35),
 ];
 

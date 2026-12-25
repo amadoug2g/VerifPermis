@@ -23,7 +23,7 @@ struct SettingsView: View {
                                 .environment(\.locale, french)
                                 .rowStyle()
                         }
-                        note("Les révisions ne dépassent jamais la veille de l’examen.")
+                        note("Tes révisions s’arrêtent la veille de l’examen.")
 
                         section("Rappel")
                         Toggle("Un rappel chaque jour", isOn: reminder).rowStyle().accessibilityIdentifier("reminder")
@@ -32,7 +32,7 @@ struct SettingsView: View {
                                 .environment(\.locale, french)
                                 .rowStyle()
                         }
-                        if refused { note("Les notifications sont coupées pour Trois points. Tu peux les autoriser dans les Réglages de l’iPhone.") }
+                        if refused { note("Les notifications sont coupées. Active-les dans les Réglages de l’iPhone.") }
 
                         section("Toucher")
                         Toggle("Vibrations", isOn: haptics).rowStyle()
@@ -93,7 +93,7 @@ struct SettingsView: View {
                 }
                 Button("Annuler", role: .cancel) {}
             } message: {
-                Text("Tes questions solides, ta date d’examen et le rappel seront effacés.")
+                Text("Tu perds tes questions solides, ta date d’examen et le rappel.")
             }
         }
         .onAppear { if model.debugScreen == "sources" { path = ["sources"] } }
@@ -158,11 +158,11 @@ struct SourcesView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                Text("Les questions et leurs réponses officielles viennent de la banque des vérifications du permis B publiée par la Délégation à la sécurité routière, édition de janvier 2018.")
-                Text("Les explications, les reformulations, les points à cocher et les dessins de la voiture ont été écrits et dessinés pour cette application.")
-                Text("Trois points n’est pas un service de l’État. Une règle peut avoir changé depuis cette édition : en cas de doute, demande à ton moniteur.")
+                Text("Les questions et les réponses officielles viennent de la Délégation à la sécurité routière : c’est sa banque des vérifications du permis B, édition de janvier 2018.")
+                Text("Les explications, les questions posées autrement, les points à cocher et les dessins sont faits pour cette application.")
+                Text("Trois points n’est pas un service de l’État. Une règle a pu changer depuis cette édition. Un doute ? Demande à ton moniteur.")
                 Hairline()
-                Text("Ta progression reste sur ton iPhone. L’application ne collecte rien, ne contient ni publicité ni mesure d’audience, et fonctionne sans connexion.")
+                Text("Tout reste sur ton iPhone. Pas de pub, pas de pistage. Ça marche sans réseau.")
                     .foregroundStyle(Color.softText)
             }
             .padding(20)

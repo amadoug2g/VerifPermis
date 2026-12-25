@@ -100,7 +100,7 @@ const playable = content.scenarios.filter((s) => {
 }).map((s) => s.number);
 const FIRST = '12';
 if (!playable.includes(FIRST)) throw new Error('scenario ' + FIRST + ' is not playable any more');
-const rule = (x) => (x.need ? `Il en faut ${['zéro', 'un', 'deux', 'trois', 'quatre'][x.need]} pour le point.` : x.points.length === 1 ? 'Un seul point attendu.' : x.points.every((p) => p.required) ? 'Il les faut tous pour le point.' : 'Pour le point, il faut tous ceux qui sont exigés.');
+const rule = (x) => (x.need ? `Il en faut ${['zéro', 'un', 'deux', 'trois', 'quatre'][x.need]} pour le point.` : x.points.length === 1 ? 'Un seul point attendu.' : x.points.every((p) => p.required) ? 'Il faut tout dire pour le point.' : 'Pour le point, il faut tous les obligatoires.');
 const bank = {};
 for (const n of playable) for (const id of scenario(n)) {
   const x = q(id);
@@ -122,7 +122,7 @@ for (const id of new Set([...Object.keys(scenes), 'arriere'])) await convert(her
 const KINDS = ['La sécurité routière', 'Les premiers secours'];
 const stage = img(g.scene, scenes[g.scene].alt, '(max-width: 900px) 92vw, 640px') + scenes[g.scene].zones;
 const steps = `<div class="step"><p class="kind">Le geste</p><h3>${esc(g.ask)}</h3><p class="how">${esc(g.why)}</p></div>` +
-  rest.map((x, i) => `<div class="step"><p class="kind">${KINDS[i]}</p><h3>${esc(x.ask)}</h3><p class="rule">${rule(x)}</p><ul class="expected">${x.points.map((p) => `<li><label><span>${esc(p.text)}${!p.required && !x.need ? ' <small>En plus, pas exigé</small>' : ''}</span></label></li>`).join('')}</ul><p class="why-line">${esc(x.why)}</p></div>`).join('');
+  rest.map((x, i) => `<div class="step"><p class="kind">${KINDS[i]}</p><h3>${esc(x.ask)}</h3><p class="rule">${rule(x)}</p><ul class="expected">${x.points.map((p) => `<li><label><span>${esc(p.text)}${!p.required && !x.need ? ' <small>Pas obligatoire pour le point</small>' : ''}</span></label></li>`).join('')}</ul><p class="why-line">${esc(x.why)}</p></div>`).join('');
 
 /* ---------- the hundred ---------- */
 const scenarios = content.scenarios.map((s) => s.questions);
@@ -132,11 +132,11 @@ const field = content.scenarios.map((s, i) => `<li class="s${last[i]}">${s.numbe
 
 /* ---------- app screenshots, in file name order (the section is left out if there are none) ---------- */
 const SCREENS = {
-  home: ['Tu lances le compteur.', 'L’accueil montre où tu en es et les questions à revoir.', 'Écran d’accueil : une jauge « Prêt à 65 % », le compteur arrêté sur 048501 et les boutons Lancer le compteur, Réviser 32 questions, Les 100 scénarios.'],
-  tap: ['Tu touches la pièce.', 'Tu la cherches sur le dessin. Le premier essai compte.', 'Scénario 01, le geste : « Montrez la commande de réglage de hauteur des feux », au-dessus du dessin du poste de conduite.'],
-  'tap-right': ['Tu comprends son rôle.', 'L’app la nomme et t’explique pourquoi elle est là.', 'Réponse juste, « Oui, un point » : un panneau explique le réglage de hauteur des feux, la commande est entourée sur le dessin.'],
-  'recall-compare': ['Tu compares ta réponse.', 'Tu coches ce que tu as dit, avec la réponse officielle sous les yeux.', 'Question de sécurité routière : la réponse écrite, le point attendu coché, la réponse officielle et le bouton Valider.'],
-  hundred: ['Tu suis les 100.', 'Chaque lampe s’allume à mesure que le scénario devient solide. Touche un numéro pour le lire.', 'Les scénarios 00 à 99 en lampes vertes plus ou moins vives, avec le choix d’une plage de numéros.'],
+  home: ['Tu lances le compteur.', 'Tu vois où tu en es et ce qu’il te reste à revoir.', 'Écran d’accueil : une jauge « Prêt à 65 % », le compteur arrêté sur 048501 et les boutons Lancer le compteur, Réviser 32 questions, Les 100 scénarios.'],
+  tap: ['Tu touches la pièce.', 'Cherche-la sur le dessin. Le premier essai compte.', 'Scénario 01, le geste : « Montrez la commande de réglage de hauteur des feux », au-dessus du dessin du poste de conduite.'],
+  'tap-right': ['Tu sais à quoi elle sert.', 'L’app te donne son nom et t’explique pourquoi.', 'Réponse juste, « Oui, un point » : un panneau explique le réglage de hauteur des feux, la commande est entourée sur le dessin.'],
+  'recall-compare': ['Tu compares ta réponse.', 'La réponse officielle est sous tes yeux. Coche ce que tu as dit.', 'Question de sécurité routière : la réponse écrite, le point attendu coché, la réponse officielle et le bouton Valider.'],
+  hundred: ['Tu suis les 100.', 'Plus un scénario est solide, plus sa lampe brille. Touche un numéro pour le lire.', 'Les scénarios 00 à 99 en lampes vertes plus ou moins vives, avec le choix d’une plage de numéros.'],
 };
 let shots = [];
 try { shots = (await readdir(here('img'))).filter((f) => /^app-.*\.png$/.test(f)).sort(); } catch { /* none yet */ }
@@ -153,7 +153,7 @@ if (shots.length) {
   appshots = `<section class="shots" aria-labelledby="h-shots">
   <div class="shotshead">
     <h2 id="h-shots">Un scénario sur iPhone.</h2>
-    <p>Du compteur aux 100 lampes, avec une progression d’exemple. L’app dessine la voiture&nbsp;: ${parts.length} pièces en huit vues, dont ${new Set(Object.values(content.questions).filter((x) => x.kind === 'tap').flatMap((x) => x.targets)).size} que les questions te demandent de montrer.</p>
+    <p>Du compteur aux 100 lampes, avec une progression d’exemple. La voiture est dessinée&nbsp;: ${parts.length} pièces en huit vues, dont ${new Set(Object.values(content.questions).filter((x) => x.kind === 'tap').flatMap((x) => x.targets)).size} que les questions te demandent de montrer.</p>
   </div>
   <ol class="screens" id="screens" tabindex="0" aria-label="${list.length} écrans de l’app, flèches gauche et droite pour défiler">${list.join('')}</ol>
   <div class="shotsnav js-only" id="shotsnav">
