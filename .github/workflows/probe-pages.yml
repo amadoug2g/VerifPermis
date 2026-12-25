@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Pages and Workers AI permissions, project name
+      - name: Workers AI run permission
         env:
           CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
@@ -30,25 +30,6 @@ jobs:
           account=$(jq -r '.result[0].id' out.json)
           echo "::add-mask::$account"
 
-          echo "workers ai models: HTTP $(call "$api/accounts/$account/ai/models/search?task=Text%20Generation&per_page=100")"
-          jq -r '.result[]?.name' out.json || true
+          code=$(call -X POST "$api/accounts/$account/ai/run/@cf/meta/llama-3.3-70b-instruct-fp8-fast" --data '{"messages":[{"role":"user","content":"ok"}],"max_tokens":1}')
+          echo "workers ai run: HTTP $code"
           errors
-
-          code=$(call "$api/accounts/$account/pages/projects")
-          echo "pages list: HTTP $code"
-          [ "$code" = "200" ] || { errors; exit 0; }
-          jq -r '.result[] | "project \(.name) \(.subdomain)"' out.json
-          existing=$(jq -r '.result[] | select(.name == "troispoints") | .subdomain' out.json)
-          if [ -n "$existing" ]; then echo "already there: $existing"; exit 0; fi
-
-          code=$(call -X POST "$api/accounts/$account/pages/projects" --data '{"name":"troispoints","production_branch":"main"}')
-          echo "pages create: HTTP $code"
-          [ "$code" = "200" ] || { errors; exit 0; }
-          name=$(jq -r '.result.name' out.json)
-          domain=$(jq -r '.result.subdomain' out.json)
-          echo "created $name $domain"
-          if [ "$domain" != "troispoints.pages.dev" ]; then
-            echo "suffixed domain: deleting the empty project just created"
-            echo "delete: HTTP $(call -X DELETE "$api/accounts/$account/pages/projects/$name")"
-            errors
-          fi
