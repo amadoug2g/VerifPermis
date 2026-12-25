@@ -4,15 +4,16 @@
 export const PRODUCT_NAME = 'Trois points';
 export const TAGLINE = 'Deux chiffres, trois points.';
 
-// Address or e-mail shown on /aide and /confidentialite. TO BE FILLED IN:
+// Public address shown on /aide and /confidentialite, and nowhere else.
 // "npm run build:site" refuses to build for production while this is empty.
-export const CONTACT = '';
+export const CONTACT = 'amadoug.uk@gmail.com';
 
-// The scenarios the site offers, or 'all' for the hundred. Nothing is removed from the
-// repository: the others are only left out of what is built and of what the API grades.
-//   12  under the bonnet (outdoor gesture), the landing page's full example
-//   15  a warning lamp (indoor gesture), the landing page's first question
-//   01  a control at the wheel (indoor gesture), the one in the app screenshots
-export const OPEN_SCENARIOS = ['01', '12', '15'];
+// The scenarios the site offers: 'all', or a list of numbers. Nothing is removed from the
+// repository: those left out are only left out of what is built and of what the API grades.
+// All hundred until the app is on the App Store. To offer three examples, use instead:
+//   export const OPEN_SCENARIOS = ['01', '12', '15'];
+//   (12: under the bonnet, the landing page's full example; 15: a warning lamp, its first
+//   question; 01: a control at the wheel, the one in the app screenshots.)
+export const OPEN_SCENARIOS = 'all';
 
 export const isOpen = (id, setting = OPEN_SCENARIOS) => setting === 'all' || setting.includes(id);

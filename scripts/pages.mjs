@@ -55,6 +55,9 @@ ${typo(body)}
 </html>
 `;
 
+/** A production build needs the contact; local and preview builds may say they go without. */
+export const lacksContact = (contact = CONTACT, argv = process.argv) => !contact && !argv.includes('--allow-empty-contact');
+
 export function renderPages({ contact = CONTACT, open = OPEN_SCENARIOS } = {}) {
   const demo = open !== 'all';
   const privacy = `<h1>Confidentialité</h1>
@@ -111,7 +114,7 @@ ${demo ? `
 <p>Les questions viennent de la banque de la Sécurité routière, édition 2018. Quand nous savons qu’une règle a changé, une note le dit dans l’app. Si tu en repères une autre, écris-nous. Pour l’examen, demande à ton moniteur.</p>
 
 <h2>Quels iPhone sont compatibles ?</h2>
-<p>Les iPhone avec iOS 17 ou plus. Pas de version iPad dédiée.</p>
+<p>L’app n’est pas encore dans l’App Store. Elle marchera sur les iPhone avec iOS 17 ou plus. Pas de version iPad dédiée.</p>
 
 <h2>Et le jour de l’examen ?</h2>
 <p>Dans l’app, les révisions s’arrêtent la veille. Elle ne remplace pas ton moniteur : les commandes changent de place d’une voiture à l’autre, alors repère-les dans celle avec laquelle tu passes.</p>

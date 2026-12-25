@@ -4,14 +4,13 @@
  */
 import { describe, it, expect, vi, beforeAll, afterAll } from 'vitest'
 import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises'
-import { spawnSync } from 'node:child_process'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { build } from 'vite'
 import { CONTACT, OPEN_SCENARIOS, isOpen } from '../site.config.mjs'
 import { openScenarios } from '../scripts/open-scenarios.mjs'
-import { renderPages } from '../scripts/pages.mjs'
+import { renderPages, lacksContact } from '../scripts/pages.mjs'
 import { handleEvaluate, openKeys } from '../server/evaluate.js'
 import { SCENARIOS } from '../src/data/scenarios.js'
 
@@ -91,9 +90,16 @@ describe('privacy and help pages', () => {
     for (const html of Object.values(renderPages())) expect(html).not.toContain('<script')
   })
 
-  it.runIf(!CONTACT)('stop the production build while the contact is empty', () => {
-    const run = spawnSync(process.execPath, ['scripts/build-site.mjs'], { cwd: root, encoding: 'utf8' })
-    expect(run.status).toBe(1)
-    expect(run.stderr).toContain('CONTACT is empty')
+  it('stop the production build while the contact is empty', () => {
+    expect(lacksContact('', ['node', 'build-site.mjs'])).toBe(true)
+    expect(lacksContact('', ['node', 'build-site.mjs', '--allow-empty-contact'])).toBe(false)
+    expect(lacksContact(CONTACT, ['node', 'build-site.mjs'])).toBe(false)
+  })
+
+  it('give the public contact as a mailto link, in the page only', () => {
+    for (const html of Object.values(renderPages())) {
+      expect(html).toContain(`<a href="mailto:${CONTACT}">`)
+      expect(html.slice(0, html.indexOf('<body>'))).not.toContain(CONTACT)
+    }
   })
 })

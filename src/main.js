@@ -54,10 +54,12 @@ const historyPanel = new HistoryPanel({
 
 // The build may hold a few examples only (see site.config.mjs).
 const DEMO = SCENARIOS.length < 100
+const note = document.getElementById('demo-note')
+note.textContent = DEMO
+  ? `Ici, tu essaies ${SCENARIOS.length} scénarios d’exemple. Les 100 arrivent dans l’app iPhone.`
+  : 'L’app iPhone arrive bientôt.'
+note.classList.remove('hidden')
 if (DEMO) {
-  const note = document.getElementById('demo-note')
-  note.textContent = `Ici, tu essaies ${SCENARIOS.length} scénarios d’exemple. Les 100 arrivent dans l’app iPhone.`
-  note.classList.remove('hidden')
   document.getElementById('review-range').classList.add('hidden')
   document.getElementById('review-sub').textContent = `Les questions des ${SCENARIOS.length} exemples (${SCENARIOS.map(s => s.id).join(', ')}) s’affichent une par une.`
 }

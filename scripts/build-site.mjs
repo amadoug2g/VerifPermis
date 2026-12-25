@@ -4,8 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { rewriteLanding, NEW, OLD } from './rewrite-landing.mjs';
-import { renderPages } from './pages.mjs';
-import { CONTACT } from '../site.config.mjs';
+import { renderPages, lacksContact } from './pages.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const at = (p) => fileURLToPath(new URL(`../${p}`, import.meta.url));
@@ -13,7 +12,7 @@ const noindex = process.argv.includes('--noindex');
 const out = at('dist-pages');
 
 // Apple's privacy and support pages need a real contact. Local and preview builds may go without.
-if (!CONTACT && !process.argv.includes('--allow-empty-contact')) {
+if (lacksContact()) {
   console.error('build-site: CONTACT is empty in site.config.mjs. Fill it in, or pass --allow-empty-contact for a local or preview build.');
   process.exit(1);
 }
