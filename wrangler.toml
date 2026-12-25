@@ -2,6 +2,12 @@ name = "verif-permis"
 main = "worker.js"
 compatibility_date = "2024-11-01"
 
+# A deploy of this Worker publishes the hand-over page, and fails while the new
+# address is not official. `wrangler dev` just builds the trainer.
+[build]
+command = "node scripts/wrangler-build.mjs"
+watch_dir = ["src", "public"]
+
 # ── Assets statiques (build Vite) ─────────────────────────────────────────
 [assets]
 directory = "./dist"

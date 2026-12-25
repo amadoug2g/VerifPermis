@@ -63,10 +63,8 @@ jobs:
         run: npx --yes wrangler@4 pages deploy --branch main
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      # If this fails, the old address is left as it is: no redirect to a dead site.
-      - name: Check the new address answers
-        run: scripts/check-new-address.sh
-      - run: npm run build:old
+      # wrangler.toml [build] checks the new address, then builds the hand-over page.
+      # If the check fails, nothing is deployed and the old address stays as it is.
       - name: Deploy the old address (hands over to the new one)
         run: npx --yes wrangler@4 deploy
         env:
