@@ -3,6 +3,7 @@
  * C'est ici qu'on orchestre, pas qu'on logique.
  */
 
+import './utils/receive.js'
 import { QuizEngine }    from './core/QuizEngine.js'
 import { LLMService }    from './core/LLMService.js'
 import { Odometer }      from './components/Odometer.js'

@@ -10,6 +10,8 @@ const TYPE_CONFIG = {
   SEC: { label: 'Premiers secours',        short: 'SEC',  color: '#22c55e', glow: 'rgba(34,197,94,.18)' },
 }
 
+const escapeHtml = (text) => String(text).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
+
 export class QuestionCard {
   constructor(opts) {
     Object.assign(this, opts)
@@ -51,6 +53,7 @@ export class QuestionCard {
             class="q-textarea"
             placeholder="Écris ta réponse ici…"
             rows="3"
+            maxlength="600"
             spellcheck="false"
           ></textarea>
         </div>
@@ -142,8 +145,15 @@ export class QuestionCard {
       this._showAIResult(result)
       this._score(result.score)
     } catch (err) {
-      this._showFeedback('error', '⚠ Erreur', err.message)
+      // Show the official answer right away so the learner can compare and score.
+      this._showOfficialAnswer()
+      const notice = document.createElement('div')
+      notice.className = 'fb-comment'
+      notice.setAttribute('role', 'alert')
+      notice.textContent = err.message
+      this._feedback.prepend(notice)
       this._selfEval.classList.remove('hidden')
+      this.element.querySelector('.q-explain')?.setAttribute('open', '')
     } finally {
       this._setLoading(false)
     }
@@ -180,8 +190,8 @@ export class QuestionCard {
       <div class="fb-row">
         <span class="fb-icon">${iconMap[state]}</span>
         <div class="fb-content">
-          <div class="fb-label">${result.label} ${demoTag}</div>
-          <div class="fb-comment">${result.comment}</div>
+          <div class="fb-label">${escapeHtml(result.label)} ${demoTag}</div>
+          <div class="fb-comment">${escapeHtml(result.comment)}</div>
         </div>
       </div>
       <div class="fb-official">
@@ -201,12 +211,6 @@ export class QuestionCard {
         <p>${this.answer}</p>
       </div>
     `
-    this._feedback.classList.remove('hidden')
-  }
-
-  _showFeedback(type, title, text) {
-    this._feedback.className = `q-feedback feedback-${type}`
-    this._feedback.innerHTML = `<div class="fb-label">${title}</div><div class="fb-comment">${text}</div>`
     this._feedback.classList.remove('hidden')
   }
 

@@ -48,12 +48,27 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run build
-      - name: Deploy to Cloudflare Workers
-        run: npx wrangler deploy
+      # The visitor counter comes first: the two sites bind to it.
+      - name: Deploy the visitor counter
+        working-directory: workers/limiter
+        run: npx --yes wrangler@4 deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      - run: npm run build:site
+      - name: Deploy the new address (troispoints.pages.dev)
+        working-directory: pages
+        run: npx --yes wrangler@4 pages deploy --branch main
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      # If this fails, the old address is left as it is: no redirect to a dead site.
+      - name: Check the new address answers
+        run: scripts/check-new-address.sh
+      - run: npm run build:old
+      - name: Deploy the old address (hands over to the new one)
+        run: npx --yes wrangler@4 deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
 

@@ -93,10 +93,14 @@ export class LLMService {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ question, officialAnswer, userAnswer, context, requiredCount }),
+    }).catch(() => {
+      throw new Error('Pas de connexion. Compare toi-même avec la réponse officielle.')
     })
     if (!res.ok) {
       const err = await res.json().catch(() => ({}))
-      throw new Error(err?.error || `Erreur Worker ${res.status}`)
+      const error = new Error(err?.error || 'La correction par l’IA est indisponible. Compare toi-même avec la réponse officielle.')
+      error.code = err?.code
+      throw error
     }
     const data = await res.json()
     return data.text || ''

@@ -1,0 +1,13 @@
+# New address: https://troispoints.pages.dev (deploy from this folder).
+name = "troispoints"
+pages_build_output_dir = "../dist-pages"
+compatibility_date = "2024-11-01"
+
+[ai]
+binding = "AI"
+
+# The counter lives in workers/limiter: deploy it first.
+[[durable_objects.bindings]]
+name = "LIMITER"
+class_name = "Limiter"
+script_name = "troispoints-limiter"

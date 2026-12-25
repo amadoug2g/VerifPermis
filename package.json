@@ -8,6 +8,8 @@
     "build": "vite build",
     "build:landing": "node landing/build.mjs && node landing/publish.mjs",
     "preview": "vite preview",
+    "build:site": "node scripts/build-site.mjs",
+    "build:old": "node scripts/build-old.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage"
