@@ -14,7 +14,20 @@ shoot() { # name seed screen wait [extra]
     xcrun simctl launch "$UDID" $ID -uiTest -today 2026-03-10 -seed "$seed" -screen "$screen" \
         -AppleLanguages "(fr)" -AppleLocale fr_FR "$@" >/dev/null
     sleep "$wait"
-    xcrun simctl io "$UDID" screenshot --type=png "$OUT/$name.png" >/dev/null 2>&1
+    # On a loaded machine the app may not have drawn yet, and the picture is black with a
+    # status bar. Such a PNG weighs far less than any real screen: wait and take it again.
+    tries=0
+    while :; do
+        xcrun simctl io "$UDID" screenshot --type=png "$OUT/$name.png" >/dev/null 2>&1
+        [ "$(wc -c < "$OUT/$name.png")" -ge 200000 ] && return 0
+        tries=$((tries + 1))
+        if [ "$tries" -ge 15 ]; then
+            echo "$name stayed blank" >&2
+            [ "$name" = 00-warmup ] && return 0
+            exit 1
+        fi
+        sleep 2
+    done
 }
 
 # The first launch of a fresh simulator is slow: warm it up.

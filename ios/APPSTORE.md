@@ -52,6 +52,10 @@ Chiffrement : déjà déclaré dans l'app (aucun chiffrement soumis à déclarat
 
 > 100 Vérifs is a free study app, in French, for the vehicle check questions of the French car driving test. No account, no login, no purchase, no ads, no data collection. It works offline. It is an independent app, not affiliated with any public authority. Questions and official answers come from the public question bank of the French road safety delegation (January 2018 edition); drawings and explanations are our own. To try it: tap "Commencer", then "Lancer le compteur".
 
+## Captures d'écran
+
+Pas besoin pour TestFlight. Pour la validation, il faut des captures d'iPhone 6,9 pouces (1320 x 2868) : télécharge `screenshots` sur la dernière exécution du workflow iOS dans GitHub, dossier `shots/large`. Les fichiers de `Captures/` sont réduits de moitié, pour le site.
+
 ## Premier envoi depuis Xcode
 
 Avant de commencer : un compte Apple Developer actif, et Xcode 26 ou plus récent.
