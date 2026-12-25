@@ -9,7 +9,7 @@ struct OnboardingView: View {
 
     var body: some View {
         Page { _ in
-            VStack(alignment: .leading, spacing: 24) {
+            VStack(alignment: .leading, spacing: 20) {
                 HStack {
                     Spacer()
                     DrumWindow(padding: 8) {
@@ -17,7 +17,7 @@ struct OnboardingView: View {
                     }
                     Spacer()
                 }
-                .padding(.vertical, 28)
+                .padding(.vertical, 12)
                 .accessibilityHidden(true)
 
                 VStack(alignment: .leading, spacing: 8) {

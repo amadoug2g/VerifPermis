@@ -26,7 +26,11 @@ expect("CFBundleShortVersionString", "1.0")
 expect("CFBundleVersion", "1")
 expect("ITSAppUsesNonExemptEncryption", False)
 expect("UIDeviceFamily", [1])
-expect("UISupportedInterfaceOrientations", ["UIInterfaceOrientationPortrait"])
+# A generated Info.plist writes the iPhone orientations under a device-specific key.
+orientations = {k: v for k, v in info.items() if k.startswith("UISupportedInterfaceOrientations")}
+print("orientations:", orientations)
+if not orientations or any(v != ["UIInterfaceOrientationPortrait"] for v in orientations.values()):
+    problems.append("portrait only")
 expect("MinimumOSVersion", "17.0")
 expect("CFBundleSupportedPlatforms", ["iPhoneOS"])
 if "CFBundleIcons" not in info:
