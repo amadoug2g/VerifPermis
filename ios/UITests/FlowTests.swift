@@ -24,6 +24,15 @@ final class FlowTests: XCTestCase {
         button.tap()
     }
 
+    /// For the buttons of the bottom bar, which never need scrolling into view. A new question
+    /// fades in over the old one, and a tap sent before the screen is ready can be lost.
+    private func pressWhenReady(_ app: XCUIApplication, _ id: String, file: StaticString = #filePath, line: UInt = #line) {
+        let button = app.buttons[id].firstMatch
+        XCTAssertTrue(button.waitForExistence(timeout: 10), "no button \(id)", file: file, line: line)
+        XCTAssertTrue(button.wait(for: \.isHittable, toEqual: true, timeout: 10), "\(id) cannot be tapped", file: file, line: line)
+        button.tap()
+    }
+
     /// Answers whatever is on screen until the result shows.
     private func finishSession(_ app: XCUIApplication) {
         // A review holds up to ten questions, and each miss comes back once.
@@ -38,14 +47,16 @@ final class FlowTests: XCTestCase {
             } else if app.buttons["choice-0"].exists {
                 app.buttons["choice-0"].tap()
             } else {
-                press(app, "have-answer")
+                pressWhenReady(app, "have-answer")
                 let first = app.buttons["point-0"]
                 XCTAssertTrue(first.waitForExistence(timeout: 5))
                 var i = 0
                 while app.buttons["point-\(i)"].exists { app.buttons["point-\(i)"].tap(); i += 1 }
-                press(app, "validate")
+                pressWhenReady(app, "validate")
             }
-            press(app, "next")
+            pressWhenReady(app, "next")
+            // The old question has left the screen before anything else is tapped.
+            XCTAssertTrue(app.buttons["next"].waitForNonExistence(timeout: 10), "the question did not change")
         }
         XCTFail("the session never ended")
     }
