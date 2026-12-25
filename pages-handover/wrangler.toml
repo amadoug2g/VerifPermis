@@ -1,0 +1,4 @@
+# Former address https://troispoints.pages.dev: static hand-over pages only (deployed by ci.yml).
+name = "troispoints"
+pages_build_output_dir = "../dist-handover"
+compatibility_date = "2024-11-01"

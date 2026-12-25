@@ -1,5 +1,5 @@
-# New address: https://troispoints.pages.dev (deploy from this folder).
-name = "troispoints"
+# New address: https://100verifs.pages.dev (deployed from this folder by ci.yml).
+name = "100verifs"
 pages_build_output_dir = "../dist-pages"
 compatibility_date = "2024-11-01"
 

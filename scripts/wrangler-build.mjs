@@ -3,6 +3,7 @@
 // the page that hands learners over to the new one, and only once that one is official.
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { NEW_ADDRESS } from './addresses.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const run = (command, args) => {
@@ -13,12 +14,16 @@ const run = (command, args) => {
 const command = process.env.WRANGLER_COMMAND; // unset on old wrangler versions: treated as a deploy
 const branch = process.env.WORKERS_CI_BRANCH; // set by Cloudflare's builder
 const local = command === 'dev' || command === 'types';
-const branchPreview = branch && branch !== 'main' && command !== 'deploy';
+const otherBranch = branch && branch !== 'main';
 
-if (local || branchPreview) {
+if (otherBranch && command === 'deploy') {
+  console.error(`wrangler-build: refusing to deploy from the branch ${branch}: only main deploys.`);
+  process.exit(1);
+}
+if (local || otherBranch) {
   run('npm', ['run', 'build']); // the trainer as it is
 } else {
-  const target = process.env.NEW_ADDRESS || 'https://troispoints.pages.dev/';
+  const target = process.env.NEW_ADDRESS || NEW_ADDRESS;
   run('bash', [`${root}scripts/check-new-address.sh`, target.replace(/\/$/, ''), '--official']);
   run(process.execPath, [`${root}scripts/build-old.mjs`]);
 }

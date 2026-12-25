@@ -4,7 +4,7 @@ import { hit, PER_DAY, PER_MINUTE } from '../workers/limiter/limit.js'
 import { SCENARIOS } from '../src/data/scenarios.js'
 import { GRADING_CONTEXT } from '../server/grading-context.js'
 
-const ORIGIN = 'https://troispoints.pages.dev'
+const ORIGIN = 'https://100verifs.pages.dev'
 const good = { question: SCENARIOS[0].q2, officialAnswer: SCENARIOS[0].a2, userAnswer: 'Pour ne pas éblouir.' }
 const aiSays = (response) => ({ AI: { run: vi.fn(async () => ({ response })) } })
 const verdict = '{"score":1,"label":"Correct","comment":"Oui."}'

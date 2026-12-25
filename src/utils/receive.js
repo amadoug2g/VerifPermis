@@ -1,10 +1,8 @@
 /**
- * receive.js : runs first on the trainer. Imports the progress carried by the
+ * receive.js : runs first on the trainer (and, inlined, on the other pages of the new address). Imports the progress carried by the
  * URL fragment, clears the fragment, and says so when something is missing.
  */
 import { PARAM, unpack, importInto } from './handover.js'
-
-export const OLD_ADDRESS = 'https://verif-permis.amadou-g.workers.dev/'
 
 function message({ status, lost, skipped }) {
   if (status === 'invalid') return 'Impossible de lire ta progression de l’ancienne adresse. Elle y est toujours.'

@@ -1,8 +1,8 @@
 // What the site is called, whom to write to, and what it offers. Edit here, then
 // "npm run build:landing" (the landing page is committed already built, see landing/publish.mjs).
 
-export const PRODUCT_NAME = 'Trois points';
-export const TAGLINE = 'Deux chiffres, trois points.';
+export const PRODUCT_NAME = '100 Vérifs';
+export const TAGLINE = 'Tire un numéro. Tu sais répondre.';
 
 // Public address shown on /aide and /confidentialite, and nowhere else.
 // "npm run build:site" refuses to build for production while this is empty.

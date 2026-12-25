@@ -19,7 +19,7 @@ const page = (slug, title, description, body) => `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>${title} · ${esc(PRODUCT_NAME)}</title>
+<title>${title} · ${esc(PRODUCT_NAME)}, permis B</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${NEW}${slug}">
 <meta name="color-scheme" content="dark">
@@ -73,8 +73,8 @@ export function renderPages({ contact = CONTACT, open = OPEN_SCENARIOS } = {}) {
 <p>Le rappel est une notification programmée par l’iPhone lui-même, sans serveur. La sauvegarde de ton iPhone, sur iCloud ou sur un ordinateur, peut contenir ces données si tu l’as activée.</p>
 
 <h2>Le site : ce qui reste dans ton navigateur</h2>
-<p>Le site d’entraînement enregistre dans ton navigateur (stockage local) tes scores, ton historique, tes dates de révision, la séance en cours, les réponses que tu as fait corriger et le thème clair ou sombre. Il ne pose pas de cookie. La page d’accueil n’enregistre rien.</p>
-<p>Si tu viens de l’ancienne adresse du site, ta progression passe d’une adresse à l’autre dans la partie du lien située après le signe #, que le navigateur n’envoie à aucun serveur.</p>
+<p>Le site d’entraînement enregistre dans ton navigateur (stockage local) tes scores, ton historique, tes dates de révision, la séance en cours, les réponses que tu as fait corriger et le thème clair ou sombre. Il ne pose pas de cookie. La page d’accueil n’enregistre rien de nouveau : elle reprend seulement, si tu arrives d’une ancienne adresse, la progression que tu y avais.</p>
+<p>Si tu viens d’une ancienne adresse du site, ta progression passe d’une adresse à l’autre dans la partie du lien située après le signe #, que le navigateur n’envoie à aucun serveur.</p>
 
 <h2>La correction par l’IA</h2>
 <p>Seulement quand tu appuies sur « Évaluer par l’IA », le site envoie la question, la réponse officielle et ce que tu as écrit à notre serveur, chez Cloudflare. Un modèle d’IA de Cloudflare (Workers AI) les lit pour te corriger. Notre code n’enregistre pas ta réponse sur le serveur. N’écris rien de personnel dans ce champ.</p>
@@ -123,7 +123,7 @@ ${demo ? `
 <p>${contactLine(contact)}. ${esc(PRODUCT_NAME)} est un projet indépendant, sans lien avec l’État.</p>`;
 
   return {
-    'confidentialite.html': page('confidentialite', 'Confidentialité', `Ce que ${PRODUCT_NAME} garde sur ton iPhone et dans ton navigateur, ce qui est envoyé et comment tout effacer.`, privacy),
-    'aide.html': page('aide', 'Aide', `Les réponses aux questions sur ${PRODUCT_NAME} : le tirage, les points, la remise à zéro, les rappels.`, help),
+    'confidentialite.html': page('confidentialite', 'Confidentialité', `Permis B : ce que ${PRODUCT_NAME} garde sur ton iPhone et dans ton navigateur, ce qui est envoyé et comment tout effacer.`, privacy),
+    'aide.html': page('aide', 'Aide', `Les réponses aux questions sur ${PRODUCT_NAME}, pour le permis B : le tirage, les points, la remise à zéro, les rappels.`, help),
   };
 }

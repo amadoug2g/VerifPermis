@@ -113,7 +113,7 @@ async function shortPhone() {
 async function headline(page, height) {
   const sizes = await page.evaluate(() => ({ h1: parseFloat(getComputedStyle(document.querySelector('h1')).fontSize), others: [...document.querySelectorAll('h2, h3')].map((n) => parseFloat(getComputedStyle(n).fontSize)) }));
   assert.equal(await page.textContent('h1'), TAGLINE);
-  assert.equal(await page.title(), PRODUCT_NAME);
+  assert.equal(await page.title(), `${PRODUCT_NAME} · Les questions orales du permis B`);
   assert.ok(sizes.others.every((v) => v < sizes.h1), `h1 ${sizes.h1}px, others up to ${Math.max(...sizes.others)}px`);
   const q = await page.locator('.official').boundingBox();
   assert.ok(q.y + q.height <= height, `first question ends at ${q.y + q.height} of ${height}`);
