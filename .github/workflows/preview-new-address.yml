@@ -59,7 +59,11 @@ jobs:
           done
           echo "no origin: $(curl -s -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' -d '{}' $base/api/evaluate)"
           body=$(node -e "import('./src/data/scenarios.js').then(m => { const s = m.SCENARIOS[0]; console.log(JSON.stringify({ question: s.q2, officialAnswer: s.a2, userAnswer: 'Pour ne pas éblouir les autres.' })) })")
-          echo "nine corrections in a row (the limit is 8 a minute):"
+          echo "nine corrections at once (the limit is 8 a minute):"
+          sleep $((61 - 10#$(date +%S)))
           for i in $(seq 1 9); do
-            curl -s -m 30 -w ' %{http_code}\n' -H "Origin: $base" -H 'Content-Type: application/json' -d "$body" $base/api/evaluate
+            curl -s -m 30 -o "r$i" -w "%{http_code}\n" -H "Origin: $base" -H 'Content-Type: application/json' -d "$body" $base/api/evaluate > "c$i" &
           done
+          wait
+          sort c[1-9] | uniq -c
+          grep -h '"code"' r[1-9] || true
