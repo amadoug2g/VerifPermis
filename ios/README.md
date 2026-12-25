@@ -1,6 +1,6 @@
-# Trois points, l'application iPhone
+# 100 Vérifs, l'application iPhone
 
-Elle prépare aux vérifications du permis B. Swift 6, SwiftUI, iOS 17 ou plus, aucune dépendance. La spécification est dans `CONTRACT.md`.
+Elle prépare aux vérifications du permis B. Le projet, ses dossiers et ses modules gardent le nom interne `TroisPoints`. La mise en ligne est décrite dans `APPSTORE.md`. Swift 6, SwiftUI, iOS 17 ou plus, aucune dépendance. La spécification est dans `CONTRACT.md`.
 
 ## Ouvrir dans Xcode
 
@@ -10,7 +10,7 @@ Ouvrir `ios/TroisPoints.xcodeproj` avec Xcode 26 ou plus récent. Le paquet loca
 
 1. Brancher l'iPhone et activer le mode développeur (Réglages, Confidentialité et sécurité).
 2. Dans Xcode, choisir le schéma `TroisPoints` puis l'iPhone comme destination.
-3. Dans « Signing & Capabilities », vérifier l'équipe. Avec un autre compte, choisir la sienne et changer l'identifiant `com.playgroundagc.TroisPoints`.
+3. Dans « Signing & Capabilities », vérifier l'équipe. Avec un autre compte, choisir la sienne et changer l'identifiant `com.playgroundagc.CentVerifs` (seulement pour un essai : l’identifiant de la version publiée ne change plus).
 4. Lancer avec ⌘R.
 
 ## Lancer les tests

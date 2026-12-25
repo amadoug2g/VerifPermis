@@ -141,6 +141,22 @@ final class FlowTests: XCTestCase {
         }
     }
 
+    /// The name under the icon, kept as a picture to check by eye that it is not cut.
+    func testNameUnderTheIcon() {
+        let app = launch(["-seed", "fresh"])
+        XCTAssertTrue(app.buttons["launch"].waitForExistence(timeout: 10))
+        XCUIDevice.shared.press(.home)
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let icon = springboard.icons["100 Vérifs"]
+        XCTAssertTrue(icon.waitForExistence(timeout: 10))
+        for _ in 0..<4 where !icon.isHittable { springboard.swipeLeft() }
+        Thread.sleep(forTimeInterval: 1)
+        let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        shot.name = "home-screen-icon"
+        shot.lifetime = .keepAlways
+        add(shot)
+    }
+
     /// Apple's own audit of what is on screen. Findings are written to the log for reading.
     func testAccessibilityAudit() throws {
         for screen in ["home", "exam-tap", "exam-compare", "settings"] {

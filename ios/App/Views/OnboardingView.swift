@@ -20,9 +20,14 @@ struct OnboardingView: View {
                 .padding(.vertical, 28)
                 .accessibilityHidden(true)
 
-                Text("Trois points")
-                    .font(.largeTitle.weight(.bold))
-                    .accessibilityAddTraits(.isHeader)
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("100\u{00A0}Vérifs")
+                        .font(.largeTitle.weight(.bold))
+                        .accessibilityAddTraits(.isHeader)
+                        .accessibilityIdentifier("name")
+                    Text("Tire un numéro. Tu sais répondre.")
+                        .font(.title3.weight(.semibold))
+                }
                 Text("Le jour J, l’inspecteur lit les deux derniers chiffres du compteur. Ça donne tes trois questions, un point chacune.")
                     .font(.title3)
                 Text("Ici, tu touches les pièces de la voiture et tu réponds de mémoire. Ce que tu rates revient.")

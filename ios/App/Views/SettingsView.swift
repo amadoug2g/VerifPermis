@@ -1,6 +1,12 @@
 import SwiftUI
 import TroisPointsCore
 
+/// The app’s own site: the one place its address is written.
+enum Website {
+    static let base = URL(string: "https://100verifs.pages.dev")!
+    static func page(_ path: String) -> URL { base.appendingPathComponent(path) }
+}
+
 struct SettingsView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
@@ -49,6 +55,8 @@ struct SettingsView: View {
                         .buttonStyle(.plain)
                         .rowStyle()
                         .accessibilityIdentifier("sources")
+                        webLink("Confidentialité", path: "confidentialite")
+                        webLink("Aide", path: "aide")
                         HStack {
                             Text("Version")
                             Spacer()
@@ -100,6 +108,22 @@ struct SettingsView: View {
     }
 
     private var version: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "" }
+
+    /// Opens in the browser. The app itself sends nothing.
+    private func webLink(_ title: String, path: String) -> some View {
+        Link(destination: Website.page(path)) {
+            HStack {
+                Text(title)
+                Spacer()
+                Image(systemName: "arrow.up.right").foregroundStyle(Color.softText)
+            }
+            .contentShape(.rect)
+        }
+        .foregroundStyle(Color.panelText)
+        .rowStyle()
+        .accessibilityHint("S’ouvre dans le navigateur")
+        .accessibilityIdentifier(path)
+    }
 
     private func section(_ title: String) -> some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -160,7 +184,7 @@ struct SourcesView: View {
             VStack(alignment: .leading, spacing: 18) {
                 Text("Les questions et les réponses officielles viennent de la Délégation à la sécurité routière : c’est sa banque des vérifications du permis B, édition de janvier 2018.")
                 Text("Les explications, les questions posées autrement, les points à cocher et les dessins sont faits pour cette application.")
-                Text("Trois points n’est pas un service de l’État. Une règle a pu changer depuis cette édition. Un doute ? Demande à ton moniteur.")
+                Text("100\u{00A0}Vérifs n’est pas un service de l’État. Une règle a pu changer depuis cette édition. Un doute ? Demande à ton moniteur.")
                 Hairline()
                 Text("Tout reste sur ton iPhone. Pas de pub, pas de pistage. Ça marche sans réseau.")
                     .foregroundStyle(Color.softText)

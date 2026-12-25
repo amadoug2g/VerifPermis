@@ -32,6 +32,14 @@ struct AppTests {
         }
     }
 
+    @Test("The name, the identifier and the pages of the site are the ones that will be published")
+    func identity() {
+        #expect(Bundle.main.bundleIdentifier == "com.playgroundagc.CentVerifs")
+        #expect(Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String == "100 Vérifs")
+        #expect(Website.page("confidentialite").absoluteString == "https://100verifs.pages.dev/confidentialite")
+        #expect(Website.page("aide").absoluteString == "https://100verifs.pages.dev/aide")
+    }
+
     @Test("Launching sets the counter on the scenario and saves the session before anything moves")
     func launch() throws {
         let (model, store) = model()
