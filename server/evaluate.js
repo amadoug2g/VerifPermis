@@ -25,6 +25,8 @@ for (const s of SCENARIOS) {
   }
 }
 
+export const CORRECT_COMMENT = 'Oui, c’est ça.'
+
 export const MESSAGES = {
   origin: 'Cette demande ne vient pas du site.',
   method: 'Méthode non autorisée.',
@@ -32,8 +34,8 @@ export const MESSAGES = {
   too_long: `Ta réponse est trop longue (${MAX_ANSWER} caractères maximum).`,
   unknown_question: 'Je ne connais pas cette question. Recharge la page.',
   rate_minute: 'Tu vas un peu vite. Attends une minute, ou compare avec la réponse officielle.',
-  rate_day: 'Plus de corrections par l’IA pour toi aujourd’hui. Compare avec la réponse officielle, elle revient demain.',
-  daily_quota: 'L’IA a fini son quota gratuit du jour. Compare avec la réponse officielle, elle revient demain.',
+  rate_day: 'Plus de corrections par l’IA pour toi aujourd’hui. Compare avec la réponse officielle, l’IA revient demain.',
+  daily_quota: 'L’IA a fini son quota gratuit du jour. Compare avec la réponse officielle, l’IA revient demain.',
   busy: 'L’IA ne répond pas pour le moment. Compare avec la réponse officielle.',
   bad_response: 'La correction de l’IA est illisible. Compare avec la réponse officielle.',
 }
@@ -192,5 +194,7 @@ export async function handleEvaluate(request, env) {
 
   const verdict = parseVerdict(extractText(ai))
   if (!verdict) return fail(502, 'bad_response')
+  // A right answer needs no lecture: the model's praise is replaced.
+  if (verdict.label === 'Correct') verdict.comment = CORRECT_COMMENT
   return reply(200, { text: JSON.stringify(verdict) })
 }

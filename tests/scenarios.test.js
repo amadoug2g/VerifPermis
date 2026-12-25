@@ -8,6 +8,7 @@
  * Couche 5 : Smoke tests (count, getScenarioById)
  */
 
+import { explanation } from '../scripts/sync-explain.mjs'
 import { readFileSync } from 'fs'
 import { resolve, dirname } from 'path'
 import { fileURLToPath } from 'url'
@@ -193,8 +194,8 @@ describe('Couche 3 — Tests anti-hallucination sur explain', () => {
     for (const n of [1, 2, 3]) {
       const field = `explain${n}`
       if (scenario[field] !== undefined) {
-        it(`${field} fait moins de 250 caractères`, () => {
-          expect(scenario[field].length).toBeLessThan(250)
+        it(`${field} est le texte relu de content.json`, () => {
+          expect(scenario[field]).toBe(explanation(scenario.id, n))
         })
 
         it(`${field} ne contient pas de termes de la blocklist`, () => {

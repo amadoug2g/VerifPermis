@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import { handleEvaluate, parseVerdict, buildMessages, visitorKey, MODEL } from '../server/evaluate.js'
+import { handleEvaluate, parseVerdict, buildMessages, visitorKey, MODEL, CORRECT_COMMENT } from '../server/evaluate.js'
 import { hit, PER_DAY, PER_MINUTE } from '../workers/limiter/limit.js'
 import { SCENARIOS } from '../src/data/scenarios.js'
 
@@ -22,9 +22,14 @@ describe('POST /api/evaluate', () => {
     const env = aiSays(verdict)
     const res = await call(good, env)
     expect(res.status).toBe(200)
-    expect(JSON.parse(res.body.text)).toEqual({ score: 1, label: 'Correct', comment: 'Oui.' })
+    expect(JSON.parse(res.body.text)).toEqual({ score: 1, label: 'Correct', comment: CORRECT_COMMENT })
     expect(env.AI.run.mock.calls[0][0]).toBe(MODEL)
     expect(res.headers.get('access-control-allow-origin')).toBeNull()
+  })
+
+  it.each(['Partiel', 'Incorrect'])('keeps the model comment on a %s answer', async (label) => {
+    const res = await call(good, aiSays(JSON.stringify({ score: 0, label, comment: 'Il manque le sens.' })))
+    expect(JSON.parse(res.body.text)).toEqual({ score: 0, label, comment: 'Il manque le sens.' })
   })
 
   it('refuses other origins, methods, types, shapes, sizes and unknown questions, without calling the model', async () => {
