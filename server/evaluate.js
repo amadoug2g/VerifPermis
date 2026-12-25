@@ -7,6 +7,7 @@
  *   -> 4xx/5xx { error: 'message en français', code }
  */
 import { SCENARIOS } from '../src/data/scenarios.js'
+import { GRADING_CONTEXT } from './grading-context.js'
 
 export const MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast'
 export const MAX_ANSWER = 600
@@ -19,7 +20,7 @@ const KNOWN = new Map()
 for (const s of SCENARIOS) {
   for (const n of [1, 2, 3]) {
     KNOWN.set(`${s[`q${n}`]}\u0000${s[`a${n}`]}`, {
-      context: s[`explain${n}`] || '',
+      context: GRADING_CONTEXT[s.id][n - 1],
       requiredCount: s[`requiredCount${n}`] ?? null,
     })
   }

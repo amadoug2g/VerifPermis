@@ -7,6 +7,7 @@
 // One "RESULT {json}" line per call, then a summary per configuration.
 import { readFileSync } from 'node:fs'
 import { buildMessages, parseVerdict, extractText } from '../../server/evaluate.js'
+import { GRADING_CONTEXT } from '../../server/grading-context.js'
 import { SCENARIOS } from '../../src/data/scenarios.js'
 
 const LLAMA = '@cf/meta/llama-3.3-70b-instruct-fp8-fast'
@@ -95,7 +96,7 @@ async function one(name, i) {
   const c = cases[i]
   const [id, n] = c.q.split('-')
   const s = SCENARIOS.find(x => x.id === id)
-  const p = { question: s[`q${n}`], officialAnswer: s[`a${n}`], userAnswer: c.text, context: s[`explain${n}`], requiredCount: s[`requiredCount${n}`] ?? null }
+  const p = { question: s[`q${n}`], officialAnswer: s[`a${n}`], userAnswer: c.text, context: GRADING_CONTEXT[id][n - 1], requiredCount: s[`requiredCount${n}`] ?? null }
   const out = { config: name, i }
   const start = Date.now()
   try {

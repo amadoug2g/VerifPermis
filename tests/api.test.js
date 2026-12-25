@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from 'vitest'
 import { handleEvaluate, parseVerdict, buildMessages, visitorKey, MODEL, CORRECT_COMMENT } from '../server/evaluate.js'
 import { hit, PER_DAY, PER_MINUTE } from '../workers/limiter/limit.js'
 import { SCENARIOS } from '../src/data/scenarios.js'
+import { GRADING_CONTEXT } from '../server/grading-context.js'
 
 const ORIGIN = 'https://troispoints.pages.dev'
 const good = { question: SCENARIOS[0].q2, officialAnswer: SCENARIOS[0].a2, userAnswer: 'Pour ne pas éblouir.' }
@@ -25,6 +26,16 @@ describe('POST /api/evaluate', () => {
     expect(JSON.parse(res.body.text)).toEqual({ score: 1, label: 'Correct', comment: CORRECT_COMMENT })
     expect(env.AI.run.mock.calls[0][0]).toBe(MODEL)
     expect(res.headers.get('access-control-allow-origin')).toBeNull()
+  })
+
+  it('sends the grader its frozen context, not the displayed explanation', async () => {
+    const env = aiSays(verdict)
+    await call(good, env)
+    const prompt = env.AI.run.mock.calls[0][1].messages[1].content
+    // The same question can close several scenarios: the server keeps the last one.
+    const s = SCENARIOS.findLast((x) => x.q2 === good.question && x.a2 === good.officialAnswer)
+    expect(prompt).toContain(`Contexte pédagogique : ${GRADING_CONTEXT[s.id][1]}`)
+    expect(prompt).not.toContain(s.explain2)
   })
 
   it.each(['Partiel', 'Incorrect'])('keeps the model comment on a %s answer', async (label) => {
