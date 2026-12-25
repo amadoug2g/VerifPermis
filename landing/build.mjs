@@ -196,7 +196,7 @@ const copy = demo ? {
   card: 'Les questions orales du permis B,<br>gratuitement, dans ton navigateur.',
 };
 const fill = {
-  name: esc(PRODUCT_NAME), tagline: esc(TAGLINE), train: copy.train, fonts: fontHead('fonts/'), offer: copy.offer, anywhere: copy.anywhere,
+  name: esc(PRODUCT_NAME), title: esc(`${PRODUCT_NAME} · Les questions orales du permis B`), tagline: esc(TAGLINE), train: copy.train, fonts: fontHead('fonts/'), offer: copy.offer, anywhere: copy.anywhere,
   search: esc(copy.search), description: esc(copy.description), ogdescription: esc(copy.ogdescription),
   'face:speed': gauges.speed.face, 'figures:speed': gauges.speed.figures, 'face:revs': gauges.revs.face, 'figures:revs': gauges.revs.figures, lamps, odo, stage, steps, field, appshots, base: BASE_URL,
   sure: count(2), detail: count(0) ? `${count(1)} entamés, ${count(0)} pas encore vus.` : `Les ${count(1)} autres sont entamés.`,

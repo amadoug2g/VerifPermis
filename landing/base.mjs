@@ -1,2 +1,2 @@
-// The public address of the page. Change it here only, then "npm run build:landing".
-export const BASE_URL = 'https://verif-permis.amadou-g.workers.dev/trois-points/';
+// The public address of the page. Change it in scripts/addresses.mjs, then "npm run build:landing".
+export { NEW_ADDRESS as BASE_URL } from '../scripts/addresses.mjs';

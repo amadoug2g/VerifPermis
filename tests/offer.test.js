@@ -53,7 +53,7 @@ describe('the built trainer', () => {
 })
 
 describe('/api/evaluate', () => {
-  const ORIGIN = 'https://troispoints.pages.dev'
+  const ORIGIN = 'https://100verifs.pages.dev'
   const closed = closedOnly.find((s) => !openTexts.has(s.q1))
   const status = async (s, open) => {
     const env = { AI: { run: vi.fn(async () => ({ response: '{"label":"Correct","comment":"Oui."}' })) } }

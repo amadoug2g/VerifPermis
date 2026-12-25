@@ -46,7 +46,7 @@ describe('handover', () => {
     }
   })
 
-  it('never overwrites more recent progress, and imports only once', () => {
+  it('never overwrites more recent progress, and changes nothing the second time', () => {
     const to = store({
       permis_stats: { played: 1, totalScore: 3, maxScore: 3 },
       permis_srs: { '01': srs(90_000_000), '02': srs(5_000_000) },
@@ -116,7 +116,7 @@ describe('landing page on the new address', () => {
 
   it('is rewritten to the new addresses', () => {
     const out = rewriteLanding(html)
-    expect(out).toContain('<link rel="canonical" href="https://troispoints.pages.dev/">')
+    expect(out).toContain('<link rel="canonical" href="https://100verifs.pages.dev/">')
     expect(out).toContain('href="/entrainement/"')
     expect(out).not.toContain('verif-permis')
   })

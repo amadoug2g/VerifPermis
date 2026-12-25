@@ -51,21 +51,37 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # The visitor counter comes first: the two sites bind to it.
+      # Order matters: the old addresses are only replaced once the new one passed its
+      # check. Any failing step leaves them as they are.
+      - name: Create the new Pages project if missing, and verify its address
+        run: node scripts/ensure-pages-project.mjs
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      # The two sites bind to the visitor counter.
       - name: Deploy the visitor counter
         working-directory: workers/limiter
         run: npx --yes wrangler@4 deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       - run: npm run build:site
-      - name: Deploy the new address (troispoints.pages.dev)
+      - name: Deploy the new address (100verifs.pages.dev)
         working-directory: pages
         run: npx --yes wrangler@4 pages deploy --branch main
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      # wrangler.toml [build] checks the new address, then builds the hand-over page.
-      # If the check fails, nothing is deployed and the old address stays as it is.
-      - name: Deploy the old address (hands over to the new one)
+      - name: Check the new address officially
+        run: scripts/check-new-address.sh https://100verifs.pages.dev --official
+        env:
+          CHECK_ATTEMPTS: 48 # a brand new pages.dev address can take a few minutes
+      - run: npm run build:handover
+      - name: Hand troispoints.pages.dev over to the new address
+        working-directory: pages-handover
+        run: npx --yes wrangler@4 pages deploy --branch main
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      # wrangler.toml [build] checks the new address again, then builds the hand-over page:
+      # Cloudflare's own Git integration runs the same build.
+      - name: Hand the Worker's address over to the new one
         run: npx --yes wrangler@4 deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

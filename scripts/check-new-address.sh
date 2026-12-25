@@ -3,7 +3,7 @@
 # With --official it must also be indexable: a noindex preview does not count.
 # A new deployment can take a moment to answer, hence the retries.
 set -u
-base=${1:-https://troispoints.pages.dev}
+base=${1:-https://100verifs.pages.dev}
 official=${2:-}
 for _ in $(seq 1 "${CHECK_ATTEMPTS:-12}"); do
   preview=
@@ -17,9 +17,9 @@ for _ in $(seq 1 "${CHECK_ATTEMPTS:-12}"); do
   pages=ok
   for page in confidentialite aide; do
     body=$(curl -s -m 10 -w '\n%{http_code}' "$base/$page")
-    { [ "${body##*$'\n'}" = 200 ] && grep -q "rel=\"canonical\" href=\"https://troispoints.pages.dev/$page\"" <<<"$body"; } || pages="$page missing"
+    { [ "${body##*$'\n'}" = 200 ] && grep -q "rel=\"canonical\" href=\"https://100verifs.pages.dev/$page\"" <<<"$body"; } || pages="$page missing"
   done
-  if [ -z "$preview" ] && [ "$pages" = ok ] && grep -q "rel=\"canonical\" href=\"https://troispoints.pages.dev/\"" <<<"$landing" && [ "${landing##*$'\n'}" = 200 ] &&
+  if [ -z "$preview" ] && [ "$pages" = ok ] && grep -q "rel=\"canonical\" href=\"https://100verifs.pages.dev/\"" <<<"$landing" && [ "${landing##*$'\n'}" = 200 ] &&
      [ "${trainer##*$'\n'}" = 200 ] && [ -n "$asset" ] &&
      [ "$(curl -s -m 10 -o /dev/null -w '%{http_code}' "$base$asset")" = 200 ] &&
      grep -q '"code":"method"} 405$' <<<"$api"; then

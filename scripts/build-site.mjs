@@ -3,7 +3,9 @@
 import { execFileSync } from 'node:child_process';
 import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { rewriteLanding, NEW, OLD } from './rewrite-landing.mjs';
+import { rewriteLanding, NEW } from './rewrite-landing.mjs';
+import { OLD_ADDRESSES } from './addresses.mjs';
+import { inline } from './handover-page.mjs';
 import { renderPages, lacksContact } from './pages.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -49,6 +51,15 @@ for (const name of await readdir(at('dist-pages/entrainement'), { recursive: tru
   const bad = [...text.matchAll(/(?:\s(?:src|href)=["']|url\(["']?)(\/(?!entrainement\/|\/|confidentialite"|aide")[^"')\s]*)/g)].map((m) => m[1]);
   if (bad.length) throw new Error(`build-site: ${name} points outside /entrainement/: ${bad.join(' ')}`);
 }
-const landing = await readFile(at('dist-pages/index.html'), 'utf8');
-if (landing.includes(new URL(OLD).host)) throw new Error('build-site: the old address is still in the landing page');
+// Old links can lead to any page: each one takes the progress over (the trainer does it itself).
+await writeFile(at('dist-pages/reprise.js'), `(function () {\n${await inline('src/utils/handover.js', 'src/utils/receive.js')}\n})()\n`);
+for (const name of ['index.html', 'confidentialite.html', 'aide.html']) {
+  const file = at(`dist-pages/${name}`);
+  const html = await readFile(file, 'utf8');
+  if (!html.includes('</head>')) throw new Error(`build-site: no </head> in ${name}`);
+  await writeFile(file, html.replace('</head>', () => '<script src="/reprise.js" defer></script>\n</head>'));
+  for (const old of Object.values(OLD_ADDRESSES)) {
+    if (html.includes(new URL(old).host)) throw new Error(`build-site: ${name} still names ${old}`);
+  }
+}
 console.log(`dist-pages ready for ${NEW}${noindex ? ' (noindex)' : ''}`);

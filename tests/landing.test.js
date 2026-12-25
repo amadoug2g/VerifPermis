@@ -31,7 +31,7 @@ const isFile = (path) => existsSync(path) && statSync(path).isFile()
 
 describe('published landing page', () => {
   it('exists', () => {
-    expect(html).toContain(`<title>${PRODUCT_NAME}</title>`)
+    expect(html).toContain(`<title>${PRODUCT_NAME} · Les questions orales du permis B</title>`)
   })
 
   it('only references local files that exist, with relative paths', () => {

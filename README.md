@@ -2,7 +2,7 @@
 
 > Les questions « dans la voiture » du permis B, corrigées par l'IA.
 
-**[→ Ouvrir l'app](https://verif-permis.amadou-g.workers.dev)**
+**[→ Ouvrir 100 Vérifs](https://100verifs.pages.dev)**
 
 ---
 

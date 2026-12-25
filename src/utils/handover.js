@@ -1,7 +1,7 @@
 /**
- * handover.js : transfer of the learner's progress from the old address to the new one.
+ * handover.js : transfer of the learner's progress from the old addresses to the new one.
  * The data travels in the URL fragment (never sent to a server). API keys are never read.
- * No import: scripts/build-old.mjs inlines this file into the old page.
+ * No import: scripts/handover-page.mjs and build-site.mjs inline this file.
  */
 export const PARAM = '#reprise='
 export const MAX_CHARS = 500_000
@@ -100,15 +100,17 @@ const fromBase64 = text =>
   new TextDecoder().decode(Uint8Array.from(atob(text.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)))
 
 /**
+ * from: which old address sends this ('worker' or 'pages'). absorbed: it already
+ * imported another address, so that one must not be counted twice.
  * { fragment, lost } ; fragment is '' when there is nothing to carry.
  * Too large: first the typed answers go, then the oldest attempts, then the oldest history.
  * Review dates, statistics and theme are always kept.
  */
-export function pack({ data, skipped }, max = MAX_CHARS) {
-  const lost = { answers: 0, attempts: 0, history: 0 }
+export function pack({ data, skipped }, max = MAX_CHARS, { from = 'worker', absorbed = false, lost: before } = {}) {
+  const lost = { answers: 0, attempts: 0, history: 0, ...before }
   if (!Object.keys(data).length) return { fragment: '', lost }
   const d = { ...data }
-  const encode = () => PARAM + toBase64(JSON.stringify({ v: 1, data: d, lost, skipped }))
+  const encode = () => PARAM + toBase64(JSON.stringify({ v: 1, from, absorbed, data: d, lost, skipped }))
   let fragment = encode()
 
   if (fragment.length > max && d.attempts) {
@@ -152,7 +154,8 @@ export function unpack(hash) {
     }
     const lost = Object.fromEntries(['answers', 'attempts', 'history'].map(k => [k, num(p.lost?.[k]) ? p.lost[k] : 0]))
     const skipped = Array.isArray(p.skipped) ? p.skipped.filter(s => Object.hasOwn(KEYS, s)) : []
-    return { data, lost, skipped }
+    const from = p.from === 'pages' ? 'pages' : 'worker'
+    return { data, lost, skipped, from, absorbed: p.absorbed === true }
   } catch {
     return null
   }
@@ -163,12 +166,10 @@ const union = (a, b, key, time) =>
 
 const reviewedAt = e => e.nextDue - e.interval * 3_600_000
 
-/** What the new address should hold. Local data wins whenever it is as recent. */
+/** Union of what is here and what arrives: applying it twice changes nothing more. */
 function merge(name, local, incoming) {
   if (local === null) return incoming
   switch (name) {
-    // Two separate histories, imported once: the counters add up.
-    case 'stats': return Object.fromEntries(Object.keys(local).map(k => [k, local[k] + incoming[k]]))
     case 'srs': {
       const out = { ...local }
       for (const [id, e] of Object.entries(incoming)) {
@@ -185,27 +186,109 @@ function merge(name, local, incoming) {
   }
 }
 
-/** Imports once. Returns { status, lost, skipped }. */
+// ─── Statistics are counters: what was already counted must not be added again ─
+
+const STATS = ['played', 'totalScore', 'maxScore']
+const each = f => Object.fromEntries(STATS.map(k => [k, f(k)]))
+const ZERO = each(() => 0)
+
+/** Sessions present both here and in what arrives, counted as statistics. */
+function shared(store, data) {
+  const count = (mine, theirs, key, total) => {
+    const have = new Set(mine.map(key))
+    const both = theirs.filter(e => have.has(key(e)))
+    return { played: both.length, totalScore: both.reduce((n, e) => n + total(e), 0), maxScore: both.length * 3 }
+  }
+  const history = count(read(store, 'history').value ?? [], data.history ?? [], e => `${e.ts}:${e.scenarioId}`, e => e.total)
+  const attempts = count(read(store, 'attempts').value?.log ?? [], data.attempts?.log ?? [], a => a.id, a => a.totalScore)
+  return attempts.played > history.played ? attempts : history
+}
+
+/** What this import has to add to the statistics held here. */
+function newStats(store, book, { data, from, absorbed }) {
+  const seen = book.sources[from]
+  let counted = seen?.stats ?? ZERO
+  // The pages address may hold the worker's data too: count that data once.
+  if (from === 'pages' && absorbed && !seen?.absorbed && book.sources.worker) {
+    counted = each(k => counted[k] + book.sources.worker.stats[k])
+  }
+  if (from === 'worker' && (book.legacy || book.sources.pages?.absorbed)) counted = data.stats
+  const both = shared(store, data)
+  return each(k => Math.max(0, data.stats[k] - Math.max(counted[k], both[k])))
+}
+
+/** What was imported before. A bare timestamp is the first version of this marker. */
+function ledger(store) {
+  const raw = store.getItem(DONE)
+  if (raw === null) return { sources: {} }
+  try {
+    const value = JSON.parse(raw)
+    if (obj(value?.sources)) return value
+  } catch { /* first version */ }
+  return { sources: {}, legacy: true }
+}
+
+/** True once this address has taken progress over from another one. */
+export const hasImported = store => store.getItem(DONE) !== null
+
+/** Only what an address recorded since its last import: cleared history stays cleared. */
+function since(data, until) {
+  if (!until) return data
+  const out = { ...data }
+  if (out.history) out.history = out.history.filter(e => e.ts > until)
+  if (out.attempts) out.attempts = { version: 1, log: out.attempts.log.filter(a => a.timestamp > until) }
+  if (out.wip && out.wip.startedAt <= until) delete out.wip
+  return out
+}
+
+const latest = data => Math.max(0,
+  ...(data.history ?? []).map(e => e.ts),
+  ...(data.attempts?.log ?? []).map(a => a.timestamp),
+  data.wip?.startedAt ?? 0)
+
+/**
+ * Safe to run at every visit, from any old address, in any order.
+ * Returns { status, lost, skipped } ; 'already' when nothing changed.
+ */
 export function importInto(store, payload) {
   if (!payload) return { status: 'invalid' }
-  const { data, lost, skipped } = payload
-  if (store.getItem(DONE)) return { status: 'already' }
+  const { data, lost, skipped, from = 'worker', absorbed = false } = payload
   if (!Object.keys(data).length) return { status: 'empty', lost, skipped }
 
   const before = {}
+  let changed = false
+  const write = (key, value) => {
+    const old = store.getItem(key)
+    if (old === value) return false
+    if (!(key in before)) before[key] = old
+    store.setItem(key, value)
+    return true
+  }
   try {
-    for (const [name, incoming] of Object.entries(data)) {
+    const book = ledger(store)
+    const seen = book.sources[from]
+    const add = data.stats ? newStats(store, book, { data, from, absorbed }) : null
+    const stats = add && each(k => (read(store, 'stats').value?.[k] ?? 0) + add[k])
+    for (const [name, incoming] of Object.entries(since(data, seen?.until))) {
+      if (name === 'stats') continue
+      // Nothing to create for a list that is empty once filtered.
+      if (seen && (name === 'history' ? !incoming.length : name === 'attempts' && !incoming.log.length)) continue
       const value = merge(name, read(store, name).value, incoming)
-      before[name] = store.getItem(KEYS[name])
-      store.setItem(KEYS[name], name === 'theme' ? value : JSON.stringify(value))
+      changed = write(KEYS[name], name === 'theme' ? value : JSON.stringify(value)) || changed
     }
-    store.setItem(DONE, String(Date.now()))
+    if (stats && (!seen || STATS.some(k => add[k]))) changed = write(KEYS.stats, JSON.stringify(stats)) || changed
+    book.sources[from] = {
+      stats: each(k => Math.max(data.stats?.[k] ?? 0, seen?.stats?.[k] ?? 0)),
+      until: Math.max(latest(data), seen?.until ?? 0),
+      absorbed: absorbed || seen?.absorbed === true,
+    }
+    write(DONE, JSON.stringify(book))
   } catch {
     // Storage full or blocked: put everything back so a later visit can retry.
-    for (const [name, raw] of Object.entries(before)) {
-      try { raw === null ? store.removeItem(KEYS[name]) : store.setItem(KEYS[name], raw) } catch { /* nothing to do */ }
+    for (const [key, raw] of Object.entries(before)) {
+      try { raw === null ? store.removeItem(key) : store.setItem(key, raw) } catch { /* nothing to do */ }
     }
     return { status: 'failed', lost, skipped }
   }
-  return { status: 'imported', lost, skipped }
+  return { status: changed ? 'imported' : 'already', lost, skipped }
 }
