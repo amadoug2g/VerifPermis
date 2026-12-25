@@ -4,6 +4,7 @@
 import { createRequire } from 'node:module';
 import { readFile, writeFile, mkdir, rm, readdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+import { BASE_URL } from './base.mjs';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
@@ -89,9 +90,8 @@ const VIEWS = [
   ['poste', 'Le poste de conduite', 'Les commandes autour du volant.', 'Volant, commodos, compteurs et réglage des feux.'],
   ['arriere', 'La face arrière', 'Ce que voit celui qui te suit.', 'Voiture rouge vue de dos, feux allumés.'],
 ];
-for (const [id] of VIEWS) await convert(here(`../scenes/out/${id}.png`), id, [600, 1200]);
 const img = (id, alt, sizes) => `<img src="img/${id}-600.webp" srcset="img/${id}-600.webp 600w, img/${id}-1200.webp 1200w" sizes="${sizes}" width="1200" height="1500" loading="lazy" decoding="async" alt="${esc(alt)}">`;
-const gallery = VIEWS.map(([id, title, line, alt]) => `<li>${img(id, alt, '(max-width: 700px) 84vw, 560px')}<h3>${title}</h3><p>${line} ${parts.filter((p) => p.scene === id).length} pièces.</p></li>`).join('');
+
 
 /* ---------- the playable scenarios: 12 first, then others with a gesture, two memory questions and no note ---------- */
 const playable = content.scenarios.filter((s) => {
@@ -117,6 +117,8 @@ const scenes = Object.fromEntries([...new Set(playable.map((n) => q(scenario(n)[
   return [id, { alt: title + '. ' + alt, zones: zonesOf(id) }];
 }));
 const [g, ...rest] = scenario(FIRST).map(q);
+// Only the views the page can show: those of the playable scenarios, and the rear for the ending.
+for (const id of new Set([...Object.keys(scenes), 'arriere'])) await convert(here(`../scenes/out/${id}.png`), id, [600, 1200]);
 const KINDS = ['La sécurité routière', 'Les premiers secours'];
 const stage = img(g.scene, scenes[g.scene].alt, '(max-width: 900px) 92vw, 640px') + scenes[g.scene].zones;
 const steps = `<div class="step"><p class="kind">Le geste</p><h3>${esc(g.ask)}</h3><p class="how">${esc(g.why)}</p></div>` +
@@ -150,8 +152,8 @@ if (shots.length) {
   }
   appshots = `<section class="shots" aria-labelledby="h-shots">
   <div class="shotshead">
-    <h2 id="h-shots">L’app, avant sa sortie.</h2>
-    <p>Un scénario sur iPhone, du compteur aux 100 lampes. Ces captures viennent de la version en cours de fabrication, avec une progression d’exemple. Elle n’est pas encore dans l’App Store.</p>
+    <h2 id="h-shots">Un scénario sur iPhone.</h2>
+    <p>Du compteur aux 100 lampes, avec une progression d’exemple. L’app dessine la voiture&nbsp;: ${parts.length} pièces en huit vues, dont ${new Set(Object.values(content.questions).filter((x) => x.kind === 'tap').flatMap((x) => x.targets)).size} que les questions te demandent de montrer.</p>
   </div>
   <ol class="screens" id="screens" tabindex="0" aria-label="${list.length} écrans de l’app, flèches gauche et droite pour défiler">${list.join('')}</ol>
   <div class="shotsnav js-only" id="shotsnav">
@@ -169,8 +171,8 @@ const data = {
   names, scenarios, playable, bank, scenes, first: FIRST, numbers: content.scenarios.map((s) => s.number),
 };
 const fill = {
-  'face:speed': gauges.speed.face, 'figures:speed': gauges.speed.figures, 'face:revs': gauges.revs.face, 'figures:revs': gauges.revs.figures, lamps, odo, stage, steps, gallery, field, appshots,
-  'count:parts': parts.length, 'count:asked': new Set(Object.values(content.questions).filter((x) => x.kind === 'tap').flatMap((x) => x.targets)).size, sure: count(2), detail: count(0) ? `${count(1)} entamés, ${count(0)} pas encore vus.` : `Les ${count(1)} autres sont entamés.`,
+  'face:speed': gauges.speed.face, 'figures:speed': gauges.speed.figures, 'face:revs': gauges.revs.face, 'figures:revs': gauges.revs.figures, lamps, odo, stage, steps, field, appshots, base: BASE_URL,
+  sure: count(2), detail: count(0) ? `${count(1)} entamés, ${count(0)} pas encore vus.` : `Les ${count(1)} autres sont entamés.`,
   rear: img('arriere', 'La voiture vue de dos, feux allumés, dans la nuit.', '(max-width: 700px) 110vw, 860px'),
 };
 let html = template.replace(/<!--([a-z]+(?::[\w-]+)*)-->/g, (all, key) => {
@@ -194,7 +196,7 @@ await og.setContent(`<!DOCTYPE html><meta charset="utf-8"><link rel="stylesheet"
 img{position:absolute;right:-70px;top:-135px;width:680px;-webkit-mask-image:radial-gradient(60% 50% at 50% 56%,#000 62%,transparent)}
 div{position:absolute;left:72px;top:72px;width:560px}p{margin:0}h1{font-size:88px;margin:56px 0 24px;letter-spacing:-2px;line-height:1}
 .s{font-size:30px;line-height:1.4;color:#A9B0BA}.l{display:flex;gap:28px;filter:drop-shadow(0 0 8px #FF453A99)}</style>
-<img src="${rearUrl}"><div><p class="l">${ogLamps}</p><h1>Trois points</h1><p class="s">L’examinateur lit ton compteur.<br>Trois questions, trois points.<br>Bientôt sur iPhone.</p></div>`, { waitUntil: 'load' });
+<img src="${rearUrl}"><div><p class="l">${ogLamps}</p><h1>Trois points</h1><p class="s">Deux chiffres, trois points.<br>Les questions orales du permis B,<br>gratuitement, dans ton navigateur.</p></div>`, { waitUntil: 'load' });
 await og.evaluate(() => Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 4000))]));
 await og.screenshot({ path: here('dist/og.jpg'), type: 'jpeg', quality: 88 });
 await browser.close();

@@ -188,7 +188,67 @@
   };
   load(DATA.first);
 
-  /* ---------- the two sideways galleries ---------- */
+  /* ---------- the official question turns into the reworded one ---------- */
+  const turning = $('turning'), morphbox = $('morphbox');
+  let morph = [], overlay = null;
+  // Both sentences are drawn a second time, word by word, above the real text, which stays
+  // untouched for screen readers. "huile" is the word that travels from one to the other.
+  const words = (text) => {
+    const p = el('p', { className: 'q' });
+    const piece = (textContent, className = 'w') => el('span', { className, textContent });
+    text.split(' ').forEach((token, i) => {
+      if (i) p.append(' ');
+      const [before, after] = token.split('huile');
+      p.append(after === undefined ? piece(token) : el('span', { className: 'nw' }, ...(before ? [piece(before)] : []), piece('huile', 'key'), ...(after ? [piece(after)] : [])));
+    });
+    return p;
+  };
+  const rest = () => {
+    morph.forEach((a) => a.cancel()); morph = [];
+    if (overlay) overlay.remove();
+    overlay = null;
+    turning.classList.remove('turning-on');
+  };
+  const stageTurn = () => {
+    rest();
+    const from = words($('qold').textContent), to = words($('qnew').textContent);
+    overlay = el('div', { className: 'morph' }, from, to);
+    overlay.setAttribute('aria-hidden', 'true');
+    morphbox.append(overlay);
+    turning.classList.add('turning-on');
+    to.style.visibility = 'hidden';
+    return { from, to };
+  };
+  const turn = () => {
+    const { from, to } = stageTurn();
+    to.style.visibility = '';
+    const play = (node, frames, delay, duration) => morph.push(node.animate(frames, { delay, duration, fill: 'both', easing: 'cubic-bezier(.3, .7, .2, 1)' }));
+    const out = [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-.6em)' }];
+    const into = [{ opacity: 0, transform: 'translateY(.6em)' }, { opacity: 1, transform: 'none' }];
+    const a = from.querySelector('.key'), b = to.querySelector('.key');
+    const dx = b.offsetLeft - a.offsetLeft, dy = b.offsetTop - a.offsetTop;
+    const start = 1300;
+    from.querySelectorAll('.w').forEach((w, i) => play(w, out, start + i * 30, 380));
+    play(a, [{ transform: 'none' }, { transform: `translate(${dx}px, ${dy}px)` }], start + 250, 900);
+    b.style.opacity = 0;
+    play($('qold').parentNode, into, start + 200, 500);
+    play(turning.querySelector('.second .who'), into, start + 450, 500);
+    to.querySelectorAll('.w').forEach((w, i) => play(w, into, start + 750 + i * 45, 380));
+    const after = start + 750 + to.querySelectorAll('.w').length * 45 + 300;
+    turning.querySelectorAll('.plates span').forEach((n, i) => play(n, into, after + i * 220, 420));
+    play(turning.querySelector('.why'), into, after + 500, 500);
+    const end = morph.at(-1);
+    end.finished.then(() => { if (morph.includes(end)) rest(); }, () => {});
+  };
+  if (!still && morphbox.animate && 'IntersectionObserver' in window) {
+    stageTurn();
+    onceSeen(morphbox, turn, 0.9);
+    $('turnagain').addEventListener('click', turn);
+    let width = innerWidth;
+    addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; if (morph.length) rest(); } });
+  } else $('turnagain').hidden = true;
+
+  /* ---------- the app screens, sideways on narrow screens ---------- */
   const scroller = (rail, prev, next, moved = () => {}) => {
     const items = $$(':scope > li', rail);
     const max = () => rail.scrollWidth - rail.clientWidth;
@@ -211,7 +271,6 @@
     sync();
     return sync;
   };
-  scroller($('rail'), $('prev'), $('next'));
   const screens = $('screens');
   if (screens) {
     const sync = scroller(screens, $('sprev'), $('snext'), (i, n) => { $('scount').textContent = (i + 1) + ' sur ' + n; });
@@ -231,17 +290,23 @@
   /* ---------- the hundred ---------- */
   const field = $$('#field li'), days = $('days');
   let frames = [], playing = 0;
-  const paint = (frame) => field.forEach((li, i) => { if (li.className !== 's' + frame[i]) li.className = 's' + frame[i]; });
-  const tally = (frame) => {
-    const n = [0, 1, 2].map((v) => frame.filter((x) => x === v).length);
-    $('sure').textContent = n[2];
-    return n;
-  };
-  const remaining = (started, none) => (none ? started + ' entamés, ' + none + ' pas encore vus.' : started ? 'Les ' + started + ' autres sont entamés.' : 'Tous les scénarios, sans exception.');
-  const describe = () => {
-    const [none, started] = tally(frames.at(-1));
+  // Lamps, count and sentence are always written together, from the same frame.
+  const paint = (frame) => {
+    field.forEach((li, i) => { if (li.className !== 's' + frame[i]) li.className = 's' + frame[i]; });
+    const [none, started, sure] = [0, 1, 2].map((v) => frame.filter((x) => x === v).length);
+    $('sure').textContent = sure;
+    $('surelabel').textContent = (sure > 1 ? 'solides' : 'solide') + ' la veille de l’examen';
     $('detail').textContent = remaining(started, none);
   };
+  const remaining = (started, none) => {
+    const some = started + (started > 1 ? ' entamés' : ' entamé');
+    if (none) return some + ', ' + none + ' pas encore vus.';
+    if (started > 1) return 'Les ' + started + ' autres sont entamés.';
+    return started ? 'Le dernier est entamé.' : 'Tous les scénarios, sans exception.';
+  };
+  // Said once, when the lamps have settled.
+  const announce = () => { $('summary').textContent = $('sure').textContent + ' ' + $('surelabel').textContent + '. ' + $('detail').textContent; };
+  const settle = () => { paint(frames.at(-1)); announce(); };
   const compute = () => {
     const n = +days.value;
     frames = simulate(DATA.scenarios, n, 2);
@@ -251,20 +316,20 @@
   };
   const playDays = () => {
     cancelAnimationFrame(playing);
-    if (still) { paint(frames.at(-1)); describe(); return; }
+    if (still) return settle();
     const start = performance.now(), span = 2800;
     paint(frames[0].map(() => 0));
     const tick = (now) => {
-      const i = Math.min(frames.length - 1, Math.floor(((now - start) / span) * frames.length));
-      paint(frames[Math.max(0, i)]); tally(frames[Math.max(0, i)]);
-      if (i < frames.length - 1) playing = requestAnimationFrame(tick); else describe();
+      const i = Math.max(0, Math.min(frames.length - 1, Math.floor(((now - start) / span) * frames.length)));
+      paint(frames[i]);
+      if (i < frames.length - 1) playing = requestAnimationFrame(tick); else announce();
     };
     playing = requestAnimationFrame(tick);
   };
   compute();
-  days.addEventListener('input', () => { cancelAnimationFrame(playing); compute(); paint(frames.at(-1)); describe(); });
+  days.addEventListener('input', () => { cancelAnimationFrame(playing); compute(); settle(); });
   $('replay').addEventListener('click', playDays);
-  describe();
+  paint(frames.at(-1));
   if (!still) onceSeen($('field'), playDays);
 
   /* ---------- the end ---------- */

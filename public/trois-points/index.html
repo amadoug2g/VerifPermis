@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Trois points</title>
-<meta name="claude:search" content="Page de présentation de Trois points, une app iPhone gratuite, pas encore sortie, pour préparer les vérifications du permis B. On y tourne la clé d’un tableau de bord dessiné, on joue un vrai scénario et on voit comment les 100 scénarios s’apprennent avant l’examen.">
-<meta name="description" content="L’examinateur lit les deux derniers chiffres du compteur : trois questions, trois points. Bientôt sur iPhone, une app gratuite, hors ligne, sans compte, pour les comprendre avant le jour J.">
+<meta name="claude:search" content="Page de présentation de Trois points, un entraînement gratuit aux questions orales du permis B. On y tourne la clé d’un tableau de bord dessiné, on joue un vrai scénario et on voit comment les 100 scénarios s’apprennent avant l’examen.">
+<meta name="description" content="Deux chiffres, trois points : au permis B, les deux derniers chiffres du compteur choisissent tes trois questions. Entraîne-toi gratuitement, dans ton navigateur.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Trois points">
-<meta property="og:description" content="L’examinateur lit ton compteur. Trois questions, trois points. Bientôt sur iPhone.">
+<meta property="og:description" content="Deux chiffres, trois points. Les questions orales du permis B, gratuitement, dans ton navigateur.">
 <meta property="og:url" content="https://verif-permis.amadou-g.workers.dev/trois-points/">
 <meta property="og:image" content="https://verif-permis.amadou-g.workers.dev/trois-points/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -35,7 +35,7 @@
 html { background: var(--asphalt); -webkit-text-size-adjust: 100%; }
 body { margin: 0; color: var(--white); font: 400 1rem/1.55 var(--sans); overflow-x: clip; }
 h1, h2 { font-weight: 700; line-height: 1.12; letter-spacing: -.015em; margin: 0; text-wrap: balance; }
-h2 { font-size: clamp(1.9rem, 4.2vw, 3.4rem); }
+h2 { font-size: clamp(1.65rem, 3.3vw, 2.75rem); }
 p { margin: 0; text-wrap: pretty; }
 ul, ol, dl, dd, figure { margin: 0; padding: 0; }
 li { list-style: none; }
@@ -45,6 +45,8 @@ button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulat
 html:not(.js) .js-only { display: none !important; }
 html.js .nojs-note { display: none; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.textlink { min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--soft); font-size: .9375rem; text-decoration: underline; text-underline-offset: 5px; }
+.textlink:hover { color: var(--white); }
 .primary, .ghost { min-height: 52px; padding: 12px 26px; border-radius: 999px; border: 1px solid transparent; font-weight: 700; }
 .primary { background: var(--yellow); color: #16130a; }
 .ghost { background: transparent; border-color: #4a515c; }
@@ -60,8 +62,9 @@ background: radial-gradient(120% 55% at 50% 0%, #1b2436 0%, #12161f 45%, var(--a
 .top { width: 100%; max-width: 1180px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 20px; }
 .brand { font-weight: 700; display: flex; align-items: center; gap: 10px; }
 .dots { display: flex; gap: 4px; } .dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px #30d15880; }
-h1 { font-size: clamp(1.6rem, 3.5vw, 3.1rem); text-align: center; max-width: 21em; margin: clamp(14px, 3vh, 44px) 0 10px; }
-.pitch { font-size: clamp(1rem, 1.35vw, 1.2rem); text-align: center; text-wrap: balance; max-width: 36em; margin: 0 0 clamp(16px, 2.6vh, 34px); }
+h1 { font-size: clamp(2.4rem, 5.2vw, 4.6rem); text-align: center; margin: clamp(10px, 2vh, 28px) 0 12px; }
+.pitch { font-size: clamp(1rem, 1.35vw, 1.2rem); text-align: center; text-wrap: balance; max-width: 40em; margin: 0 0 clamp(16px, 2.6vh, 30px); color: var(--soft); }
+.pitch b { display: block; color: var(--white); }
 .car { width: 100%; max-width: 1100px; }
 .binnacle { position: relative; display: grid; grid-template-columns: 1fr minmax(0, 1.45fr) 1fr; align-items: center; gap: clamp(10px, 2.2vw, 32px); padding: clamp(14px, 2.4vw, 34px) clamp(14px, 2.4vw, 34px) clamp(14px, 1.8vw, 24px);
 border-radius: 46% 46% 36px 36px / 30% 30% 36px 36px; background: var(--grain), linear-gradient(#313947, #191d25 38%, #0c0e12);
@@ -129,9 +132,9 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
 .odo { transition: opacity .4s; }
 .wake .drum > span { transition: transform 1.6s cubic-bezier(.16, .84, .28, 1); }
 .car.off .drum > span { transition: none; }
-.points { padding: clamp(36px, 6vh, 72px) var(--pad) clamp(48px, 7vh, 84px); scroll-margin-top: 0; }
+.points { padding: 40px var(--pad) 56px; scroll-margin-top: 0; }
 .play { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); max-width: 1180px; margin: 0 auto; align-items: center; }
-.stage { position: relative; width: 100%; max-width: 640px; justify-self: end; aspect-ratio: 4/5; border-radius: 28px; overflow: hidden; }
+.stage { position: relative; width: 100%; max-width: 460px; justify-self: end; aspect-ratio: 4/5; border-radius: 28px; overflow: hidden; }
 .stage img { width: 100%; height: 100%; display: block; }
 .zone { position: absolute; min-width: 44px; min-height: 44px; border: 2px solid transparent; background: transparent; padding: 0; }
 @media (hover: hover) { .zone:hover:enabled:not(.wrong) { border-color: #f5f6f740; } }
@@ -166,36 +169,30 @@ html:not(.js) .bulbs { display: none; }
 .say { margin-top: 16px; font-weight: 700; min-height: 1.55em; }
 .score { font: 700 clamp(3rem, 7vw, 5rem)/1 var(--mono); margin: 0 0 8px; }
 .reask { padding: clamp(8px, 1.4vw, 20px); }
-.sign { background: var(--blue); border-radius: clamp(20px, 3vw, 40px); border: 3px solid var(--white); outline: 6px solid var(--blue); outline-offset: 0; padding: clamp(48px, 8vw, 112px) var(--pad); }
-.sign > * { max-width: 1100px; margin-left: auto; margin-right: auto; }
-.intro { margin-top: 12px; font-size: 1.125rem; }
-.pair { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.35fr); gap: clamp(20px, 3.5vw, 56px); align-items: center; margin-top: clamp(40px, 6vw, 80px); }
-.who { font-size: .875rem; margin-bottom: 14px; color: #dbe4ff; }
-.first .q { font-size: clamp(1.1rem, 1.7vw, 1.4rem); line-height: 1.5; }
-.second .q { font-size: clamp(1.7rem, 3.4vw, 2.9rem); font-weight: 700; line-height: 1.2; text-wrap: balance; }
+.sign { background: var(--blue); border-radius: clamp(20px, 3vw, 40px); border: 3px solid var(--white); outline: 6px solid var(--blue); outline-offset: 0; padding: clamp(40px, 5vw, 64px) var(--pad); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 32px clamp(32px, 5vw, 80px); align-items: center; }
+.says, .turning { min-width: 0; }
+.intro { margin-top: 16px; font-size: 1.125rem; }
+.who { display: flex; align-items: center; gap: 10px; font-size: .875rem; margin-bottom: 10px; color: #dbe4ff; }
+.first .q { font-size: clamp(1.05rem, 1.5vw, 1.25rem); line-height: 1.45; }
+.second { margin-top: 26px; }
+.morphbox { position: relative; }
+.morphbox .q { font-size: clamp(1.5rem, 2.6vw, 2.2rem); font-weight: 700; line-height: 1.25; text-wrap: wrap; }
+.morph { position: absolute; inset: 0; pointer-events: none; }
+.morph .q { position: absolute; inset: 0 0 auto; margin: 0; }
+.morph .w, .morph .key { display: inline-block; white-space: pre; position: relative; }
+.turning-on #qnew { opacity: 0; }
+.turning-on .first, .turning-on .second .who, .turning-on .plates span, .turning-on .why { opacity: 0; }
 .nw { white-space: nowrap; }
-.turnsign { width: clamp(52px, 6vw, 88px); fill: var(--white); }
-.answer { margin-top: clamp(40px, 6vw, 80px); padding-top: 32px; border-top: 2px solid #ffffff66; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 40px; }
+.turnsign { width: 26px; flex: none; fill: var(--white); transform: rotate(90deg); }
+.answer { margin-top: 26px; padding-top: 22px; border-top: 2px solid #ffffff66; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
 .plates { display: flex; flex-wrap: wrap; gap: 12px; }
-.plates span { background: var(--white); color: #0b1c4f; font-weight: 700; font-size: clamp(1.05rem, 2vw, 1.5rem); padding: 10px 20px; border-radius: 8px; box-shadow: inset 0 0 0 2px var(--white), inset 0 0 0 4px #0b1c4f; }
-.answer .why { flex: 1 1 18em; }
-.tour { padding: clamp(48px, 7vh, 80px) 0 0; }
-.tourhead { display: grid; grid-template-columns: 1fr auto; gap: 10px 24px; align-items: end; padding: 0 var(--pad); }
-.tourhead h2 { grid-column: 1 / -1; }
-.tourhead p { color: var(--soft); max-width: 34em; }
-.arrows { display: flex; gap: 10px; }
-.arrows button, .round { width: 52px; height: 52px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); display: grid; place-items: center; }
-.arrows button:disabled, .round:disabled { opacity: .35; cursor: default; }
-.arrows svg, .round svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.rail { --w: min(84vw, 540px, 64vh); scroll-padding-inline: var(--pad); display: flex; gap: clamp(14px, 2vw, 28px); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; margin-top: 24px; padding: 4px var(--pad) 4px; }
-.rail::-webkit-scrollbar { display: none; }
-.rail:focus-visible { outline-offset: -3px; }
-.rail li { flex: 0 0 var(--w); scroll-snap-align: start; }
-.rail img { width: 100%; height: auto; aspect-ratio: 4/5; display: block; border-radius: 26px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
-.rail h3 { font-size: 1.25rem; margin: 18px 0 4px; }
-.rail p { color: var(--soft); }
-.hundred { padding: clamp(48px, 7vh, 88px) var(--pad); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(36px, 6vw, 96px); max-width: 1324px; margin: 0 auto; align-items: center; }
-.dates h2 { font-size: clamp(1.9rem, 3.4vw, 2.8rem); }
+.plates span { background: var(--white); color: #0b1c4f; font-weight: 700; font-size: clamp(1.05rem, 1.6vw, 1.3rem); padding: 8px 16px; border-radius: 8px; box-shadow: inset 0 0 0 2px var(--white), inset 0 0 0 4px #0b1c4f; }
+.answer .why { flex: 1 1 16em; }
+.answer .textlink { color: #dbe4ff; }
+.round { width: 52px; height: 52px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); display: grid; place-items: center; }
+.round:disabled { opacity: .35; cursor: default; }
+.round svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.hundred { padding: 48px var(--pad); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(36px, 5vw, 80px); max-width: 1140px; margin: 0 auto; align-items: center; }
 .dates > p { color: var(--soft); margin-top: 18px; max-width: 30em; }
 .dates > .count { display: flex; align-items: baseline; gap: 16px; margin-top: 36px; color: var(--white); }
 .count strong { font: 700 clamp(4.5rem, 9vw, 7.5rem)/.9 var(--mono); min-width: 2ch; }
@@ -223,8 +220,8 @@ html:not(.js) .bulbs { display: none; }
 .legend span::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: #171a20; box-shadow: inset 0 0 0 1px #5a626f; }
 .legend .l2::before { background: var(--green); box-shadow: 0 0 8px #30d15880; }
 .legend .l1::before { background: #10281a; box-shadow: inset 0 0 0 2px var(--green); }
-.shots { padding: clamp(48px, 7vh, 88px) 0; border-top: 1px solid var(--line); }
-.shotshead { padding: 0 var(--pad); max-width: 1324px; margin: 0 auto; }
+.shots { padding: 48px 0; border-top: 1px solid var(--line); }
+.shotshead { padding: 0 var(--pad); max-width: 1184px; margin: 0 auto; }
 .shotshead p { color: var(--soft); max-width: 36em; margin-top: 14px; }
 .screens { --w: min(70vw, 290px); display: flex; align-items: flex-start; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scroll-padding-inline: var(--pad); scrollbar-width: none; margin-top: 32px; padding: 4px var(--pad); }
 .screens::-webkit-scrollbar { display: none; }
@@ -238,19 +235,19 @@ html:not(.js) .bulbs { display: none; }
 .shotsnav { display: flex; justify-content: center; align-items: center; gap: 18px; margin-top: 24px; }
 .shotsnav p { font: 400 .875rem var(--mono); color: var(--soft); min-width: 5.5em; text-align: center; }
 @media (min-width: 1100px) {
-.screens { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(20px, 2.2vw, 34px); max-width: 1324px; margin: 48px auto 0; overflow: visible; }
+.screens { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(20px, 2.2vw, 34px); max-width: 1040px; margin: 32px auto 0; overflow: visible; }
 .screens li:nth-child(even) figure { display: flex; flex-direction: column-reverse; }
 .screens li:nth-child(even) figcaption { padding: 0 2px; height: 132px; display: flex; flex-direction: column; justify-content: flex-end; margin-bottom: 22px; }
 }
-.facts { background: var(--white); color: var(--asphalt); padding: clamp(72px, 10vh, 130px) var(--pad); }
+.facts { background: var(--white); color: var(--asphalt); padding: 64px var(--pad); }
 .facts h2, .facts dl { max-width: 1100px; margin-left: auto; margin-right: auto; }
-.facts dl { margin-top: clamp(36px, 5vw, 64px); border-top: 2px solid var(--asphalt); }
-.facts dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 4px 32px; padding: 22px 0; border-bottom: 1px solid #c9cdd4; }
-.facts dt { font-weight: 700; }
-.facts dd { color: #454c57; font-size: 1.0625rem; }
+.facts dl { margin-top: 28px; border-top: 2px solid var(--asphalt); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px; }
+.facts dl > div { padding: 16px 0; border-bottom: 1px solid #c9cdd4; }
+.facts dt { font-weight: 700; font-size: .875rem; margin-bottom: 4px; }
+.facts dd { color: #454c57; }
 .facts dd b { color: var(--asphalt); }
-.end { text-align: center; padding-bottom: 72px; overflow: hidden; }
-.night { --h: clamp(440px, 82vh, 820px); position: relative; height: var(--h); overflow: hidden; }
+.end { text-align: center; padding-bottom: 40px; overflow: hidden; }
+.night { --h: clamp(300px, 36vh, 420px); position: relative; height: var(--h); overflow: hidden; }
 .rear { position: absolute; left: 50%; top: calc(var(--h) * -.1); height: calc(var(--h) * 1.08); aspect-ratio: 4/5; transform: translateX(-50%); }
 .rear img { width: 100%; height: 100%; display: block; -webkit-mask-image: radial-gradient(60% 52% at 50% 55%, #000 74%, transparent 100%); mask-image: radial-gradient(60% 52% at 50% 55%, #000 74%, transparent 100%); }
 .lanes { position: absolute; inset: auto 0 0; width: 100%; height: 36%; fill: none; stroke: #f5f6f7; stroke-width: 3; stroke-dasharray: 36 30; opacity: .14; -webkit-mask-image: linear-gradient(transparent, #000); mask-image: linear-gradient(transparent, #000); }
@@ -264,11 +261,12 @@ html:not(.js) .bulbs { display: none; }
 .endtext { position: relative; padding: 0 var(--pad); margin-top: 8px; }
 .endtext h2 { max-width: 19em; margin: 0 auto; }
 .endtext > p { color: var(--soft); max-width: 30em; margin: 20px auto 0; }
-.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 32px; }
-.endtext > p.anywhere { font-size: .9375rem; margin-top: 16px; }
+.endtext > .go { margin-top: 28px; }
+.endtext > .anywhere { font-size: .9375rem; margin-top: 12px; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 28px; margin-top: 16px; }
 #shared { min-height: 1.5em; }
 #link { width: min(100%, 420px); margin-top: 10px; min-height: 48px; border-radius: 12px; border: 1px solid #4a515c; background: var(--surface); color: var(--white); font: 400 .875rem var(--mono); padding: 0 14px; }
-footer { border-top: 1px solid var(--line); padding: 40px var(--pad) max(48px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; color: var(--soft); font-size: .8125rem; }
+footer { border-top: 1px solid var(--line); padding: 28px var(--pad) max(28px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; color: var(--soft); font-size: .8125rem; }
 #sig { width: 110px; height: auto; fill: none; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
 #sig .name { stroke: var(--white); } #sig .accent { stroke: var(--yellow); }
 .js.wake #sig path { stroke-dasharray: 1 1; stroke-dashoffset: 1.001; }
@@ -276,7 +274,7 @@ footer { border-top: 1px solid var(--line); padding: 40px var(--pad) max(48px, e
 .js.wake #sig.ink .name { stroke-dashoffset: 0; transition: stroke-dashoffset 2s ease-in-out .3s; }
 .js.wake #sig.ink .accent { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset .3s ease-out 2.3s, opacity 0s 2.3s; }
 @media (max-width: 900px) {
-.play, .hundred { grid-template-columns: minmax(0, 1fr); }
+.play, .hundred, .sign { grid-template-columns: minmax(0, 1fr); }
 .play { max-width: 560px; }
 .side { display: contents; }
 .side > h2 { order: 0; } .side > .lead { order: 1; margin-top: -16px; } .side > .bulbs { order: 2; margin: 0 0 24px; justify-content: center; gap: 40px; }
@@ -287,21 +285,19 @@ footer { border-top: 1px solid var(--line); padding: 40px var(--pad) max(48px, e
 .hundred h2 { order: 0; } .dates > p { order: 1; } .dates > .count { order: 2; margin-top: 24px; } .dates > .detail { order: 3; } .fieldwrap { order: 4; margin-top: 24px; } .slider { order: 5; } .dates > .nojs-note { order: 5; } .dates > .note { order: 6; }
 .play { gap: 18px; }
 .side .step h3 { font-size: 1.125rem; margin-bottom: 8px; } .side .step .how { margin-bottom: 0; }
-.pair { grid-template-columns: minmax(0, 1fr); }
-.turnsign { transform: rotate(90deg); justify-self: start; }
-.facts dl > div { grid-template-columns: minmax(0, 1fr); }
+.facts dl { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 700px) {
 .hero { padding-left: 12px; padding-right: 12px; }
 .sky { display: none; }
 .top { padding: 0 8px; justify-content: center; text-align: center; flex-direction: column; gap: 0; }
-h1 { font-size: clamp(1.35rem, 6.1vw, 1.9rem); margin: 12px 4px 8px; }
-.pitch { font-size: .9375rem; line-height: 1.4; margin: 0 8px 12px; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 9.4vw, 2.6rem); margin: 8px 4px; }
+.pitch { font-size: .875rem; line-height: 1.4; margin: 0 8px 10px; text-wrap: pretty; }
 .binnacle { grid-template-columns: 1fr 1fr; gap: 8px 22%; padding: 14px 10px 10px; border-radius: 44% 44% 28px 28px / 14% 14% 28px 28px; }
-.gauge { width: 100%; max-width: 104px; justify-self: center; grid-row: 1; }
+.gauge { width: 100%; max-width: 88px; justify-self: center; grid-row: 1; }
 .gauge text { font-size: 14px; } .gauge text.unit, .gauge .minor { display: none; }
 .screen { grid-column: 1 / -1; grid-row: 2; border-radius: 20px; }
-.lamp { height: 52px; }
+.lamp { height: 48px; }
 .lamp svg { width: 45px; }
 .column { grid-template-columns: minmax(0, 1fr); margin-top: 8px; gap: 8px; text-align: center; padding: 0 8px; }
 .column .ask { order: 1; }
@@ -310,11 +306,18 @@ h1 { font-size: clamp(1.35rem, 6.1vw, 1.9rem); margin: 12px 4px 8px; }
 #key { width: 76px; height: 76px; margin: 0; }
 .official { margin: 4px 0; }
 .p0 { top: 12px; left: -8px; } .p1 { top: 12px; right: -14px; }
-.tourhead { grid-template-columns: 1fr; }
-.night { --h: min(128vw, 620px); }
+.night { --h: min(86vw, 420px); }
+.facts { padding-top: 48px; padding-bottom: 48px; }
+.facts dl > div { padding: 12px 0; }
+}
+@media (max-width: 700px) and (max-height: 780px) {
+.scn { display: none; }
+.gauge { max-width: 72px; }
+.lamp { height: 46px; }
+.official { font-size: 1.0625rem; }
 }
 @media (min-width: 701px) and (max-height: 820px) {
-h1 { margin: 16px 0 18px; font-size: clamp(1.6rem, 3vw, 2.4rem); }
+h1 { margin: 6px 0 10px; font-size: clamp(2.8rem, 4.4vw, 3.6rem); }
 .gauge { max-width: 240px; justify-self: center; width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -331,8 +334,8 @@ h1 { margin: 16px 0 18px; font-size: clamp(1.6rem, 3vw, 2.4rem); }
   <header class="top">
     <p class="brand"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Trois points</p>
       </header>
-  <h1 id="h1">L’examinateur lit les deux derniers chiffres de ton compteur.</h1>
-  <p class="pitch">Bientôt sur iPhone, une app gratuite pour t’entraîner aux trois questions orales du permis&nbsp;B.</p>
+  <h1 id="h1">Deux chiffres, trois points.</h1>
+  <p class="pitch">Au permis B, l’examinateur lit les deux derniers chiffres du compteur et pose les trois questions de ce numéro. <b>Entraîne-toi gratuitement à ces questions orales. Bientôt sur iPhone.</b></p>
 
   <div class="car" id="car">
     <div class="binnacle">
@@ -350,7 +353,7 @@ h1 { margin: 16px 0 18px; font-size: clamp(1.6rem, 3vw, 2.4rem); }
 
     <div class="column">
       <div class="ask" id="ask">
-        <p class="scn">Il lit 15. C’est le scénario 15, première question :</p>
+        <p class="scn">Il lit 15. Première question du scénario 15 :</p>
         <p class="official">« Montrez le voyant d’alerte signalant une pression insuffisante d’huile dans le moteur. »</p>
         <p class="hint js-only" id="hint" aria-live="polite">Touche le bon voyant, juste au-dessus.</p>
         <noscript><details><summary>Voir la réponse</summary><p>La burette avec une goutte, en rouge. S’il s’allume en roulant, arrête-toi dès que possible et coupe le moteur.</p></details></noscript>
@@ -402,8 +405,8 @@ h1 { margin: 16px 0 18px; font-size: clamp(1.6rem, 3vw, 2.4rem); }
       <img src="img/capot-600.webp" srcset="img/capot-600.webp 600w, img/capot-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 640px" width="1200" height="1500" loading="lazy" decoding="async" alt="Sous le capot. Compartiment moteur vu de dessus avec ses réservoirs et la batterie."><button type="button" class="zone" data-id="coolant" style="left:9.33%;top:min(17.47%, 100% - 44px);width:23.00%;height:19.87%;border-radius:12px" aria-label="Vase translucide avec un liquide rose et un bouchon noir, au fond à gauche."></button><button type="button" class="zone" data-id="brake_fluid" style="left:66.67%;top:min(16.80%, 100% - 44px);width:22.00%;height:18.00%;border-radius:12px" aria-label="Petit réservoir clair à bouchon jaune, au fond à droite."></button><button type="button" class="zone" data-id="battery" style="left:64.33%;top:min(37.33%, 100% - 44px);width:26.50%;height:21.20%;border-radius:8px" aria-label="Bloc rectangulaire avec deux bornes, à droite."></button><button type="button" class="zone" data-id="oil_fill" style="left:40.50%;top:min(31.33%, 100% - 44px);width:19.00%;height:14.27%;border-radius:50%" aria-label="Bouchon rond marqué d’un symbole, sur le dessus du moteur."></button><button type="button" class="zone" data-id="air_filter" style="left:9.33%;top:min(39.47%, 100% - 44px);width:24.17%;height:17.47%;border-radius:8px" aria-label="Grand boîtier noir nervuré avec un gros conduit, à gauche."></button><button type="button" class="zone" data-id="oil_dipstick" style="left:48.33%;top:min(55.07%, 100% - 44px);width:17.00%;height:13.73%;border-radius:20px" aria-label="Petite poignée jaune en boucle, devant le moteur."></button><button type="button" class="zone" data-id="washer_fill" style="left:10.67%;top:min(58.13%, 100% - 44px);width:18.67%;height:13.87%;border-radius:24px" aria-label="Bouchon bleu au bout d’un col, à l’avant à gauche."></button><button type="button" class="zone" data-id="front_bulb" style="left:71.00%;top:min(72.53%, 100% - 44px);width:20.83%;height:14.80%;border-radius:20px" aria-label="Arrière d’un phare avec un couvercle rond et son câble, au coin avant."></button><button type="button" class="zone" data-id="front_bulb" style="left:8.17%;top:min(72.53%, 100% - 44px);width:20.83%;height:14.80%;border-radius:20px" aria-label="Arrière d’un phare avec un couvercle rond et son câble, au coin avant."></button><button type="button" class="zone" data-id="bonnet_latch" style="left:39.17%;top:min(73.87%, 100% - 44px);width:21.67%;height:13.87%;border-radius:12px" aria-label="Serrure en métal au milieu de la traverse avant."></button>
     </figure>
     <div class="side">
-      <h2 id="h-points">Trois questions, trois points.</h2>
-      <p class="lead">Voici le scénario <b id="num">12</b> en entier. Ici, le premier point se gagne avec le doigt, les deux autres de mémoire.</p>
+      <h2 id="h-points">Un scénario en entier.</h2>
+      <p class="lead">Voici le <span class="nw">scénario <b id="num">12</b></span>. La première question se joue avec le doigt, les deux autres de mémoire.</p>
       <ol class="bulbs" aria-label="Tes points"><li><b aria-hidden="true">Geste</b><span class="vh">Geste : </span><em class="vh">à jouer</em></li><li><b aria-hidden="true">Route</b><span class="vh">Sécurité routière : </span><em class="vh">à jouer</em></li><li><b aria-hidden="true">Secours</b><span class="vh">Premiers secours : </span><em class="vh">à jouer</em></li></ol>
       <div class="steps" id="steps"><div class="step"><p class="kind">Le geste</p><h3>Montrez où s’effectue le remplissage du liquide de refroidissement.</h3><p class="how">Ce circuit évacue la chaleur du moteur. Son bocal ne s’ouvre que moteur froid.</p></div><div class="step"><p class="kind">La sécurité routière</p><h3>Quel est le danger si l’on complète le niveau du liquide de refroidissement lorsque le moteur est chaud ?</h3><p class="rule">Un seul point attendu.</p><ul class="expected"><li><label><span>Risque de se brûler</span></label></li></ul><p class="why-line">Chaud, le circuit est sous pression et le liquide peut jaillir à l’ouverture.</p></div><div class="step"><p class="kind">Les premiers secours</p><h3>Comment arrêter une hémorragie ?</h3><p class="rule">Pour le point, il faut tous ceux qui sont exigés.</p><ul class="expected"><li><label><span>Appuyer fortement là où ça saigne</span></label></li><li><label><span>Avec les doigts ou la paume <small>En plus, pas exigé</small></span></label></li><li><label><span>Mettre un tissu propre sur la plaie</span></label></li></ul><p class="why-line">La pression directe sur la plaie freine la perte de sang.</p></div></div>
       <p class="say" id="say" aria-live="polite"></p>
@@ -413,51 +416,42 @@ h1 { margin: 16px 0 18px; font-size: clamp(1.6rem, 3vw, 2.4rem); }
 
 <section class="reask" aria-labelledby="h-reask">
   <div class="sign">
-    <h2 id="h-reask">Comprendre, pas réciter.</h2>
-    <p class="intro">Une question ratée revient à la fin de la séance, posée autrement, puis dans les révisions.</p>
-    <div class="pair">
+    <div class="says">
+      <h2 id="h-reask">Comprendre, pas réciter.</h2>
+      <p class="intro">Dans l’app, une question ratée revient à la fin de la séance, posée autrement, puis dans les révisions.</p>
+    </div>
+    <div class="turning" id="turning">
       <div class="first">
         <p class="who">La première fois, avec les mots officiels</p>
-        <p class="q">« Quelles sont les conditions à respecter pour contrôler ou compléter le niveau d’huile ? »</p>
+        <p class="q" id="qold">« Quelles sont les conditions à respecter pour contrôler ou compléter le niveau d’huile ? »</p>
       </div>
-      <svg class="turnsign" viewBox="0 0 100 120" aria-hidden="true"><path d="M20 112V66Q20 40 46 40H62V16L96 51L62 86V62H46Q42 62 42 68V112Z"/></svg>
       <div class="second">
-        <p class="who">Après une erreur, avec la situation</p>
-        <p class="q">« Tu veux vérifier ton huile au retour d’un trajet, garé en pente. Que <span class="nw">faut-il</span> changer avant ? »</p>
+        <p class="who"><svg class="turnsign" viewBox="0 0 100 120" aria-hidden="true"><path d="M20 112V66Q20 40 46 40H62V16L96 51L62 86V62H46Q42 62 42 68V112Z"/></svg>Après une erreur, avec la situation</p>
+        <div class="morphbox" id="morphbox"><p class="q" id="qnew">« Tu veux vérifier ton huile au retour d’un trajet, garé en pente. Que <span class="nw">faut-il</span> changer avant ? »</p></div>
+      </div>
+      <div class="answer">
+        <p class="plates"><span>Moteur froid</span><span>Terrain plat</span></p>
+        <p class="why">Chaud, une partie de l’huile est encore dans le moteur, et une pente fausse la lecture.</p>
+        <button type="button" class="textlink js-only" id="turnagain">Revoir la transformation</button>
       </div>
     </div>
-    <div class="answer">
-      <p class="plates"><span>Moteur froid</span><span>Terrain plat</span></p>
-      <p class="why">Chaud, une partie de l’huile est encore dans le moteur, et une pente fausse la lecture.</p>
-    </div>
   </div>
-</section>
-
-<section class="tour" aria-labelledby="h-tour">
-  <div class="tourhead">
-    <h2 id="h-tour">Une voiture, en entier.</h2>
-    <p>68 pièces dessinées, en huit vues, dont 54 que les questions te demandent de montrer.</p>
-    <div class="arrows js-only">
-      <button type="button" id="prev" aria-label="Vue précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <button type="button" id="next" aria-label="Vue suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-    </div>
-  </div>
-  <ul class="rail" id="rail" tabindex="0" aria-label="Les huit vues de la voiture, flèches gauche et droite pour défiler"><li><img src="img/avant-600.webp" srcset="img/avant-600.webp 600w, img/avant-1200.webp 1200w" sizes="(max-width: 700px) 84vw, 560px" width="1200" height="1500" loading="lazy" decoding="async" alt="Voiture rouge vue de face."><h3>La face avant</h3><p>Feux, balais, plaque. 8 pièces.</p></li><li><img src="img/cote-600.webp" srcset="img/cote-600.webp 600w, img/cote-1200.webp 1200w" sizes="(max-width: 700px) 84vw, 560px" width="1200" height="1500" loading="lazy" decoding="async" alt="Portière ouverte avec la plaque de pression, puis roue et trappe à carburant."><h3>Le flanc</h3><p>Pneus, carburant, sécurité enfant. 6 pièces.</p></li><li><img src="img/capot-600.webp" srcset="img/capot-600.webp 600w, img/capot-1200.webp 1200w" sizes="(max-width: 700px) 84vw, 560px" width="1200" height="1500" loading="lazy" decoding="async" alt="Compartiment moteur vu de dessus avec ses réservoirs et la batterie."><h3>Sous le capot</h3><p>Les niveaux, et où les compléter. 9 pièces.</p></li><li><img src="img/habitacle-600.webp" srcset="img/habitacle-600.webp 600w, img/habitacle-1200.webp 1200w" sizes="(max-width: 700px) 84vw, 560px" width="1200" height="1500" loading="lazy" decoding="async" alt="Intérieur avec siège, gilet, triangle, papiers et éthylotest."><h3>L’habitacle</h3><p>Ce qui doit être à bord. 8 pièces.</p></li><li><img src="img/console-600.webp" srcset="img/console-600.webp 600w, img/console-1200.webp 1200w" sizes="(max-width: 700px) 84vw, 560px" width="1200" height="1500" loading="lazy" decoding="async" alt="Boutons de détresse et de dégivrage, molettes, airbag passager."><h3>La planche centrale</h3><p>Désembuer, ventiler, prévenir. 8 pièces.</p></li><li><img src="img/voyants-600.webp" srcset="img/voyants-600.webp 600w, img/voyants-1200.webp 1200w" sizes="(max-width: 700px) 84vw, 560px" width="1200" height="1500" loading="lazy" decoding="async" alt="Les voyants du combiné, allumés."><h3>Les voyants</h3><p>Ce que le tableau de bord signale. 10 pièces.</p></li><li><img src="img/poste-600.webp" srcset="img/poste-600.webp 600w, img/poste-1200.webp 1200w" sizes="(max-width: 700px) 84vw, 560px" width="1200" height="1500" loading="lazy" decoding="async" alt="Volant, commodos, compteurs et réglage des feux."><h3>Le poste de conduite</h3><p>Les commandes autour du volant. 9 pièces.</p></li><li><img src="img/arriere-600.webp" srcset="img/arriere-600.webp 600w, img/arriere-1200.webp 1200w" sizes="(max-width: 700px) 84vw, 560px" width="1200" height="1500" loading="lazy" decoding="async" alt="Voiture rouge vue de dos, feux allumés."><h3>La face arrière</h3><p>Ce que voit celui qui te suit. 10 pièces.</p></li></ul>
 </section>
 
 <section class="hundred" aria-labelledby="h-hundred">
   <div class="dates">
-    <h2 id="h-hundred">100 scénarios. Tu peux tous les allumer.</h2>
-    <p>Chaque lampe est un numéro du compteur. Elle est pleine quand ses trois questions sont solides&nbsp;: justes deux jours différents.</p>
-    <p class="count"><strong id="sure">67</strong><span>solides la veille de l’examen</span></p>
-    <p class="detail" id="detail" aria-live="polite">Les 33 autres sont entamés.</p>
+    <h2 id="h-hundred">100 scénarios.<br> Tu peux tous les allumer.</h2>
+    <p>Une lampe par numéro. Elle s’allume quand ses trois réponses ont été justes deux jours différents.</p>
+    <p class="count"><strong id="sure">67</strong><span id="surelabel">solides la veille de l’examen</span></p>
+    <p class="detail" id="detail">Les 33 autres sont entamés.</p>
+    <p class="vh" id="summary" aria-live="polite"></p>
     <div class="slider js-only">
       <label for="days">Examen dans <b id="dayn">21</b> jours<span id="when"></span></label>
       <input type="range" id="days" min="3" max="45" value="21" step="1">
       <button type="button" class="ghost" id="replay">Revoir les jours défiler</button>
     </div>
     <p class="nojs-note">Examen dans 21 jours.</p>
-    <p class="note">Un exemple, calculé avec le calendrier de rappel de l’app&nbsp;: tu lances le compteur deux fois par jour, tu fais toutes les révisions, sans aucune faute. Avec des fautes, c’est plus long.</p>
+    <p class="note">Un exemple avec le calendrier de rappel de l’app&nbsp;: deux lancers du compteur par jour, toutes les révisions faites, aucune faute. Avec des fautes, c’est plus long.</p>
   </div>
   <div class="fieldwrap">
     <ol class="field" id="field" aria-hidden="true"><li class="s2">00</li><li class="s1">01</li><li class="s2">02</li><li class="s2">03</li><li class="s1">04</li><li class="s2">05</li><li class="s2">06</li><li class="s1">07</li><li class="s1">08</li><li class="s1">09</li><li class="s1">10</li><li class="s1">11</li><li class="s1">12</li><li class="s2">13</li><li class="s2">14</li><li class="s2">15</li><li class="s1">16</li><li class="s2">17</li><li class="s2">18</li><li class="s1">19</li><li class="s2">20</li><li class="s1">21</li><li class="s2">22</li><li class="s2">23</li><li class="s2">24</li><li class="s2">25</li><li class="s2">26</li><li class="s1">27</li><li class="s1">28</li><li class="s1">29</li><li class="s2">30</li><li class="s1">31</li><li class="s2">32</li><li class="s2">33</li><li class="s2">34</li><li class="s2">35</li><li class="s1">36</li><li class="s2">37</li><li class="s2">38</li><li class="s2">39</li><li class="s1">40</li><li class="s2">41</li><li class="s2">42</li><li class="s2">43</li><li class="s1">44</li><li class="s2">45</li><li class="s2">46</li><li class="s2">47</li><li class="s2">48</li><li class="s2">49</li><li class="s1">50</li><li class="s2">51</li><li class="s2">52</li><li class="s1">53</li><li class="s2">54</li><li class="s2">55</li><li class="s2">56</li><li class="s2">57</li><li class="s2">58</li><li class="s2">59</li><li class="s2">60</li><li class="s1">61</li><li class="s1">62</li><li class="s1">63</li><li class="s1">64</li><li class="s1">65</li><li class="s2">66</li><li class="s2">67</li><li class="s1">68</li><li class="s2">69</li><li class="s1">70</li><li class="s1">71</li><li class="s1">72</li><li class="s2">73</li><li class="s2">74</li><li class="s2">75</li><li class="s2">76</li><li class="s2">77</li><li class="s2">78</li><li class="s1">79</li><li class="s2">80</li><li class="s2">81</li><li class="s2">82</li><li class="s1">83</li><li class="s2">84</li><li class="s1">85</li><li class="s2">86</li><li class="s2">87</li><li class="s2">88</li><li class="s2">89</li><li class="s2">90</li><li class="s2">91</li><li class="s2">92</li><li class="s2">93</li><li class="s2">94</li><li class="s2">95</li><li class="s2">96</li><li class="s2">97</li><li class="s2">98</li><li class="s1">99</li></ol>
@@ -467,8 +461,8 @@ h1 { margin: 16px 0 18px; font-size: clamp(1.6rem, 3vw, 2.4rem); }
 
 <section class="shots" aria-labelledby="h-shots">
   <div class="shotshead">
-    <h2 id="h-shots">L’app, avant sa sortie.</h2>
-    <p>Un scénario sur iPhone, du compteur aux 100 lampes. Ces captures viennent de la version en cours de fabrication, avec une progression d’exemple. Elle n’est pas encore dans l’App Store.</p>
+    <h2 id="h-shots">Un scénario sur iPhone.</h2>
+    <p>Du compteur aux 100 lampes, avec une progression d’exemple. L’app dessine la voiture&nbsp;: 68 pièces en huit vues, dont 54 que les questions te demandent de montrer.</p>
   </div>
   <ol class="screens" id="screens" tabindex="0" aria-label="5 écrans de l’app, flèches gauche et droite pour défiler"><li><figure><div class="phone"><img src="img/app-1-home-360.webp" srcset="img/app-1-home-360.webp 360w, img/app-1-home-720.webp 720w" sizes="(min-width: 1100px) 240px, 300px" width="720" height="1564" loading="lazy" decoding="async" alt="Écran d’accueil : une jauge « Prêt à 65 % », le compteur arrêté sur 048501 et les boutons Lancer le compteur, Réviser 32 questions, Les 100 scénarios."></div><figcaption><h3>Tu lances le compteur.</h3><p>L’accueil montre où tu en es et les questions à revoir.</p></figcaption></figure></li><li><figure><div class="phone"><img src="img/app-2-tap-360.webp" srcset="img/app-2-tap-360.webp 360w, img/app-2-tap-720.webp 720w" sizes="(min-width: 1100px) 240px, 300px" width="720" height="1564" loading="lazy" decoding="async" alt="Scénario 01, le geste : « Montrez la commande de réglage de hauteur des feux », au-dessus du dessin du poste de conduite."></div><figcaption><h3>Tu touches la pièce.</h3><p>Tu la cherches sur le dessin. Le premier essai compte.</p></figcaption></figure></li><li><figure><div class="phone"><img src="img/app-3-tap-right-360.webp" srcset="img/app-3-tap-right-360.webp 360w, img/app-3-tap-right-720.webp 720w" sizes="(min-width: 1100px) 240px, 300px" width="720" height="1564" loading="lazy" decoding="async" alt="Réponse juste, « Oui, un point » : un panneau explique le réglage de hauteur des feux, la commande est entourée sur le dessin."></div><figcaption><h3>Tu comprends son rôle.</h3><p>L’app la nomme et t’explique pourquoi elle est là.</p></figcaption></figure></li><li><figure><div class="phone"><img src="img/app-4-recall-compare-360.webp" srcset="img/app-4-recall-compare-360.webp 360w, img/app-4-recall-compare-720.webp 720w" sizes="(min-width: 1100px) 240px, 300px" width="720" height="1564" loading="lazy" decoding="async" alt="Question de sécurité routière : la réponse écrite, le point attendu coché, la réponse officielle et le bouton Valider."></div><figcaption><h3>Tu compares ta réponse.</h3><p>Tu coches ce que tu as dit, avec la réponse officielle sous les yeux.</p></figcaption></figure></li><li><figure><div class="phone"><img src="img/app-5-hundred-360.webp" srcset="img/app-5-hundred-360.webp 360w, img/app-5-hundred-720.webp 720w" sizes="(min-width: 1100px) 240px, 300px" width="720" height="1564" loading="lazy" decoding="async" alt="Les scénarios 00 à 99 en lampes vertes plus ou moins vives, avec le choix d’une plage de numéros."></div><figcaption><h3>Tu suis les 100.</h3><p>Chaque lampe s’allume à mesure que le scénario devient solide. Touche un numéro pour le lire.</p></figcaption></figure></li></ol>
   <div class="shotsnav js-only" id="shotsnav">
@@ -479,14 +473,14 @@ h1 { margin: 16px 0 18px; font-size: clamp(1.6rem, 3vw, 2.4rem); }
 </section>
 
 <section class="facts" aria-labelledby="h-facts">
-  <h2 id="h-facts">Ce qu’il faut savoir.</h2>
+  <h2 id="h-facts">L’app, en clair.</h2>
   <dl>
     <div><dt>Le prix</dt><dd><b>Rien.</b> Pas de publicité, pas de compte, aucune mesure d’audience.</dd></div>
     <div><dt>Sans réseau</dt><dd><b>Tout est dans l’app.</b> Elle marche dans un parking souterrain.</dd></div>
     <div><dt>Ce qu’elle ne fait pas</dt><dd><b>Elle ne juge pas tes phrases.</b> Tu découvres les points attendus et tu coches ceux que tu as dits. L’app note seule le geste et les questions à choix, une couleur par exemple.</dd></div>
     <div><dt>Quel permis</dt><dd><b>La voiture seulement.</b> Ni moto, ni camion, ni bus.</dd></div>
     <div><dt>Ta voiture</dt><dd><b>Les commandes changent de place d’un modèle à l’autre.</b> Repère-les dans celle avec laquelle tu passeras l’examen.</dd></div>
-    <div><dt>Les questions</dt><dd><b>Banque de questions de la Sécurité routière, édition 2018.</b> Quand nous savons qu’une règle a changé depuis, une note le dit&nbsp;: la carte verte, par exemple, a été supprimée en 2024.</dd></div>
+    <div><dt>Les questions</dt><dd><b>Banque de questions de la Sécurité routière, édition 2018.</b> Quand nous savons qu’une règle a changé, une note le dit&nbsp;: la carte verte, par exemple, a été supprimée en 2024.</dd></div>
     <div><dt>Qui la fait</dt><dd><b>Un projet indépendant.</b> Aucun lien avec l’État ni avec la Sécurité routière.</dd></div>
     <div><dt>Où ça en est</dt><dd><b>App iPhone en cours de fabrication.</b> Elle n’est pas encore dans l’App Store. Il faudra iOS&nbsp;17 ou&nbsp;plus.</dd></div>
   </dl>
@@ -499,14 +493,13 @@ h1 { margin: 16px 0 18px; font-size: clamp(1.6rem, 3vw, 2.4rem); }
     <picture class="rear"><img src="img/arriere-600.webp" srcset="img/arriere-600.webp 600w, img/arriere-1200.webp 1200w" sizes="(max-width: 700px) 110vw, 860px" width="1200" height="1500" loading="lazy" decoding="async" alt="La voiture vue de dos, feux allumés, dans la nuit."></picture>
   </div>
   <div class="endtext">
-    <h2 id="h-end">Le jour de l’examen, il lira deux chiffres. Tu peux les avoir tous déjà vus.</h2>
-    <p>L’app n’est pas encore sortie. Le site, lui, est déjà là. Et si tu connais quelqu’un qui passe bientôt, envoie-lui cette page.</p>
-    <div class="actions">
-      <a class="primary" id="train" href="/">T’entraîner maintenant sur le site</a>
-      <button type="button" class="ghost js-only" id="share">Partager la page</button>
-      <button type="button" class="ghost js-only" id="again">Rejouer un autre scénario</button>
+    <h2 id="h-end">Le jour de l’examen, il lira deux chiffres. Aucun ne te surprendra.</h2>
+    <p class="go"><a class="primary" id="train" href="/">T’entraîner maintenant</a></p>
+    <p class="anywhere">Dans ton navigateur, sur Android aussi.</p>
+    <div class="actions js-only">
+      <button type="button" class="textlink" id="share">Partager la page</button>
+      <button type="button" class="textlink" id="again">Rejouer un autre scénario</button>
     </div>
-    <p class="anywhere">Le site marche dans n’importe quel navigateur, Android compris.</p>
     <p id="shared" aria-live="polite"></p>
     <input id="link" type="text" readonly aria-label="Adresse de la page" hidden>
   </div>
@@ -751,7 +744,67 @@ function simulate(scenarios, days, perDay) {
   };
   load(DATA.first);
 
-  /* ---------- the two sideways galleries ---------- */
+  /* ---------- the official question turns into the reworded one ---------- */
+  const turning = $('turning'), morphbox = $('morphbox');
+  let morph = [], overlay = null;
+  // Both sentences are drawn a second time, word by word, above the real text, which stays
+  // untouched for screen readers. "huile" is the word that travels from one to the other.
+  const words = (text) => {
+    const p = el('p', { className: 'q' });
+    const piece = (textContent, className = 'w') => el('span', { className, textContent });
+    text.split(' ').forEach((token, i) => {
+      if (i) p.append(' ');
+      const [before, after] = token.split('huile');
+      p.append(after === undefined ? piece(token) : el('span', { className: 'nw' }, ...(before ? [piece(before)] : []), piece('huile', 'key'), ...(after ? [piece(after)] : [])));
+    });
+    return p;
+  };
+  const rest = () => {
+    morph.forEach((a) => a.cancel()); morph = [];
+    if (overlay) overlay.remove();
+    overlay = null;
+    turning.classList.remove('turning-on');
+  };
+  const stageTurn = () => {
+    rest();
+    const from = words($('qold').textContent), to = words($('qnew').textContent);
+    overlay = el('div', { className: 'morph' }, from, to);
+    overlay.setAttribute('aria-hidden', 'true');
+    morphbox.append(overlay);
+    turning.classList.add('turning-on');
+    to.style.visibility = 'hidden';
+    return { from, to };
+  };
+  const turn = () => {
+    const { from, to } = stageTurn();
+    to.style.visibility = '';
+    const play = (node, frames, delay, duration) => morph.push(node.animate(frames, { delay, duration, fill: 'both', easing: 'cubic-bezier(.3, .7, .2, 1)' }));
+    const out = [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-.6em)' }];
+    const into = [{ opacity: 0, transform: 'translateY(.6em)' }, { opacity: 1, transform: 'none' }];
+    const a = from.querySelector('.key'), b = to.querySelector('.key');
+    const dx = b.offsetLeft - a.offsetLeft, dy = b.offsetTop - a.offsetTop;
+    const start = 1300;
+    from.querySelectorAll('.w').forEach((w, i) => play(w, out, start + i * 30, 380));
+    play(a, [{ transform: 'none' }, { transform: `translate(${dx}px, ${dy}px)` }], start + 250, 900);
+    b.style.opacity = 0;
+    play($('qold').parentNode, into, start + 200, 500);
+    play(turning.querySelector('.second .who'), into, start + 450, 500);
+    to.querySelectorAll('.w').forEach((w, i) => play(w, into, start + 750 + i * 45, 380));
+    const after = start + 750 + to.querySelectorAll('.w').length * 45 + 300;
+    turning.querySelectorAll('.plates span').forEach((n, i) => play(n, into, after + i * 220, 420));
+    play(turning.querySelector('.why'), into, after + 500, 500);
+    const end = morph.at(-1);
+    end.finished.then(() => { if (morph.includes(end)) rest(); }, () => {});
+  };
+  if (!still && morphbox.animate && 'IntersectionObserver' in window) {
+    stageTurn();
+    onceSeen(morphbox, turn, 0.9);
+    $('turnagain').addEventListener('click', turn);
+    let width = innerWidth;
+    addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; if (morph.length) rest(); } });
+  } else $('turnagain').hidden = true;
+
+  /* ---------- the app screens, sideways on narrow screens ---------- */
   const scroller = (rail, prev, next, moved = () => {}) => {
     const items = $$(':scope > li', rail);
     const max = () => rail.scrollWidth - rail.clientWidth;
@@ -774,7 +827,6 @@ function simulate(scenarios, days, perDay) {
     sync();
     return sync;
   };
-  scroller($('rail'), $('prev'), $('next'));
   const screens = $('screens');
   if (screens) {
     const sync = scroller(screens, $('sprev'), $('snext'), (i, n) => { $('scount').textContent = (i + 1) + ' sur ' + n; });
@@ -794,17 +846,23 @@ function simulate(scenarios, days, perDay) {
   /* ---------- the hundred ---------- */
   const field = $$('#field li'), days = $('days');
   let frames = [], playing = 0;
-  const paint = (frame) => field.forEach((li, i) => { if (li.className !== 's' + frame[i]) li.className = 's' + frame[i]; });
-  const tally = (frame) => {
-    const n = [0, 1, 2].map((v) => frame.filter((x) => x === v).length);
-    $('sure').textContent = n[2];
-    return n;
-  };
-  const remaining = (started, none) => (none ? started + ' entamés, ' + none + ' pas encore vus.' : started ? 'Les ' + started + ' autres sont entamés.' : 'Tous les scénarios, sans exception.');
-  const describe = () => {
-    const [none, started] = tally(frames.at(-1));
+  // Lamps, count and sentence are always written together, from the same frame.
+  const paint = (frame) => {
+    field.forEach((li, i) => { if (li.className !== 's' + frame[i]) li.className = 's' + frame[i]; });
+    const [none, started, sure] = [0, 1, 2].map((v) => frame.filter((x) => x === v).length);
+    $('sure').textContent = sure;
+    $('surelabel').textContent = (sure > 1 ? 'solides' : 'solide') + ' la veille de l’examen';
     $('detail').textContent = remaining(started, none);
   };
+  const remaining = (started, none) => {
+    const some = started + (started > 1 ? ' entamés' : ' entamé');
+    if (none) return some + ', ' + none + ' pas encore vus.';
+    if (started > 1) return 'Les ' + started + ' autres sont entamés.';
+    return started ? 'Le dernier est entamé.' : 'Tous les scénarios, sans exception.';
+  };
+  // Said once, when the lamps have settled.
+  const announce = () => { $('summary').textContent = $('sure').textContent + ' ' + $('surelabel').textContent + '. ' + $('detail').textContent; };
+  const settle = () => { paint(frames.at(-1)); announce(); };
   const compute = () => {
     const n = +days.value;
     frames = simulate(DATA.scenarios, n, 2);
@@ -814,20 +872,20 @@ function simulate(scenarios, days, perDay) {
   };
   const playDays = () => {
     cancelAnimationFrame(playing);
-    if (still) { paint(frames.at(-1)); describe(); return; }
+    if (still) return settle();
     const start = performance.now(), span = 2800;
     paint(frames[0].map(() => 0));
     const tick = (now) => {
-      const i = Math.min(frames.length - 1, Math.floor(((now - start) / span) * frames.length));
-      paint(frames[Math.max(0, i)]); tally(frames[Math.max(0, i)]);
-      if (i < frames.length - 1) playing = requestAnimationFrame(tick); else describe();
+      const i = Math.max(0, Math.min(frames.length - 1, Math.floor(((now - start) / span) * frames.length)));
+      paint(frames[i]);
+      if (i < frames.length - 1) playing = requestAnimationFrame(tick); else announce();
     };
     playing = requestAnimationFrame(tick);
   };
   compute();
-  days.addEventListener('input', () => { cancelAnimationFrame(playing); compute(); paint(frames.at(-1)); describe(); });
+  days.addEventListener('input', () => { cancelAnimationFrame(playing); compute(); settle(); });
   $('replay').addEventListener('click', playDays);
-  describe();
+  paint(frames.at(-1));
   if (!still) onceSeen($('field'), playDays);
 
   /* ---------- the end ---------- */

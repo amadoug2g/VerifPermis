@@ -36,13 +36,90 @@ const noOverflow = async (page, where) => {
   const wide = await page.evaluate(() => {
     const w = document.documentElement.clientWidth;
     if (document.documentElement.scrollWidth <= w) return [];
-    return [...document.querySelectorAll('body *')].filter((n) => !n.closest('.rail,.night,.shots') && n.getBoundingClientRect().right > w + 1).slice(0, 5).map((n) => n.tagName + '.' + n.className);
+    return [...document.querySelectorAll('body *')].filter((n) => !n.closest('.night,.shots') && n.getBoundingClientRect().right > w + 1).slice(0, 5).map((n) => n.tagName + '.' + n.className);
   });
   assert.deepEqual(wide, [], `horizontal overflow ${where}`);
 };
 const smallTargets = (page) => page.evaluate(() => [...document.querySelectorAll('button, a[href], input, summary, .expected label')]
   .filter((n) => { const r = n.getBoundingClientRect(); return r.width && !n.matches('input[type=checkbox]') && (r.width < 43.5 || r.height < 43.5); })
   .map((n) => `${n.tagName}.${n.className}#${n.id} ${n.dataset.id || ''} ${Math.round(n.getBoundingClientRect().width)}x${Math.round(n.getBoundingClientRect().height)}`));
+
+// The smallest common phone: the question itself still shows without scrolling.
+async function shortPhone() {
+  const t = await open(360, { viewport: { width: 360, height: 740 } });
+  await t.page.locator('#car:not(.off):not(.test)').waitFor({ timeout: 9000 });
+  await t.page.locator('.ask').waitFor({ state: 'visible' });
+  await headline(t.page, 740);
+  await t.context.close();
+  return '360x740 ok';
+}
+
+// The headline is the largest title, and the first question is on the first screen.
+async function headline(page, height) {
+  const sizes = await page.evaluate(() => ({ h1: parseFloat(getComputedStyle(document.querySelector('h1')).fontSize), others: [...document.querySelectorAll('h2, h3')].map((n) => parseFloat(getComputedStyle(n).fontSize)) }));
+  assert.equal(await page.textContent('h1'), 'Deux chiffres, trois points.');
+  assert.ok(sizes.others.every((v) => v < sizes.h1), `h1 ${sizes.h1}px, others up to ${Math.max(...sizes.others)}px`);
+  const q = await page.locator('.official').boundingBox();
+  assert.ok(q.y + q.height <= height, `first question ends at ${q.y + q.height} of ${height}`);
+}
+
+// Lamps, count and sentence must agree every time any of them changes.
+const watchLamps = (page) => page.evaluate(() => {
+  const count = (c) => document.querySelectorAll('#field li.' + c).length;
+  window.lamps = { seen: new Set(), wrong: [] };
+  const check = () => {
+    const sure = count('s2'), started = count('s1'), none = count('s0');
+    const some = started + (started > 1 ? ' entamés' : ' entamé');
+    const line = none ? `${some}, ${none} pas encore vus.` : started > 1 ? `Les ${started} autres sont entamés.` : started ? 'Le dernier est entamé.' : 'Tous les scénarios, sans exception.';
+    const shown = [+document.getElementById('sure').textContent, document.getElementById('detail').textContent];
+    window.lamps.seen.add(sure);
+    if (shown[0] !== sure || shown[1] !== line) window.lamps.wrong.push({ sure, started, none, shown });
+  };
+  new MutationObserver(check).observe(document.querySelector('.hundred'), { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['class'] });
+});
+
+async function lampsAgree(page) {
+  await page.reload({ waitUntil: 'load' });
+  await watchLamps(page);
+  await page.locator('#field').evaluate((n) => n.scrollIntoView({ block: 'center' }));
+  await page.waitForFunction(() => document.getElementById('summary').textContent !== '');
+  const playing = await page.evaluate(() => window.lamps.seen.size);
+  assert.ok(playing > 8, `the count climbed through ${playing} values`);
+  // drag the slider from end to end
+  const bar = await page.locator('#days').boundingBox();
+  await page.mouse.move(bar.x + bar.width / 2, bar.y + bar.height / 2);
+  await page.mouse.down();
+  for (const x of [0.02, 0.2, 0.4, 0.6, 0.8, 0.99, 0.5]) await page.mouse.move(bar.x + bar.width * x, bar.y + bar.height / 2, { steps: 6 });
+  await page.mouse.up();
+  for (const days of ['3', '12', '45', '21']) {
+    await page.locator('#days').fill(days);
+    assert.equal(await page.textContent('#summary'), `${await page.textContent('#sure')} solides la veille de l’examen. ${await page.textContent('#detail')}`);
+  }
+  assert.deepEqual(await page.evaluate(() => window.lamps.wrong), []);
+}
+
+// The official question turns into the reworded one; screen readers always have both.
+async function turning(page) {
+  const real = () => page.evaluate(() => ['qold', 'qnew'].map((id) => document.getElementById(id).textContent.trim()));
+  const settled = () => page.waitForFunction(() => !document.querySelector('.morph') && ['#qold', '#qnew', '.plates span', '.answer .why'].every((s) => { let n = document.querySelector(s); for (; n; n = n.parentElement) if (getComputedStyle(n).opacity !== '1') return false; return true; }), null, { timeout: 9000 });
+  const before = await real();
+  assert.match(before[0], /conditions à respecter/);
+  assert.match(before[1], /garé en pente/);
+  assert.equal(await page.locator('.morph').getAttribute('aria-hidden'), 'true');
+  assert.equal(await page.locator('#qnew').evaluate((n) => getComputedStyle(n).visibility), 'visible');
+  await page.locator('#morphbox').evaluate((n) => n.scrollIntoView({ block: 'center' }));
+  await page.waitForFunction(() => document.querySelector('.morph')?.getAnimations({ subtree: true }).length > 10);
+  await settled();
+  await page.click('#turnagain');
+  assert.equal(await page.locator('.morph').count(), 1);
+  assert.deepEqual(await real(), before);
+  if (shots) {
+    const width = page.viewportSize().width;
+    for (const ms of [500, 1400, 700, 700]) { await page.waitForTimeout(ms); await page.locator('.sign').screenshot({ path: `${shots}/turning-${width}-${await page.evaluate(() => Math.round(document.querySelector('.morph')?.getAnimations({ subtree: true })[0]?.currentTime || 0))}.png` }); }
+  }
+  await page.click('#turnagain');
+  await settled();
+}
 
 // The app screenshots: all there, honest text, true proportions, and reachable without a mouse.
 async function appScreens(page, width) {
@@ -80,11 +157,15 @@ async function appScreens(page, width) {
     const [w, h] = await img.evaluate((n) => [n.clientWidth, n.clientHeight]);
     assert.ok(Math.abs(w / h - 1320 / 2868) < 0.01, `proportions ${w}x${h}`);
   }
-  // nothing may pretend the app can be had today
-  const text = await page.evaluate(() => document.body.innerText);
-  assert.match(text, /pas encore dans l’App\s+Store/);
-  assert.match(text, /Bientôt sur iPhone/);
-  assert.doesNotMatch(text, /Télécharg|Disponible|Installe/i);
+  // nothing may pretend the app can be had today, and it is said twice only: at the top and in the facts
+  const text = await page.evaluate(() => document.body.textContent);
+  const times = (re) => (text.match(re) || []).length;
+  assert.equal(times(/Bientôt sur iPhone/g), 1);
+  assert.equal(times(/pas encore dans l’App\s+Store/g), 1);
+  assert.equal(times(/en cours de fabrication/g), 1);
+  assert.doesNotMatch(text, /pas encore sortie|avant sa sortie|arrive bientôt/);
+  assert.match(await page.textContent('.shotshead'), /68 pièces en huit vues, dont 54/);
+  assert.doesNotMatch(await page.evaluate(() => document.body.innerText), /Télécharg|Disponible|Installe|—|!/);
   assert.equal(await page.locator('a[href*="apple.com"]').count(), 0);
   await noOverflow(page, `${width} screens`);
 }
@@ -94,12 +175,16 @@ async function journey(width) {
   const { page } = t;
   await noOverflow(page, width);
   const first = t.bytes();
-  assert.ok(!(await page.evaluate(() => performance.getEntriesByType('resource').some((e) => e.name.includes('/img/app-')))), 'screenshots wait to be scrolled to');
   assert.ok(first < 600_000, `first load ${first}`);
   // the car starts by itself
   await page.locator('#car:not(.off):not(.test)').waitFor({ timeout: 9000 });
   await page.locator('.ask').waitFor({ state: 'visible' });
   const fold = await page.locator('#hint').boundingBox();
+  await headline(page, width < 700 ? 844 : 900);
+  if (width === 1440) {
+    const tall = await page.evaluate(() => document.documentElement.scrollHeight);
+    assert.ok(tall < 5400, `page is ${tall}px tall`);
+  }
   if (shots) { await page.waitForTimeout(700); await page.screenshot({ path: `${shots}/fold-${width}.png` }); }
   await page.click('.lamp[data-id=light_brake]');
   assert.match(await page.textContent('#hint'), /frein/);
@@ -138,10 +223,10 @@ async function journey(width) {
   }
   assert.equal(new Set(seen).size, seen.length, seen.join());
   await noOverflow(page, `${width} other scenarios`);
-  // gallery
-  await page.locator('#rail').scrollIntoViewIfNeeded();
-  await page.click('#next');
-  await page.waitForFunction(() => document.getElementById('rail').scrollLeft > 100);
+  // one main button at the end
+  assert.equal(await page.textContent('.end .primary'), 'T’entraîner maintenant');
+  assert.equal(await page.locator('.end .primary, .end .ghost').count(), 1);
+  assert.equal(await page.getAttribute('#train', 'href'), '/');
   // slider
   await page.locator('#days').fill('3');
   assert.ok(+(await page.textContent('#sure')) < 30);
@@ -149,6 +234,8 @@ async function journey(width) {
   assert.equal(await page.textContent('#sure'), '100');
   await page.locator('#days').fill('21');
   await noOverflow(page, `${width} end`);
+  await lampsAgree(page);
+  await turning(page);
   assert.deepEqual(t.errors, [], `console ${width}`);
   assert.deepEqual(t.outside, [], 'outside requests');
   if (shots) {
@@ -157,7 +244,7 @@ async function journey(width) {
     await page.waitForTimeout(3300);
     await page.evaluate(() => scrollTo(0, 0));
     await page.screenshot({ path: `${shots}/full-${width}.png`, fullPage: true });
-    for (const s of ['hero', 'points', 'reask', 'tour', 'hundred', 'shots', 'facts', 'end']) await page.locator('.' + s).screenshot({ path: `${shots}/${s}-${width}.png` });
+    for (const s of ['hero', 'points', 'reask', 'hundred', 'shots', 'facts', 'end']) await page.locator('.' + s).screenshot({ path: `${shots}/${s}-${width}.png` });
     await page.locator('footer').screenshot({ path: `${shots}/footer-${width}.png` });
   }
   await t.context.close();
@@ -192,8 +279,10 @@ async function keyboard() {
   }
   await page.keyboard.press('Enter');
   assert.match(await page.textContent('.score'), /sur 3/);
-  await tabTo('#rail'); await page.keyboard.press('ArrowRight');
-  await page.waitForFunction(() => document.getElementById('rail').scrollLeft > 100);
+  // reduced motion: the two questions are both there, nothing turns
+  assert.equal(await page.locator('.morph').count(), 0);
+  assert.equal(await page.locator('#turnagain').isVisible(), false);
+  for (const s of ['#qold', '#qnew']) assert.equal(await page.locator(s).evaluate((n) => getComputedStyle(n).opacity), '1');
   await tabTo('#share'); await page.keyboard.press('Enter');
   await page.waitForFunction(() => document.getElementById('shared').textContent !== '');
   assert.deepEqual(t.errors, []);
@@ -207,6 +296,9 @@ async function noScript() {
   for (const s of ['.official', '.odo', '.lamps', '.field', '.step >> nth=2', '.facts', '.screens img >> nth=0']) assert.ok(await page.locator(s).isVisible(), s + ' without scripts');
   assert.equal(await page.textContent('#sure'), await page.locator('.field li.s2').count().then(String));
   assert.equal(await page.locator('#key').isVisible(), false);
+  for (const s of ['#qold', '#qnew', '.plates', '.answer .why', '#train']) assert.ok(await page.locator(s).isVisible(), s + ' without scripts');
+  assert.equal(await page.locator('.morph').count(), 0);
+  assert.equal(await page.locator('#turnagain').isVisible(), false);
   await noOverflow(page, 'no script');
   if (shots) await page.screenshot({ path: `${shots}/noscript-390.png` });
   await t.context.close();
@@ -215,7 +307,7 @@ async function noScript() {
 
 if (shots) await mkdir(shots, { recursive: true });
 try {
-  const results = await Promise.all([journey(360), journey(390), journey(768), journey(1440), keyboard(), noScript()]);
+  const results = await Promise.all([journey(360), journey(390), journey(768), journey(1440), shortPhone(), keyboard(), noScript()]);
   console.log(results.join('\n'));
   assert.ok((await stat(root + '/og.jpg')).size > 10_000);
 } finally {

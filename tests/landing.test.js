@@ -7,9 +7,9 @@ import { existsSync, readFileSync, statSync } from 'fs'
 import { resolve, dirname, sep } from 'path'
 import { fileURLToPath } from 'url'
 import { describe, it, expect } from 'vitest'
+import { BASE_URL } from '../landing/base.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../public/trois-points')
-const URL_ = 'https://verif-permis.amadou-g.workers.dev/trois-points/'
 const page = resolve(root, 'index.html')
 const html = existsSync(page) ? readFileSync(page, 'utf-8') : ''
 // Attributes are read from the markup only: inline scripts build their own strings.
@@ -44,14 +44,25 @@ describe('published landing page', () => {
   })
 
   it('has an absolute share image, share address and canonical address', () => {
-    expect(markup).toContain(`<meta property="og:image" content="${URL_}og.jpg">`)
-    expect(markup).toContain(`<meta property="og:url" content="${URL_}">`)
-    expect(markup).toContain(`<link rel="canonical" href="${URL_}">`)
+    expect(markup).toContain(`<meta property="og:image" content="${BASE_URL}og.jpg">`)
+    expect(markup).toContain(`<meta property="og:url" content="${BASE_URL}">`)
+    expect(markup).toContain(`<link rel="canonical" href="${BASE_URL}">`)
     expect(isFile(resolve(root, 'og.jpg'))).toBe(true)
   })
 
+  it('opens on the headline', () => {
+    expect(markup).toContain('<h1 id="h1">Deux chiffres, trois points.</h1>')
+  })
+
+  it('says twice only that the app is not out', () => {
+    const text = markup.replace(/<meta[^>]*>|<style>[\s\S]*?<\/style>/g, '')
+    expect(text.match(/Bientôt sur iPhone/g)).toHaveLength(1)
+    expect(text.match(/pas encore dans l’App(\s|&nbsp;)+Store/g)).toHaveLength(1)
+    expect(text).not.toMatch(/pas encore sortie|avant sa sortie/)
+  })
+
   it('links to the trainer', () => {
-    expect(markup).toMatch(/<a [^>]*href="\/"[^>]*>T’entraîner maintenant sur le site<\/a>/)
+    expect(markup).toMatch(/<a [^>]*href="\/"[^>]*>T’entraîner maintenant<\/a>/)
   })
 
   it('claims no App Store download', () => {
