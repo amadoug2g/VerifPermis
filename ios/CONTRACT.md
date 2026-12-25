@@ -1,6 +1,6 @@
-# Trois points : contrat du projet
+# 100 Vérifs : contrat du projet
 
-Nom de travail. App iPhone gratuite, hors ligne, sans compte, sans pub, sans mesure d'audience.
+Nom final : « 100 Vérifs » (le projet Xcode garde le nom interne `TroisPoints`). App iPhone gratuite, hors ligne, sans compte, sans pub, sans mesure d'audience.
 
 **Pour qui, pour quoi :** pour l'élève qui passe bientôt le permis B et veut gagner les 3 points des vérifications en comprenant, pas en récitant.
 
@@ -82,7 +82,7 @@ Quand deux pièces symétriques existent (feux), la zone couvre celle de gauche 
 ## App
 
 - Dossier `ios/`, SwiftUI, Swift 6, iPhone, portrait, iOS 17 minimum, aucune dépendance. Verre d'iOS 26 seulement si disponible.
-- Projet Xcode à dossiers synchronisés (`objectVersion = 77`), comme Fortress. Équipe `Q6J6G98354`, identifiant `com.playgroundagc.TroisPoints`.
+- Projet Xcode à dossiers synchronisés (`objectVersion = 77`), comme Fortress. Équipe `Q6J6G98354`, identifiant `com.playgroundagc.CentVerifs`.
 - `ios/Core` : paquet Swift sans interface (contenu, rappel espacé, épreuve, progression), couvert par des tests.
 - Progression dans un fichier JSON local versionné. Un fichier illisible est mis de côté, jamais écrasé.
 - Accessibilité : VoiceOver complet, Dynamic Type jusqu'à AX3, contraste, Reduce Motion.

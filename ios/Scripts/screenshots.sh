@@ -3,7 +3,7 @@
 # With "zones", also a gesture on every drawing.
 set -eu
 UDID="$1"; APP="$2"; OUT="$3"; ZONES="${4:-}"
-ID=com.playgroundagc.TroisPoints
+ID=com.playgroundagc.CentVerifs
 mkdir -p "$OUT"
 xcrun simctl install "$UDID" "$APP"
 xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 >/dev/null 2>&1 || true

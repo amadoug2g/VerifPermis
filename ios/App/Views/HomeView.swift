@@ -41,7 +41,7 @@ struct HomeView: View {
     private var header: some View {
         HStack(alignment: .center) {
             VStack(alignment: .leading, spacing: 2) {
-                Text("Trois points").font(.headline)
+                Text("100\u{00A0}Vérifs").font(.headline)
                 if let days = model.daysToExam {
                     Text(days == 0 ? "Examen aujourd’hui" : days == 1 ? "Examen demain" : "Examen dans \(days) jours")
                         .font(.subheadline)
