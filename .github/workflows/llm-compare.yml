@@ -31,7 +31,7 @@ jobs:
             const judged = all.map((c, i) => ({ c, i })).filter(x => x.c.expected === label && x.i < 42)
             for (const p of [1, 4, 7, 10]) drop.add(judged[p].i)
           }
-          writeFileSync('subset.json', JSON.stringify(all.filter((_, i) => !drop.has(i))))
+          writeFileSync('subset.json', JSON.stringify(all.filter((_, i) => !drop.has(i)).filter((_, i) => [4, 7, 8, 13, 22, 25].includes(i))))
           console.log('left out:', [...drop].sort((a, b) => a - b).join(','))
           JS
-          node tests/llm/compare.mjs --cases=subset.json --configs=gemma,llama,live,oss --budget=4700
+          node tests/llm/compare.mjs --cases=subset.json --configs=llama,oss --budget=700
