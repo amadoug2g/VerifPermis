@@ -7,11 +7,11 @@ import { PARAM, unpack, importInto } from './handover.js'
 export const OLD_ADDRESS = 'https://verif-permis.amadou-g.workers.dev/'
 
 function message({ status, lost, skipped }) {
-  if (status === 'invalid') return 'Ta progression de l’ancienne adresse n’a pas pu être lue. Elle y est toujours enregistrée.'
+  if (status === 'invalid') return 'Impossible de lire ta progression de l’ancienne adresse. Elle y est toujours.'
   if (status === 'failed') return 'Ta progression n’a pas pu être enregistrée ici (stockage plein ou bloqué). Elle reste à l’ancienne adresse.'
   if (status !== 'imported') return ''
   if (skipped.length || lost.answers || lost.attempts || lost.history) {
-    return 'Ta progression a été reprise, mais pas en entier. Les données complètes restent enregistrées à l’ancienne adresse.'
+    return 'Ta progression n’a été reprise qu’en partie. Tout reste enregistré à l’ancienne adresse.'
   }
   return 'Ta progression de l’ancienne adresse a été reprise.'
 }

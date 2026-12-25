@@ -13,19 +13,19 @@
 
 const MOCK_POOL = {
   correct: [
-    "Bonne réponse ! Vous avez bien identifié les éléments essentiels. Continuez à pratiquer pour ancrer ces automatismes.",
-    "Réponse complète et précise. Votre connaissance du véhicule est solide sur ce point.",
-    "Excellent — vous maîtrisez ce point de vérification. N'oubliez pas de l'appliquer systématiquement.",
+    "Oui, c'est ça.",
+    "Tu as l'essentiel.",
+    "C'est bon pour le point.",
   ],
   partial: [
-    "Vous êtes sur la bonne voie, mais la réponse officielle comporte quelques détails supplémentaires. Relisez l'explication.",
-    "Bonne direction. Il manque quelques éléments précis pour une réponse complète à l'examen.",
-    "Le principal y est, mais l'examinateur attend plus de précision sur la procédure exacte.",
+    "Il manque un détail de la réponse officielle.",
+    "Tu y es presque, sois plus précis.",
+    "L'idée est là, mais il faut dire comment on fait.",
   ],
   incorrect: [
-    "La réponse s'écarte de ce qui est attendu. Le point essentiel est détaillé dans l'explication ci-dessous.",
-    "À retravailler. Relisez l'explication pédagogique pour mémoriser la bonne procédure.",
-    "Cette réponse ne correspond pas à la procédure officielle — consultez l'explication pour comprendre pourquoi.",
+    "Ce n'est pas ça. Regarde la réponse officielle.",
+    "À revoir. Ouvre l'explication.",
+    "Ce n'est pas la bonne procédure. L'explication te dit pourquoi.",
   ],
 }
 
@@ -94,11 +94,11 @@ export class LLMService {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ question, officialAnswer, userAnswer, context, requiredCount }),
     }).catch(() => {
-      throw new Error('Pas de connexion. Compare toi-même avec la réponse officielle.')
+      throw new Error('Pas de réseau. Compare avec la réponse officielle.')
     })
     if (!res.ok) {
       const err = await res.json().catch(() => ({}))
-      const error = new Error(err?.error || 'La correction par l’IA est indisponible. Compare toi-même avec la réponse officielle.')
+      const error = new Error(err?.error || 'L’IA ne répond pas. Compare avec la réponse officielle.')
       error.code = err?.code
       throw error
     }

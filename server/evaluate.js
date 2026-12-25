@@ -30,12 +30,12 @@ export const MESSAGES = {
   method: 'Méthode non autorisée.',
   invalid: 'Demande non valide.',
   too_long: `Ta réponse est trop longue (${MAX_ANSWER} caractères maximum).`,
-  unknown_question: 'Question inconnue. Recharge la page pour avoir la dernière version.',
-  rate_minute: 'Tu vas un peu vite pour la correction par l’IA. Attends une minute, ou compare toi-même avec la réponse officielle.',
-  rate_day: 'Tu as atteint ta limite de corrections par l’IA pour aujourd’hui. Compare toi-même avec la réponse officielle, l’IA revient demain.',
-  daily_quota: 'La correction par l’IA a atteint sa limite gratuite pour aujourd’hui. Compare toi-même avec la réponse officielle, elle revient demain.',
-  busy: 'La correction par l’IA est indisponible pour le moment. Compare toi-même avec la réponse officielle.',
-  bad_response: 'L’IA n’a pas rendu de correction lisible. Compare toi-même avec la réponse officielle.',
+  unknown_question: 'Je ne connais pas cette question. Recharge la page.',
+  rate_minute: 'Tu vas un peu vite. Attends une minute, ou compare avec la réponse officielle.',
+  rate_day: 'Plus de corrections par l’IA pour toi aujourd’hui. Compare avec la réponse officielle, elle revient demain.',
+  daily_quota: 'L’IA a fini son quota gratuit du jour. Compare avec la réponse officielle, elle revient demain.',
+  busy: 'L’IA ne répond pas pour le moment. Compare avec la réponse officielle.',
+  bad_response: 'La correction de l’IA est illisible. Compare avec la réponse officielle.',
 }
 
 export function buildMessages({ question, officialAnswer, userAnswer, context = '', requiredCount = null }) {
@@ -79,7 +79,7 @@ ou
 Règles :
 - score 1 si le fond est juste (même si formulation imparfaite)
 - label "Partiel" si réponse incomplète mais pas fausse
-- comment : 1-2 phrases en français, pédagogiques et bienveillants
+- comment : une seule phrase courte en français, bienveillante, qui tutoie le candidat (« tu »), sans répéter ni résumer sa réponse
 - RÈGLE ABSOLUE : si label = "Correct", le comment ne doit pas contenir "mais", "cependant" ni suggestion de compléter`,
     },
   ]

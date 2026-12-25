@@ -55,7 +55,7 @@ export class ReviewCard {
           <details class="q-explain">
             <summary>
               <span class="explain-icon">💡</span>
-              <span>Comprendre pourquoi</span>
+              <span>Pourquoi ?</span>
             </summary>
             <div class="explain-body">${explain}</div>
           </details>` : ''}

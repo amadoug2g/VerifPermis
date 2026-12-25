@@ -149,7 +149,7 @@ function checkWIP() {
   const banner = document.getElementById('wip-banner')
   const label  = document.getElementById('wip-label')
   if (!banner || !label) return
-  label.textContent = `Scénario ${wip.scenarioId} — ${answered}/3 répondu${answered > 1 ? 's' : ''}`
+  label.textContent = `Scénario ${wip.scenarioId}, ${answered}/3 répondu${answered > 1 ? 's' : ''}`
   banner.classList.remove('hidden')
 
   document.getElementById('wip-resume')?.addEventListener('click', () => {

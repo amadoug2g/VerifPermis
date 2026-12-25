@@ -76,7 +76,7 @@ export class HistoryPanel {
 
     const trendDots = a.recentTrend.map(t => {
       const h = Math.round((t.total / 3) * 32)
-      return `<div class="hp-trend-bar" style="height:${Math.max(h, 4)}px;background:${scoreColor(t.total / 3)}" title="${t.total}/3 — ${formatDate(t.ts)}"></div>`
+      return `<div class="hp-trend-bar" style="height:${Math.max(h, 4)}px;background:${scoreColor(t.total / 3)}" title="${t.total}/3, ${formatDate(t.ts)}"></div>`
     }).join('')
 
     return `

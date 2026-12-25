@@ -53,10 +53,10 @@ export class ScoreBoard {
 
     const emoji   = total === 3 ? '🎉' : total >= 2 ? '👍' : '💪'
     const message = total === 3
-      ? 'Parfait, scénario maîtrisé !'
+      ? '3 sur 3.'
       : total === 2
-        ? 'Presque — revois les erreurs.'
-        : 'À retravailler. Continue !'
+        ? 'Presque. Regarde ce qui a coincé.'
+        : 'Celui-là, il faut le refaire.'
 
     const existing = this.container.querySelector('.sb-final')
     if (existing) existing.remove()
@@ -79,7 +79,7 @@ export class ScoreBoard {
       ${videoUrl ? `
       <button class="qbtn qbtn-video" id="btn-video">
         <span class="btn-icon">▶</span>
-        <span class="btn-label">Voir la vidéo explicative</span>
+        <span class="btn-label">Voir la vidéo</span>
       </button>` : ''}
       <div class="sb-actions">
         <button class="qbtn qbtn-next" id="btn-next-scenario">

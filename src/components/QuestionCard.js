@@ -72,10 +72,10 @@ export class QuestionCard {
         <div class="q-feedback hidden"></div>
 
         <div class="q-self-eval hidden">
-          <p class="self-eval-prompt">Tu t'évalues toi-même :</p>
+          <p class="self-eval-prompt">À toi de juger :</p>
           <div class="self-eval-btns">
-            <button class="qbtn qbtn-yes">✓ Correct — 1 pt</button>
-            <button class="qbtn qbtn-no">✗ Pas correct — 0 pt</button>
+            <button class="qbtn qbtn-yes">✓ Correct : 1 pt</button>
+            <button class="qbtn qbtn-no">✗ Pas correct : 0 pt</button>
           </div>
         </div>
 
@@ -83,7 +83,7 @@ export class QuestionCard {
           <details class="q-explain">
             <summary>
               <span class="explain-icon">💡</span>
-              <span>Comprendre pourquoi</span>
+              <span>Pourquoi ?</span>
             </summary>
             <div class="explain-body">${this.explain}</div>
           </details>` : ''}

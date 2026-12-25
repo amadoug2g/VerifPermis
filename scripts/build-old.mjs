@@ -25,7 +25,7 @@ const page = `<!DOCTYPE html>
 <h1>Le site a changé d’adresse</h1>
 <p><a id="go" href="${TARGET}entrainement/">Continuer vers la nouvelle adresse</a></p>
 <div id="notice" hidden>
-<p>Une partie de ta progression ne peut pas être transférée. Tu peux en garder une copie avant de continuer. Rien n’est effacé ici.</p>
+<p>Tout ne peut pas être transféré. Garde une copie avant de continuer. Rien n’est effacé ici.</p>
 <p><button id="save" type="button">Télécharger ma progression</button></p>
 </div>
 <script>

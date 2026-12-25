@@ -42,7 +42,7 @@ export class Odometer {
   _render() {
     this.container.innerHTML = `
       <div class="odo-card">
-        <p class="odo-label">Compteur kilométrique du véhicule d'examen</p>
+        <p class="odo-label">Le compteur de la voiture d'examen</p>
         <div class="odo-display">
           <span class="odo-digit" id="od0">5</span>
           <span class="odo-digit" id="od1">4</span>
@@ -61,7 +61,7 @@ export class Odometer {
           <span class="btn-icon">⟳</span>
           <span class="btn-label">Simuler le compteur</span>
         </button>
-        <p class="odo-hint">L'examinateur utilise les 2 derniers chiffres du compteur pour choisir le scénario.</p>
+        <p class="odo-hint">L'examinateur prend les 2 derniers chiffres pour choisir ton scénario.</p>
       </div>
     `
     this.container.querySelector('#btn-roll').addEventListener('click', () => this.roll())
