@@ -101,7 +101,7 @@
     "id": "headlamp_level",
     "scene": "poste",
     "name": "la commande de réglage de hauteur des feux",
-    "role": "On baisse les feux avec quand la voiture est chargée.",
+    "role": "Elle baisse les feux quand la voiture est chargée.",
     "look": "Molette verticale numérotée sur le bas de la planche, à gauche du volant.",
     "frame": [
       0.0317,
@@ -415,7 +415,7 @@
     "id": "battery",
     "scene": "capot",
     "name": "la batterie",
-    "role": "Elle fait tourner le démarreur et tout l’électrique.",
+    "role": "Elle alimente le démarreur et tout ce qui est électrique.",
     "look": "Bloc rectangulaire avec deux bornes, à droite.",
     "frame": [
       0.6433,
@@ -777,7 +777,7 @@
     "id": "rear_fog",
     "scene": "arriere",
     "name": "le feu de brouillard arrière",
-    "role": "On te voit avec dans un brouillard épais ou sous la neige.",
+    "role": "Grâce à lui, on te voit dans un brouillard épais ou sous la neige.",
     "look": "Lampe rouge à gauche dans le bas du pare-chocs.",
     "frame": [
       0.09,

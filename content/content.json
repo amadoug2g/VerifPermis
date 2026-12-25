@@ -99,7 +99,7 @@
       "ask": "Montrez où s’effectue le contrôle du niveau du liquide de frein.",
       "reask": "Ton circuit de freinage manque peut-être de liquide. Où est-ce que tu vérifies, sous le capot ?",
       "answer": "Ouvrir le capot et montrer que le niveau est entre le mini et le maxi.",
-      "why": "Le bocal a un repère mini et un repère maxi.",
+      "why": "Le niveau doit être entre le mini et le maxi.",
       "scene": "capot",
       "targets": [
         "brake_fluid"
@@ -242,7 +242,7 @@
       "ask": "Montrez la commande de réglage du volant.",
       "reask": "Quelqu’un de plus grand a pris la voiture et le volant te gêne. Quelle commande il te faut ?",
       "answer": "Montrer l’emplacement de la commande, sans changer le réglage.",
-      "why": "Bien réglé, tu contrôles la voiture sans te fatiguer. Toujours à l’arrêt.",
+      "why": "Bien réglé, il te laisse contrôler la voiture sans te fatiguer. Règle-le toujours à l’arrêt.",
       "scene": "poste",
       "targets": [
         "wheel_adjust"
@@ -255,7 +255,7 @@
       "ask": "Contrôlez l’état, la propreté et le fonctionnement des feux de route.",
       "reask": "Tu vas rouler de nuit sur une route sans éclairage. Pour voir loin, tu contrôles quels feux ?",
       "answer": "Vérification des feux, propres, en bon état et qui fonctionnent (toute anomalie doit être signalée).",
-      "why": "Sales ou grillés, tu perds de précieux mètres de visibilité.",
+      "why": "S’ils sont sales ou grillés, tu vois beaucoup moins loin.",
       "scene": "avant",
       "targets": [
         "headlamp"
@@ -639,7 +639,7 @@
       "ask": "Montrez la commande de recyclage de l’air.",
       "reask": "Tu entres dans un tunnel qui pue l’échappement. Tu appuies sur quoi pour couper l’air de dehors ?",
       "answer": "Montrer la commande de recyclage de l’air.",
-      "why": "L’air tourne en rond dans la voiture. Pense à le couper ensuite.",
+      "why": "L’air tourne en rond dans la voiture. Pense à couper le recyclage ensuite.",
       "scene": "console",
       "targets": [
         "recirc"
@@ -733,7 +733,7 @@
       "kind": "tap",
       "theme": "interieur",
       "ask": "Si le véhicule en est équipé, montrez la commande du limiteur de vitesse.",
-      "reask": "Zone à vitesse réduite, tu veux t’empêcher de dépasser. Tu utilises quelle commande ?",
+      "reask": "Zone à vitesse réduite, tu ne veux pas rouler trop vite sans t’en rendre compte. Tu utilises quelle commande ?",
       "answer": "Montrer la commande du limiteur de vitesse.",
       "why": "Ta vitesse est plafonnée, mais c’est toujours toi qui accélères.",
       "scene": "poste",
@@ -1026,7 +1026,7 @@
       "ask": "Quel est le danger si l’on complète le niveau du liquide de refroidissement lorsque le moteur est chaud ?",
       "reask": "Tu rentres d’un long trajet et tu veux ouvrir le bocal de refroidissement tout de suite. Pourquoi attendre ?",
       "answer": "Un risque de brûlure.",
-      "why": "Chaud, c’est sous pression. Ça peut jaillir quand tu ouvres.",
+      "why": "Quand il est chaud, le liquide est sous pression. Il peut jaillir à l’ouverture.",
       "points": [
         {
           "text": "Risque de se brûler",
@@ -1071,7 +1071,7 @@
       "ask": "Quelles sont les conditions à respecter pour contrôler ou compléter le niveau d’huile ?",
       "reask": "Tu viens de rouler, tu es garé en pente et tu veux vérifier ton huile. Il te faut quoi d’abord ?",
       "answer": "Moteur froid et sur un terrain plat.",
-      "why": "Moteur chaud, toute l’huile n’est pas redescendue. Et en pente, la jauge ment.",
+      "why": "Quand le moteur est chaud, toute l’huile n’est pas redescendue. Et en pente, la jauge ment.",
       "points": [
         {
           "text": "Moteur froid",
@@ -1297,7 +1297,7 @@
       "ask": "Quelles sont les conséquences d’un mauvais réglage des feux de croisement ?",
       "reask": "Tes feux de croisement sont mal réglés. Quels problèmes pour toi et pour ceux d’en face ?",
       "answer": "Une mauvaise vision vers l’avant et un risque d’éblouissement des autres usagers.",
-      "why": "Trop bas, tu ne vois pas assez loin. Trop haut, tu aveugles les autres.",
+      "why": "S’ils sont trop bas, tu ne vois pas assez loin. S’ils sont trop hauts, tu aveugles les autres.",
       "points": [
         {
           "text": "Tu vois mal devant toi",
@@ -1663,7 +1663,7 @@
       "ask": "Quel est le risque de maintenir les feux de route lors d’un croisement avec d’autres usagers ?",
       "reask": "Une voiture arrive en face et tu restes en pleins phares. Tu lui fais quoi ?",
       "answer": "Un risque d’éblouissement des autres usagers.",
-      "why": "Ébloui, il peut dévier, peut-être vers toi.",
+      "why": "S’il est ébloui, il peut dévier, peut-être vers toi.",
       "points": [
         {
           "text": "Éblouir les autres usagers",
@@ -1994,7 +1994,7 @@
       "ask": "Qu’est-ce qu’une perte de connaissance ?",
       "reask": "Une personne a perdu connaissance, sans arrêt cardiaque. Décris son état.",
       "answer": "C’est lorsque la victime ne répond pas et ne réagit pas mais respire.",
-      "why": "Elle respire. C’est ça qui change tout avec l’arrêt cardiaque.",
+      "why": "Elle respire. C’est la différence avec un arrêt cardiaque.",
       "points": [
         {
           "text": "Elle ne répond pas",

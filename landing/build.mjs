@@ -100,7 +100,7 @@ const playable = content.scenarios.filter((s) => {
 }).map((s) => s.number);
 const FIRST = '12';
 if (!playable.includes(FIRST)) throw new Error('scenario ' + FIRST + ' is not playable any more');
-const rule = (x) => (x.need ? `Il en faut ${['zéro', 'un', 'deux', 'trois', 'quatre'][x.need]} pour le point.` : x.points.length === 1 ? 'Un seul point attendu.' : x.points.every((p) => p.required) ? 'Il faut tout dire pour le point.' : 'Pour le point, il faut tous les obligatoires.');
+const rule = (x) => (x.need ? `Il en faut ${['zéro', 'un', 'deux', 'trois', 'quatre'][x.need]} pour le point.` : x.points.length === 1 ? 'Un seul point attendu.' : x.points.every((p) => p.required) ? 'Il faut tout dire pour le point.' : 'Pour le point, il faut dire tout ce qui est obligatoire.');
 const bank = {};
 for (const n of playable) for (const id of scenario(n)) {
   const x = q(id);

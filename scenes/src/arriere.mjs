@@ -22,7 +22,7 @@ export const parts = [
     'Deux petites lampes blanches dans une moulure sombre.', [440, 892, 320, 140], 0.4),
   part('plate_rear', 'la plaque d’immatriculation arrière', 'Elle identifie la voiture et doit rester lisible.',
     'Rectangle blanc avec des lettres et des chiffres.', [420, 1034, 360, 142], 0.2),
-  part('rear_fog', 'le feu de brouillard arrière', 'On te voit avec dans un brouillard épais ou sous la neige.',
+  part('rear_fog', 'le feu de brouillard arrière', 'Grâce à lui, on te voit dans un brouillard épais ou sous la neige.',
     'Lampe rouge à gauche dans le bas du pare-chocs.', [108, 1008, 162, 146], 0.4),
   part('reversing_light', 'le feu de recul', 'Il s’allume en marche arrière et éclaire derrière.',
     'Lampe blanche à droite dans le bas du pare-chocs.', [930, 1008, 162, 146], 0.4),

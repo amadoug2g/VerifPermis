@@ -19,7 +19,7 @@ export const parts = [
     'Grand coussin au centre du volant.', [458, 884, 284, 236], 0.5),
   part('limiter', 'le limiteur de vitesse', 'Il t’empêche de dépasser la vitesse choisie.',
     'Groupe de boutons sur la branche droite du volant.', [750, 912, 166, 188], 0.3),
-  part('headlamp_level', 'la commande de réglage de hauteur des feux', 'On baisse les feux avec quand la voiture est chargée.',
+  part('headlamp_level', 'la commande de réglage de hauteur des feux', 'Elle baisse les feux quand la voiture est chargée.',
     'Molette verticale numérotée sur le bas de la planche, à gauche du volant.', [38, 1122, 180, 215], 0.2),
   part('wheel_adjust', 'la commande de réglage du volant', 'Elle débloque le volant pour régler sa hauteur et sa profondeur.',
     'Levier sous la colonne de direction, au-dessous du volant.', [465, 1340, 270, 142], 0.35),

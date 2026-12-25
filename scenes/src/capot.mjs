@@ -11,7 +11,7 @@ export const parts = [
     'Vase translucide avec un liquide rose et un bouchon noir, au fond à gauche.', [112, 262, 276, 298], 0.3),
   part('brake_fluid', 'le bocal de liquide de frein', 'On y voit le niveau du liquide de frein.',
     'Petit réservoir clair à bouchon jaune, au fond à droite.', [800, 252, 264, 270], 0.3),
-  part('battery', 'la batterie', 'Elle fait tourner le démarreur et tout l’électrique.',
+  part('battery', 'la batterie', 'Elle alimente le démarreur et tout ce qui est électrique.',
     'Bloc rectangulaire avec deux bornes, à droite.', [772, 560, 318, 318], 0.2),
   part('oil_fill', "le bouchon de remplissage d'huile", "C'est par là qu'on ajoute de l'huile.",
     'Bouchon rond marqué d’un symbole, sur le dessus du moteur.', [486, 470, 228, 214], 1),
