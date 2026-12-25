@@ -69,7 +69,7 @@ await mkdir(here('dist/img'), { recursive: true });
 await cp(here('fonts'), here('dist/fonts'), { recursive: true });
 const browser = await chromium.launch();
 const page = await browser.newPage();
-const dataUrl = async (path) => 'data:image/png;base64,' + (await readFile(path)).toString('base64');
+const dataUrl = async (path) => `data:image/${path.endsWith('.webp') ? 'webp' : 'png'};base64,` + (await readFile(path)).toString('base64');
 async function convert(source, name, widths) {
   const out = await page.evaluate(async ({ src, widths }) => {
     const img = new Image(); img.src = src; await img.decode();
@@ -136,7 +136,8 @@ const last = simulate(scenarios, 21, 2).at(-1);
 const count = (v) => last.filter((x) => x === v).length;
 const field = content.scenarios.map((s, i) => `<li class="s${last[i]}">${s.number}</li>`).join('');
 
-/* ---------- app screenshots, in file name order (the section is left out if there are none) ---------- */
+/* ---------- app screenshots, in file name order (the section is left out if there are none) ----------
+   landing/img/app-N-*.webp are copies of the app's own captures in ios/Captures (660 px wide). */
 const SCREENS = {
   home: ['Tu lances le compteur.', 'Tu vois où tu en es et ce qu’il te reste à revoir.', 'Écran d’accueil : une jauge « Prêt à 65 % », le compteur arrêté sur 048501 et les boutons Lancer le compteur, Réviser 32 questions, Les 100 scénarios.'],
   tap: ['Tu touches la pièce.', 'Cherche-la sur le dessin. Le premier essai compte.', 'Scénario 01, le geste : « Montrez la commande de réglage de hauteur des feux », au-dessus du dessin du poste de conduite.'],
@@ -145,16 +146,16 @@ const SCREENS = {
   hundred: ['Tu suis les 100.', 'Plus un scénario est solide, plus sa lampe brille. Touche un numéro pour le lire.', 'Les scénarios 00 à 99 en lampes vertes plus ou moins vives, avec le choix d’une plage de numéros.'],
 };
 let shots = [];
-try { shots = (await readdir(here('img'))).filter((f) => /^app-.*\.png$/.test(f)).sort(); } catch { /* none yet */ }
+try { shots = (await readdir(here('img'))).filter((f) => /^app-.*\.webp$/.test(f)).sort(); } catch { /* none yet */ }
 let appshots = '';
 if (shots.length) {
   const list = [];
   for (const f of shots) {
-    const name = f.replace('.png', ''), key = name.replace(/^app-\d+-/, '');
+    const name = f.replace('.webp', ''), key = name.replace(/^app-\d+-/, '');
     if (!SCREENS[key]) throw new Error('no caption for ' + f);
     const [title, line, alt] = SCREENS[key];
-    const [small, large] = await convert(here('img/' + f), name, [360, 720]);
-    list.push(`<li><figure><div class="phone"><img src="img/${name}-360.webp" srcset="img/${name}-360.webp ${small.w}w, img/${name}-720.webp ${large.w}w" sizes="(min-width: 1100px) 240px, 300px" width="${large.w}" height="${large.h}" loading="lazy" decoding="async" alt="${esc(alt)}"></div><figcaption><h3>${title}</h3><p>${line}</p></figcaption></figure></li>`);
+    const [small, large] = await convert(here('img/' + f), name, [360, 660]);
+    list.push(`<li><figure><div class="phone"><img src="img/${name}-360.webp" srcset="img/${name}-360.webp ${small.w}w, img/${name}-660.webp ${large.w}w" sizes="(min-width: 1100px) 240px, 300px" width="${large.w}" height="${large.h}" loading="lazy" decoding="async" alt="${esc(alt)}"></div><figcaption><h3>${title}</h3><p>${line}</p></figcaption></figure></li>`);
   }
   appshots = `<section class="shots" aria-labelledby="h-shots">
   <div class="shotshead">
