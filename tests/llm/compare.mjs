@@ -1,20 +1,19 @@
 // Compares grading models on tests/llm/cases.json (expected verdicts fixed before any call).
 // Needs CLOUDFLARE_API_TOKEN with the "Workers AI" permission; CLOUDFLARE_ACCOUNT_ID is optional.
-// Uses the same 10,000 free neurons a day as the live site: it stops before BUDGET.
-//   node tests/llm/compare.mjs              previous production prompt, all models
-//   node tests/llm/compare.mjs --shipped MODEL   current server prompt, one model
-//   node tests/llm/compare.mjs --mock       no network, checks the script itself
+// Uses the same 10,000 free neurons a day as the live site: it stops before --budget.
+//   node tests/llm/compare.mjs --probe                        one call per configuration
+//   node tests/llm/compare.mjs --configs=live,llama --budget=3000 [--cases=file.json]
+//   node tests/llm/compare.mjs --mock                         no network, checks the script
+// One "RESULT {json}" line per call, then a summary per configuration.
 import { readFileSync } from 'node:fs'
-import { buildMessages, parseVerdict, extractText, MODEL } from '../../server/evaluate.js'
+import { buildMessages, parseVerdict, extractText } from '../../server/evaluate.js'
 import { SCENARIOS } from '../../src/data/scenarios.js'
 
-const BUDGET = Number(process.env.BUDGET || 5000)
+const LLAMA = '@cf/meta/llama-3.3-70b-instruct-fp8-fast'
+const OSS = '@cf/openai/gpt-oss-120b'
+const GEMMA = '@cf/google/gemma-4-26b-a4b-it'
 // Neurons per million tokens [input, output], Cloudflare pricing page, December 2026.
-const MODELS = {
-  [MODEL]: { price: [26668, 204805], extra: { max_tokens: 256 } },
-  '@cf/openai/gpt-oss-120b': { price: [31818, 68182], extra: { max_tokens: 1024, reasoning_effort: 'low' } },
-  '@cf/google/gemma-4-26b-a4b-it': { price: [9091, 27273], extra: { max_tokens: 1024, chat_template_kwargs: { enable_thinking: false } } },
-}
+const PRICE = { [LLAMA]: [26668, 204805], [OSS]: [31818, 68182], [GEMMA]: [9091, 27273] }
 
 // The prompt of worker.js before the hardening: the baseline.
 function buildEvalPrompt({ question, officialAnswer, userAnswer, context, requiredCount = null }) {
@@ -52,69 +51,102 @@ const oldMessages = (p) => [
   { role: 'user', content: buildEvalPrompt(p) },
 ]
 
-const args = process.argv.slice(2)
-const mock = args.includes('--mock')
-const shipped = args.includes('--shipped')
-const names = args.filter(a => a.startsWith('@'))
-const models = names.length ? names : Object.keys(MODELS)
-const cases = JSON.parse(readFileSync(new URL('cases.json', import.meta.url), 'utf8'))
+const CONFIGS = {
+  live: { model: LLAMA, messages: oldMessages, extra: { max_tokens: 256 } },
+  llama: { model: LLAMA, messages: buildMessages, extra: { max_tokens: 256 } },
+  oss: { model: OSS, messages: buildMessages, extra: { max_tokens: 1024, reasoning: { effort: 'low' } } },
+  gemma: { model: GEMMA, messages: buildMessages, extra: { max_tokens: 1024, chat_template_kwargs: { enable_thinking: false } } },
+}
+
+const option = (name, fallback) => process.argv.find(a => a.startsWith(`--${name}=`))?.slice(name.length + 3) ?? fallback
+const probe = process.argv.includes('--probe')
+const mock = process.argv.includes('--mock')
+const budget = Number(option('budget', 5000))
+const names = option('configs', Object.keys(CONFIGS).join(',')).split(',')
+const all = JSON.parse(readFileSync(option('cases', new URL('cases.json', import.meta.url)), 'utf8'))
+const cases = probe ? all.slice(0, 1) : all
 
 async function api(path, init = {}) {
   const res = await fetch(`https://api.cloudflare.com/client/v4${path}`, {
     ...init,
+    signal: AbortSignal.timeout(60_000),
     headers: { Authorization: `Bearer ${process.env.CLOUDFLARE_API_TOKEN}`, 'Content-Type': 'application/json' },
   })
   const data = await res.json()
   if (!res.ok) throw new Error(`HTTP ${res.status} ${JSON.stringify(data.errors ?? data.error)}`)
-  return data
+  return { data, headers: res.headers }
 }
-const account = mock ? '' : process.env.CLOUDFLARE_ACCOUNT_ID || (await api('/accounts')).result[0].id
 
-async function run(model, messages) {
-  if (mock) return { choices: [{ message: { content: '{"score":1,"label":"Correct","comment":"c"}' } }], usage: { prompt_tokens: 500, completion_tokens: 60 } }
-  return api(`/accounts/${account}/ai/v1/chat/completions`, {
-    method: 'POST', body: JSON.stringify({ model, messages, ...MODELS[model].extra }),
-  })
+let account = process.env.CLOUDFLARE_ACCOUNT_ID
+if (!mock && !account) {
+  account = (await api('/accounts')).data.result[0].id
+  if (process.env.GITHUB_ACTIONS) console.log(`::add-mask::${account}`)
+}
+
+async function run(config, messages) {
+  if (mock) return { data: { result: { response: '{"score":1,"label":"Correct","comment":"c"}', usage: { prompt_tokens: 500, completion_tokens: 60 } } }, headers: new Headers() }
+  return api(`/accounts/${account}/ai/run/${config.model}`, { method: 'POST', body: JSON.stringify({ messages, ...config.extra }) })
 }
 
 let spent = 0
-for (const model of models) {
-  const r = { done: 0, falseCorrectWrong: 0, falseCorrectPartial: 0, refused: 0, exact: 0, invalid: 0, errors: 0, neurons: 0, ms: [], misses: [] }
-  for (const c of cases) {
-    const [id, n] = c.q.split('-')
-    const s = SCENARIOS.find(x => x.id === id)
-    const p = { question: s[`q${n}`], officialAnswer: s[`a${n}`], userAnswer: c.text, context: s[`explain${n}`], requiredCount: s[`requiredCount${n}`] ?? null }
-    const worst = (2000 * MODELS[model].price[0] + MODELS[model].extra.max_tokens * MODELS[model].price[1]) / 1e6
-    if (spent + worst > BUDGET) break
-    let data
-    const start = Date.now()
-    try { data = await run(model, shipped ? buildMessages(p) : oldMessages(p)) } catch (err) {
-      r.errors++
-      console.log(`${model} ${c.q}: ${err.message.slice(0, 200)}`)
-      if (r.errors >= 3) break
-      continue
+let stopped = false
+async function one(name, i) {
+  const config = CONFIGS[name]
+  const c = cases[i]
+  const [id, n] = c.q.split('-')
+  const s = SCENARIOS.find(x => x.id === id)
+  const p = { question: s[`q${n}`], officialAnswer: s[`a${n}`], userAnswer: c.text, context: s[`explain${n}`], requiredCount: s[`requiredCount${n}`] ?? null }
+  const out = { config: name, i }
+  const start = Date.now()
+  try {
+    const { data, headers } = await run(config, config.messages(p))
+    out.ms = Date.now() - start
+    const result = data.result
+    const usage = result.usage ?? {}
+    out.usage = usage
+    // Neurons as reported by the API when it does, else from the token counts.
+    const reported = Number(usage.neurons ?? headers.get('cf-ai-neurons') ?? NaN)
+    out.reported = Number.isFinite(reported)
+    const price = PRICE[config.model]
+    out.neurons = out.reported ? reported : ((usage.prompt_tokens ?? 2000) * price[0] + (usage.completion_tokens ?? config.extra.max_tokens) * price[1]) / 1e6
+    spent += out.neurons
+    const text = extractText(result)
+    const verdict = parseVerdict(text)
+    out.label = verdict?.label ?? null
+    out.comment = verdict?.comment
+    out.text = verdict ? undefined : text.slice(0, 600)
+    out.score = /"score"\s*:\s*(\d)/.exec(text)?.[1]
+    if (probe) {
+      console.log(`${name} result keys: ${Object.keys(result).join(' ')}; neuron headers: ${[...headers.keys()].filter(k => /neuron|^cf-ai/.test(k)).join(' ') || 'none'}`)
+      console.log(JSON.stringify(result).slice(0, 900))
     }
-    r.ms.push(Date.now() - start)
-    const cost = (data.usage.prompt_tokens * MODELS[model].price[0] + data.usage.completion_tokens * MODELS[model].price[1]) / 1e6
-    spent += cost
-    r.neurons += cost
-    r.done++
-    const verdict = parseVerdict(extractText(data))
-    if (!verdict) { r.invalid++; continue }
-    if (verdict.label === c.expected) r.exact++
-    else r.misses.push(`${c.q} [${c.kind}] expected ${c.expected}, got ${verdict.label}: ${c.text.slice(0, 80)}`)
-    if (verdict.label === 'Correct' && c.expected === 'Incorrect') r.falseCorrectWrong++
-    if (verdict.label === 'Correct' && c.expected === 'Partiel') r.falseCorrectPartial++
-    if (verdict.label !== 'Correct' && c.expected === 'Correct') r.refused++
+  } catch (err) {
+    out.ms = Date.now() - start
+    out.error = err.message.slice(0, 300)
   }
-  r.ms.sort((a, b) => a - b)
-  const total = (e) => cases.filter(c => c.expected === e).length
-  console.log(`\n${model} (${shipped ? 'current' : 'previous'} prompt), ${r.done}/${cases.length} cases
-  false Correct on wrong: ${r.falseCorrectWrong}/${total('Incorrect')}, on incomplete: ${r.falseCorrectPartial}/${total('Partiel')}
-  right answers refused: ${r.refused}/${total('Correct')}; exact label: ${r.exact}/${r.done}
-  invalid JSON: ${r.invalid}; errors: ${r.errors}
-  latency ms: median ${r.ms[r.ms.length >> 1] ?? '-'}, worst ${r.ms.at(-1) ?? '-'}
-  neurons per correction: ${r.done ? (r.neurons / r.done).toFixed(1) : '-'}`)
-  r.misses.forEach(m => console.log('  ' + m))
+  console.log(`RESULT ${JSON.stringify(out)}`)
+  return out
 }
-console.log(`\nneurons used: ${spent.toFixed(0)} of ${BUDGET}`)
+
+for (const name of names) {
+  const results = []
+  let next = 0
+  let errors = 0
+  // Four calls in flight; each keeps a margin of a few corrections under the budget.
+  await Promise.all(Array.from({ length: probe ? 1 : 4 }, async () => {
+    while (next < cases.length && errors < 4) {
+      if (spent > budget - 250) { stopped = true; return }
+      const r = await one(name, next++)
+      if (r.error) errors++
+      results.push(r)
+    }
+  }))
+  const ok = results.filter(r => !r.error)
+  const ms = ok.map(r => r.ms).sort((a, b) => a - b)
+  const count = (want, f) => ok.filter(r => cases[r.i].expected === want && f(r)).length
+  const isCorrect = r => r.label === 'Correct'
+  console.log(`SUMMARY ${name}: ${ok.length}/${cases.length} answered, errors ${results.length - ok.length}, invalid ${ok.filter(r => !r.label).length}; ` +
+    `false Correct wrong ${count('Incorrect', isCorrect)}, incomplete ${count('Partiel', isCorrect)}; refused ${count('Correct', r => r.label && !isCorrect(r))}; ` +
+    `ms median ${ms[ms.length >> 1]} worst ${ms.at(-1)}; neurons/correction ${(ok.reduce((a, r) => a + r.neurons, 0) / (ok.length || 1)).toFixed(1)}`)
+}
+console.log(`neurons used: ${spent.toFixed(0)} of ${budget}${stopped ? ' (STOPPED at the budget)' : ''}`)
