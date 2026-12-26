@@ -99,26 +99,46 @@ async function ownOrigin() {
   return 'no third party, no font shift';
 }
 
-// The headline is long: the dashboard and the key still show on a first screen, before and after a
-// press, and it takes three lines on a phone, two at most on a wide one.
+// The key is the page's main action: it and its label show on a first screen, before and after a
+// press. The headline takes three lines on a phone, and breaks by meaning where there is room.
 async function firstScreen(width, height) {
   const t = await open(width, { viewport: { width, height } });
   await t.page.locator('#car:not(.off):not(.test)').waitFor({ timeout: 9000 });
   await t.page.waitForTimeout(1900);
-  const lines = await t.page.locator('h1').evaluate((n) => Math.round(n.getBoundingClientRect().height / parseFloat(getComputedStyle(n).lineHeight)));
-  assert.ok(lines <= (width > 700 ? 2 : 3), `${width}: headline on ${lines} lines`);
-  if (width < 700) {
-    for (const when of ['on', 'off']) {
-      for (const s of ['.binnacle', '#key']) {
-        const box = await t.page.locator(s).boundingBox();
-        assert.ok(box.y + box.height <= height, `${width}x${height} key ${when}: ${s} ends at ${box.y + box.height}`);
+  const lines = await t.page.locator('h1').evaluate((n) => {
+    const range = document.createRange();
+    const text = [];
+    let top = null;
+    for (const node of n.childNodes) {
+      if (node.nodeType !== 3) continue;
+      for (const m of node.textContent.matchAll(/[^ ]+/g)) {
+        range.setStart(node, m.index);
+        range.setEnd(node, m.index + m[0].length);
+        const y = Math.round(range.getClientRects()[0].top);
+        if (y !== top) { text.push(m[0]); top = y; } else text[text.length - 1] += ' ' + m[0];
       }
-      await t.page.click('#key');
-      await t.page.waitForTimeout(900);
     }
+    return text;
+  });
+  if (width > 700) assert.deepEqual(lines, TAGLINE.replace(' pour ', '\npour ').split('\n'), `${width}: headline lines`);
+  else assert.equal(lines.length, 3, `${width}: headline on ${lines.join(' / ')}`);
+  for (const when of ['on', 'off']) {
+    for (const s of ['.binnacle', '#key', '#keylabel', '.p0', '.p1']) {
+      const box = await t.page.locator(s).boundingBox();
+      assert.ok(box.y >= 0 && box.y + box.height <= height - 8, `${width}x${height} key ${when}: ${s} ends at ${box.y + box.height}`);
+    }
+    await t.page.evaluate(() => document.getElementById('key').click());
+    await t.page.waitForTimeout(900);
   }
+  // the indicator arrows never touch the counter
+  const [left, odo, right] = await Promise.all(['.trip .arrow:not(.flip)', '.odo', '.trip .arrow.flip'].map((s) => t.page.locator(s).boundingBox()));
+  assert.ok(left.x + left.width <= odo.x && odo.x + odo.width <= right.x, `${width}x${height}: arrows over the counter`);
+  // nothing got tiny
+  assert.ok((await t.page.locator('#key').boundingBox()).width >= (width > 700 ? 130 : 76));
+  if (width > 700) assert.ok((await t.page.locator('.gauge').first().boundingBox()).width >= 180);
+  await noOverflow(t.page, `${width}x${height}`);
   await t.context.close();
-  return `${width}x${height} headline on ${lines} lines`;
+  return `${width}x${height} key on the first screen`;
 }
 
 // The smallest common phone: the question itself still shows without scrolling.
@@ -453,7 +473,7 @@ async function noScript() {
 
 if (shots) await mkdir(shots, { recursive: true });
 try {
-  const results = await Promise.all([journey(360), journey(390), journey(768), journey(1440), ownOrigin(), slides(430), shortPhone(), ...[[375, 667], [390, 844], [768, 900], [1440, 900]].map(([w, h]) => firstScreen(w, h)), keyboard(), noScript(), ...[360, 390, 768, 1440].map(stillness)]);
+  const results = await Promise.all([journey(360), journey(390), journey(768), journey(1440), ownOrigin(), slides(430), shortPhone(), ...[[375, 667], [390, 844], [1280, 720], [1366, 768], [1440, 900], [1920, 1080]].map(([w, h]) => firstScreen(w, h)), keyboard(), noScript(), ...[360, 390, 768, 1440].map(stillness)]);
   console.log(results.join('\n'));
   assert.ok((await stat(root + '/og.jpg')).size > 10_000);
 } finally {

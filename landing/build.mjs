@@ -196,8 +196,10 @@ const copy = demo ? {
   ogdescription: `${TAGLINE} Les questions orales du permis B, gratuitement, dans ton navigateur.`,
   card: 'Les questions orales du permis B,<br>gratuitement, dans ton navigateur.',
 };
+// The slogan is one sentence; where there is room for two lines, it breaks before « pour ».
+const headline = esc(TAGLINE).replace(' pour ', ' <br>pour ');
 const fill = {
-  name: esc(PRODUCT_NAME), title: esc(`${PRODUCT_NAME} · Les questions orales du permis B`), tagline: esc(TAGLINE), train: copy.train, fonts: fontHead('fonts/'), offer: copy.offer, anywhere: copy.anywhere,
+  name: esc(PRODUCT_NAME), title: esc(`${PRODUCT_NAME} · Les questions orales du permis B`), tagline: headline, train: copy.train, fonts: fontHead('fonts/'), offer: copy.offer, anywhere: copy.anywhere,
   search: esc(copy.search), description: esc(copy.description), ogdescription: esc(copy.ogdescription),
   'face:speed': gauges.speed.face, 'figures:speed': gauges.speed.figures, 'face:revs': gauges.revs.face, 'figures:revs': gauges.revs.figures, lamps, odo, stage, steps, field, appshots, base: BASE_URL,
   sure: count(2), detail: count(0) ? `${count(1)} entamés, ${count(0)} pas encore vus.` : `Les ${count(1)} autres sont entamés.`,
@@ -226,7 +228,7 @@ await og.setContent(`<!DOCTYPE html><meta charset="utf-8"><style>${faces.join(''
 img{position:absolute;right:-70px;top:-135px;width:680px;-webkit-mask-image:radial-gradient(60% 50% at 50% 56%,#000 62%,transparent)}
 div{position:absolute;left:72px;top:72px;width:560px}p{margin:0}h1{font-size:88px;margin:56px 0 24px;letter-spacing:-2px;line-height:1}
 .s{font-size:30px;line-height:1.4;color:#A9B0BA}.t{color:#F5F6F7;text-wrap:balance;margin-bottom:22px}.l{display:flex;gap:28px;filter:drop-shadow(0 0 8px #FF453A99)}</style>
-<img src="${rearUrl}"><div><p class="l">${ogLamps}</p><h1>${esc(PRODUCT_NAME)}</h1><p class="s t">${esc(TAGLINE)}</p><p class="s">${copy.card}</p></div>`, { waitUntil: 'load' });
+<img src="${rearUrl}"><div><p class="l">${ogLamps}</p><h1>${esc(PRODUCT_NAME)}</h1><p class="s t">${headline}</p><p class="s">${copy.card}</p></div>`, { waitUntil: 'load' });
 await og.evaluate(() => Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 4000))]));
 await og.screenshot({ path: here('dist/og.jpg'), type: 'jpeg', quality: 88 });
 await browser.close();

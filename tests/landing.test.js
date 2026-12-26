@@ -52,7 +52,7 @@ describe('published landing page', () => {
   })
 
   it('opens on the headline', () => {
-    expect(markup).toContain(`<h1 id="h1">${TAGLINE}</h1>`)
+    expect(markup.replace('<br>', '')).toContain(`<h1 id="h1">${TAGLINE}</h1>`)
   })
 
   it('says twice only that the app is not out', () => {
