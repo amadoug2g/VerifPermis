@@ -130,12 +130,14 @@ async function firstScreen(width, height) {
     await t.page.evaluate(() => document.getElementById('key').click());
     await t.page.waitForTimeout(900);
   }
-  // the indicator arrows never touch the counter
-  const [left, odo, right] = await Promise.all(['.trip .arrow:not(.flip)', '.odo', '.trip .arrow.flip'].map((s) => t.page.locator(s).boundingBox()));
-  assert.ok(left.x + left.width <= odo.x && odo.x + odo.width <= right.x, `${width}x${height}: arrows over the counter`);
+  // the indicator arrows keep clear of the counter: of its first figure and of « km »
+  const [left, first, km, right] = await Promise.all(['.trip .arrow:not(.flip)', '.odo .drum', '.odo .km', '.trip .arrow.flip'].map((s) => t.page.locator(s).first().boundingBox()));
+  const room = [first.x - (left.x + left.width), right.x - (km.x + km.width)];
+  if (width >= 1100 && width <= 1440) assert.ok(room.every((v) => v >= 8), `${width}x${height}: arrows ${room.map(Math.round)}px from the counter`);
+  else assert.ok(room.every((v) => v >= 0), `${width}x${height}: arrows over the counter`);
   // nothing got tiny
   assert.ok((await t.page.locator('#key').boundingBox()).width >= (width > 700 ? 130 : 76));
-  if (width > 700) assert.ok((await t.page.locator('.gauge').first().boundingBox()).width >= 180);
+  if (width > 700) assert.ok((await t.page.locator('.gauge').first().boundingBox()).width >= (width < 1200 ? 160 : 180));
   await noOverflow(t.page, `${width}x${height}`);
   await t.context.close();
   return `${width}x${height} key on the first screen`;
@@ -473,7 +475,7 @@ async function noScript() {
 
 if (shots) await mkdir(shots, { recursive: true });
 try {
-  const results = await Promise.all([journey(360), journey(390), journey(768), journey(1440), ownOrigin(), slides(430), shortPhone(), ...[[375, 667], [390, 844], [1280, 720], [1366, 768], [1440, 900], [1920, 1080]].map(([w, h]) => firstScreen(w, h)), keyboard(), noScript(), ...[360, 390, 768, 1440].map(stillness)]);
+  const results = await Promise.all([journey(360), journey(390), journey(768), journey(1440), ownOrigin(), slides(430), shortPhone(), ...[[375, 667], [390, 844], [1024, 768], [1100, 800], [1280, 720], [1366, 768], [1440, 900], [1920, 1080]].map(([w, h]) => firstScreen(w, h)), keyboard(), noScript(), ...[360, 390, 768, 1440].map(stillness)]);
   console.log(results.join('\n'));
   assert.ok((await stat(root + '/og.jpg')).size > 10_000);
 } finally {
