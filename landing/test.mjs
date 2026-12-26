@@ -160,7 +160,7 @@ async function turning(page) {
   const settled = () => page.waitForFunction(() => !document.querySelector('.morph') && ['#qold', '#qnew', '.plates span', '.answer .why'].every((s) => { let n = document.querySelector(s); for (; n; n = n.parentElement) if (getComputedStyle(n).opacity !== '1') return false; return true; }), null, { timeout: 9000 });
   const before = await real();
   assert.match(before[0], /conditions à respecter/);
-  assert.match(before[1], /garé en pente/);
+  assert.match(before[1], /garée en pente/);
   assert.equal(await page.locator('.morph').getAttribute('aria-hidden'), 'true');
   assert.equal(await page.locator('#qnew').evaluate((n) => getComputedStyle(n).visibility), 'visible');
   await page.locator('#morphbox').evaluate((n) => n.scrollIntoView({ block: 'center' }));
