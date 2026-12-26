@@ -338,6 +338,33 @@
     $('points').scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
     focusHeading();
   });
+  /* ---------- "me prévenir": the address goes to one inbox, by way of /api/tell, and is kept nowhere here ---------- */
+  const tell = $('tell'), mail = $('mail'), heard = $('heard');
+  let way = 'bottom';
+  $$('a[href="#sortie"]').forEach((a) => a.addEventListener('click', () => { way = 'top'; setTimeout(() => mail.focus({ preventScroll: true }), 0); }));
+  mail.addEventListener('input', () => { mail.removeAttribute('aria-invalid'); heard.textContent = ''; });
+  tell.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const send = tell.querySelector('.primary'), form = new FormData(tell), address = mail.value.trim();
+    if (send.disabled) return;
+    if (!/^[^\s@<>(),;:"\\]+@[^\s@<>(),;:"\\]+\.[^\s@<>(),;:"\\.]{2,}$/.test(address)) {
+      mail.setAttribute('aria-invalid', 'true'); heard.textContent = 'Cette adresse semble incomplète.'; mail.focus(); return;
+    }
+    const beta = $('beta').checked;
+    send.disabled = true; send.textContent = 'Envoi…'; heard.textContent = '';
+    let status = 0;
+    try {
+      status = (await fetch('/api/tell', { method: 'POST', headers: { 'content-type': 'application/json' }, signal: AbortSignal.timeout?.(12000),
+        body: JSON.stringify({ email: address, phone: form.getAll('phone'), exam: form.get('exam'), beta, site: form.get('site'), from: way }) })).status;
+    } catch { /* offline, or too slow */ }
+    send.disabled = false; send.textContent = 'Me prévenir';
+    if (status !== 200) { heard.textContent = status === 429 ? 'Trop d’essais pour le moment. Réessaie dans une heure.' : 'L’envoi n’a pas fonctionné. Réessaie dans une minute.'; return; }
+    tell.hidden = true; $('told').hidden = true; $('fine').hidden = true;
+    $('h-sortie').textContent = 'C’est noté';
+    heard.textContent = 'Un message partira le jour de la sortie.';
+    $('h-sortie').focus({ preventScroll: true });
+  });
+
   $('share').addEventListener('click', async () => {
     const url = location.href.split('#')[0], out = $('shared'), box = $('link');
     const data = { title: DATA.name, text: 'Pour les vérifications du permis :', url };

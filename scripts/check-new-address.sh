@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Passes only when the new address serves what it should: the landing page with a playable
-# scenario, /entrainement redirecting to it, no API, the privacy and help pages, and a real 404.
+# scenario, /entrainement redirecting to it, no AI API, the form's Function, the privacy and help
+# pages, and a real 404.
 # With --official it must also be indexable: a noindex preview does not count.
 # A new deployment can take a moment to answer, hence the retries.
 set -u
@@ -23,13 +24,15 @@ for _ in $(seq 1 "${CHECK_ATTEMPTS:-12}"); do
     [ "$(redirect "$path")" = "302 $base/#points" ] || wrong="$wrong $path"
   done
   [ "$(status "$base/api/evaluate")" = 404 ] || wrong="$wrong api"
+  # a GET is refused by the Function before anything else: it proves it is deployed, and sends nothing
+  [ "$(status "$base/api/tell")" = 405 ] || wrong="$wrong tell"
   for page in confidentialite aide; do
     body=$(curl -s -m 10 -w '\n%{http_code}' "$base/$page")
     { [ "${body##*$'\n'}" = 200 ] && grep -q "rel=\"canonical\" href=\"https://100verifs.pages.dev/$page\"" <<<"$body"; } || wrong="$wrong $page"
   done
   [ "$(status "$base/aucune-page-ici")" = 404 ] || wrong="$wrong unknown-path"
   if [ -z "$preview" ] && [ -z "$wrong" ]; then
-    echo "$base answers: landing 200, /entrainement redirects, API 404, privacy and help 200, unknown path 404"
+    echo "$base answers: landing 200, /entrainement redirects, AI API 404, form function 405, privacy and help 200, unknown path 404"
     exit 0
   fi
   sleep 5

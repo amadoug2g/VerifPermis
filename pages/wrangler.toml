@@ -1,5 +1,6 @@
 # New address: https://100verifs.pages.dev (deployed from this folder by ci.yml).
-# Static only: no Function, no binding.
+# Static, plus one Function: functions/api/tell.js, the form "me prévenir". No binding.
+# Its secrets (RESEND_KEY, MAIL_TO, optionally MAIL_FROM) are set on the project, never here.
 name = "100verifs"
 pages_build_output_dir = "../dist-pages"
 compatibility_date = "2024-11-01"

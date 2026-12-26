@@ -274,7 +274,8 @@ async function appScreens(page, width) {
 
 // nothing may pretend the app can be had today, and it is said twice only: at the top and in the facts
 async function words(page) {
-  const text = await page.evaluate(() => document.body.textContent);
+  // the sign-up section has its own words
+  const text = await page.evaluate(() => { const b = document.body.cloneNode(true); b.querySelector('#sortie').remove(); return b.textContent; });
   const times = (re) => (text.match(re) || []).length;
   assert.equal(times(demo ? /Les 100 arrivent dans l’app iPhone/g : /Bientôt sur iPhone/g), 1);
   assert.equal(times(/pas encore dans l’App\s+Store/g), 1);
@@ -354,7 +355,7 @@ async function journey(width) {
   await headline(page, width < 700 ? 844 : 900);
   if (width === 1440) {
     const tall = await page.evaluate(() => document.documentElement.scrollHeight);
-    assert.ok(tall < 5400, `page is ${tall}px tall`);
+    assert.ok(tall < 6300, `page is ${tall}px tall`); // with the sign-up section and the signature
   }
   if (shots) { await page.waitForTimeout(700); await page.screenshot({ path: `${shots}/fold-${width}.png` }); }
   await page.click('.lamp[data-id=light_brake]');
@@ -466,6 +467,60 @@ async function keyboard() {
   return 'keyboard and reduced motion ok';
 }
 
+// "Me prévenir": every answer the function can give, without any network.
+async function signUp() {
+  for (const [width, height] of [[390, 844], [1440, 900]]) {
+    const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: shots ? 2 : 1, locale: 'fr-FR', hasTouch: width < 500, isMobile: width < 500 });
+    const page = await context.newPage();
+    const sent = [];
+    let answer = 200;
+    await page.route('**/api/tell', async (route) => { sent.push(route.request().postDataJSON()); await new Promise((r) => setTimeout(r, 150)); await route.fulfill({ status: answer }); });
+    await page.goto(url, { waitUntil: 'load' });
+    await page.waitForTimeout(3000);
+    const shot = async (name, what = '#sortie') => { if (shots) await page.locator(what).screenshot({ path: `${shots}/${name}-${width}.png` }); };
+    if (shots) await page.screenshot({ path: `${shots}/hero-${width}.png` });
+    await page.click('.pitch a');
+    await page.waitForTimeout(300);
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'mail', `${width}: the address has the focus`);
+    await shot('form');
+    for (const box of await page.locator('#tell input:not(.trap), #tell .primary, .chip, .tick, .signup > p a').all()) {
+      if (!(await box.isVisible())) continue;
+      const r = await box.boundingBox();
+      if ((await box.getAttribute('type')) !== 'checkbox') assert.ok(r.height >= 40, `${width}: a ${r.height}px target`);
+    }
+    for (const id of ['mail', 'exam']) assert.ok(parseFloat(await page.$eval('#' + id, (n) => getComputedStyle(n).fontSize)) >= 16);
+    await page.fill('#mail', 'lou@example');
+    await page.click('#tell .primary');
+    assert.equal(await page.textContent('#heard'), 'Cette adresse semble incomplète.');
+    assert.equal(await page.getAttribute('#mail', 'aria-invalid'), 'true');
+    assert.equal(sent.length, 0);
+    await shot('error-address');
+    await page.fill('#mail', 'lou@example.com');
+    for (const [status, words, name] of [[429, 'Trop d’essais pour le moment. Réessaie dans une heure.', 'error-429'], [503, 'L’envoi n’a pas fonctionné. Réessaie dans une minute.', 'error-send']]) {
+      answer = status;
+      await page.click('#tell .primary');
+      await page.waitForFunction((w) => document.getElementById('heard').textContent === w, words);
+      assert.equal(await page.textContent('#tell .primary'), 'Me prévenir');
+      await shot(name);
+    }
+    answer = 200;
+    await page.check('input[value=Android]', { force: true });
+    await page.fill('#exam', '2027-03-05');
+    await page.check('#beta');
+    await page.click('#tell .primary');
+    assert.equal(await page.textContent('#tell .primary'), 'Envoi…');
+    await page.waitForFunction(() => document.getElementById('tell').hidden);
+    assert.equal(await page.textContent('#h-sortie'), 'C’est noté');
+    assert.equal(await page.textContent('#heard'), 'Un message partira le jour de la sortie.');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'h-sortie');
+    assert.deepEqual(sent.at(-1), { email: 'lou@example.com', phone: ['Android'], exam: '2027-03-05', beta: true, site: '', from: 'top' });
+    await shot('success');
+    await shot('footer', 'footer');
+    await context.close();
+  }
+  return 'the sign-up form says each answer';
+}
+
 async function noScript() {
   const t = await open(390, { javaScriptEnabled: false });
   const { page } = t;
@@ -475,6 +530,9 @@ async function noScript() {
   for (const s of ['#qold', '#qnew', '.plates', '.answer .why', '#train']) assert.ok(await page.locator(s).isVisible(), s + ' without scripts');
   assert.equal(await page.locator('.morph').count(), 0);
   assert.equal(await page.locator('#turnagain').isVisible(), false);
+  assert.equal(await page.locator('#tell').isVisible(), false, 'a form that cannot work is not shown');
+  assert.equal(await page.locator('#fine').isVisible(), false);
+  assert.ok(await page.locator('#sortie .nojs-note a[href="/aide"]').isVisible());
   await noOverflow(page, 'no script');
   if (shots) await page.screenshot({ path: `${shots}/noscript-390.png` });
   await t.context.close();
@@ -483,7 +541,7 @@ async function noScript() {
 
 if (shots) await mkdir(shots, { recursive: true });
 try {
-  const results = await Promise.all([journey(360), journey(390), journey(768), journey(1440), ownOrigin(), slides(430), shortPhone(), ...[[375, 667], [390, 844], [1024, 768], [1100, 800], [1280, 720], [1366, 768], [1440, 900], [1920, 1080]].map(([w, h]) => firstScreen(w, h)), keyboard(), noScript(), ...[360, 390, 768, 1440].map(stillness)]);
+  const results = await Promise.all([journey(360), journey(390), journey(768), journey(1440), ownOrigin(), slides(430), shortPhone(), ...[[375, 667], [390, 844], [1024, 768], [1100, 800], [1280, 720], [1366, 768], [1440, 900], [1920, 1080]].map(([w, h]) => firstScreen(w, h)), keyboard(), noScript(), signUp(), ...[360, 390, 768, 1440].map(stillness)]);
   console.log(results.join('\n'));
   assert.ok((await stat(root + '/og.jpg')).size > 10_000);
 } finally {

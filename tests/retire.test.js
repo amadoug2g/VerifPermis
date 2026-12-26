@@ -38,10 +38,11 @@ describe('the new address', () => {
     for (const path of ['/', '/aide', '/confidentialite', '/entrainements']) expect(follow('site', path), path).toBeNull()
   })
 
-  it('publishes no trainer, no Function and no binding', () => {
+  it('publishes no trainer, no AI and no binding, and the one Function is the form', () => {
     expect(existsSync(join(dir('site'), 'entrainement'))).toBe(false)
     expect(existsSync(join(dir('site'), 'reprise.js'))).toBe(false)
-    expect(existsSync(join(root, 'pages/functions'))).toBe(false)
+    expect(readdirSync(join(root, 'pages/functions'), { recursive: true }).sort()).toEqual(['api', join('api', 'tell.js')])
+    expect(read('pages/functions/api/tell.js')).not.toMatch(/evaluate|env\.AI|LIMITER|workers-ai|import /i)
     expect(existsSync(join(dir('site'), 'functions'))).toBe(false)
     expect(existsSync(join(dir('site'), '_worker.js'))).toBe(false)
     for (const file of ['pages/wrangler.toml', 'wrangler.toml']) {
@@ -104,7 +105,7 @@ describe('the privacy and help pages', () => {
   it('say what is true without the trainer', () => {
     const text = (n) => readFileSync(join(dir('site'), n), 'utf8').replace(/\u00a0/g, ' ')
     const privacy = text('confidentialite.html')
-    expect(privacy).toContain('Le site n’enregistre rien dans ton navigateur et n’envoie aucune réponse.')
+    expect(privacy).toContain('Le site n’enregistre rien dans ton navigateur. Il n’envoie que le contenu de son formulaire, une fois validé.')
     expect(privacy).toContain('Pour les effacer')
     expect(privacy).not.toMatch(/Évaluer par l’IA|envoie la question/)
     const help = text('aide.html')

@@ -67,7 +67,7 @@ export function renderPages({ contact = CONTACT, open = OPEN_SCENARIOS } = {}) {
   const formerPages = new URL(OLD_ADDRESSES.pages).host;
   const privacy = `<h1>Confidentialité</h1>
 <p>Mise à jour : ${UPDATED}.</p>
-<p><b>En bref : pas de compte, pas de publicité, pas de mesure d’audience. L’app ne collecte rien. Le site n’enregistre rien dans ton navigateur et n’envoie aucune réponse.</b></p>
+<p><b>En bref : pas de compte, pas de publicité, pas de mesure d’audience. L’app ne collecte rien. Le site n’enregistre rien dans ton navigateur. Il n’envoie que le contenu de son formulaire, une fois validé.</b></p>
 
 <h2>L’app iPhone</h2>
 <p>Elle n’envoie rien et fonctionne sans réseau. Elle garde sur ton iPhone :</p>
@@ -78,7 +78,14 @@ export function renderPages({ contact = CONTACT, open = OPEN_SCENARIOS } = {}) {
 <p>Le rappel est une notification programmée par l’iPhone lui-même, sans serveur. Si la sauvegarde de l’iPhone est activée, sur iCloud ou sur un ordinateur, elle peut contenir ces données.</p>
 
 <h2>Le site aujourd’hui</h2>
-<p>La page d’accueil permet de jouer des scénarios. Ce qui y est touché ou coché reste dans la page et disparaît à sa fermeture. Le site ne pose pas de cookie et n’écrit rien dans le stockage de ton navigateur.</p>
+<p>La page d’accueil permet de jouer des scénarios. Ce qui est touché ou coché dans les scénarios reste dans la page et disparaît à sa fermeture. Le site ne pose pas de cookie et n’écrit rien dans le stockage de ton navigateur.</p>
+
+<h2>Le formulaire « Un e-mail le jour de la sortie »</h2>
+<p>En bas de la page d’accueil, il sert à demander un message à la sortie de l’app iPhone. Il envoie ton adresse e-mail et, au choix, ton type de téléphone, la date de ton examen et, si la case est cochée, l’envie de tester l’app avant sa sortie. Le formulaire note aussi s’il a été ouvert depuis le haut ou le bas de la page.</p>
+<p>L’envoyer, c’est accepter de recevoir ce message. Si la case est cochée, c’est aussi accepter qu’on puisse t’écrire au sujet de ce test, sans que ce soit promis. Cet accord se retire à tout moment : écris à ${contactLine(contact)}.</p>
+<p>La demande passe par notre serveur, chez Cloudflare, puis par Resend, un service d’envoi d’e-mails situé aux États-Unis, jusqu’à notre boîte e-mail. Le site n’en garde rien. Resend et le service de la boîte e-mail en conservent une trace selon leurs propres règles.</p>
+<p>Contre les abus, le serveur compte les envois par adresse IP sur une heure au plus. Ce compte reste en mémoire et n’est écrit nulle part.</p>
+<p>Ton adresse est supprimée de notre boîte après le message de sortie, ou avant sur simple demande.</p>
 
 <h2>L’ancien entraînement sur le web : ce qui reste chez toi</h2>
 <p>Le site a proposé un entraînement avec des réponses écrites. Il a été retiré. S’il a servi dans ton navigateur, des données y sont encore, sur ton appareil seulement : scores, historique, dates de révision, séance en cours, réponses soumises à la correction et thème clair ou sombre. Plus aucune page du site ne les lit ni ne les envoie.</p>
@@ -93,7 +100,7 @@ export function renderPages({ contact = CONTACT, open = OPEN_SCENARIOS } = {}) {
 <p>La signature en bas de la page d’accueil mène à signed-ace.vercel.app, un autre site de la personne qui fait ${PRODUCT_NAME}, hébergé par Vercel. Dès qu’elle est survolée, touchée ou sélectionnée, ton navigateur prépare cette page : Vercel reçoit alors ton adresse IP.</p>
 
 <h2>Tout effacer</h2>
-<p>Sur l’iPhone, « Remettre à zéro » dans les Réglages de l’app efface ta progression. Supprimer l’app efface tout ce qu’elle a enregistré sur l’appareil. Pour le site, seules les données de l’ancien entraînement peuvent rester : voir plus haut.</p>
+<p>Sur l’iPhone, « Remettre à zéro » dans les Réglages de l’app efface ta progression. Supprimer l’app efface tout ce qu’elle a enregistré sur l’appareil. Sur ton appareil, seules les données de l’ancien entraînement du site peuvent rester. Pour une demande envoyée par le formulaire, écris-nous. Les deux sont décrits plus haut.</p>
 
 <h2>Tes droits</h2>
 <p>Pour voir, corriger ou effacer les données qui te concernent, ou t’opposer à leur traitement, écris à ${contactLine(contact)}.</p>
@@ -107,10 +114,10 @@ export function renderPages({ contact = CONTACT, open = OPEN_SCENARIOS } = {}) {
 <h2>Comment sont comptés les points ?</h2>
 <p>Un point par question, trois au maximum. Dans l’app, pour montrer une pièce, seul le premier essai compte. Pour les réponses à dire, compare avec les points attendus et coche les points cités. La page d’accueil du site compte de la même façon.</p>
 <h2>Que peut-on faire sur le site ?</h2>
-<p>La <a href="${PLAY}">page d’accueil</a> permet de jouer ${n} scénarios${demo ? ' d’exemple' : ''} en entier, sans compte, et rien n’est enregistré. Les 100 scénarios et les révisions sont dans l’app iPhone, qui n’est pas encore dans l’App Store.</p>
+<p>La <a href="${PLAY}">page d’accueil</a> permet de jouer ${n} scénarios${demo ? ' d’exemple' : ''} en entier, sans compte, et sans rien enregistrer. En bas de la page, un formulaire permet de demander un e-mail à la sortie de l’app (voir <a href="/confidentialite">Confidentialité</a>). Les 100 scénarios et les révisions sont dans l’app iPhone, qui n’est pas encore dans l’App Store.</p>
 
 <h2>Comment tout remettre à zéro ?</h2>
-<p>Dans l’app : Réglages, puis « Remettre à zéro ». Le site n’enregistre rien. Pour les données de l’ancien entraînement, voir <a href="/confidentialite">Confidentialité</a>.</p>
+<p>Dans l’app : Réglages, puis « Remettre à zéro ». Le site n’enregistre rien dans ton navigateur. Pour les données de l’ancien entraînement, voir <a href="/confidentialite">Confidentialité</a>.</p>
 
 <h2>Comment marche le rappel ?</h2>
 <p>Il n’existe que dans l’app. Active « Un rappel chaque jour » dans les Réglages et choisis l’heure. S’il ne sonne pas, vérifie que les notifications sont autorisées dans les Réglages de l’iPhone.</p>

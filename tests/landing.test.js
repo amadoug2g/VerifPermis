@@ -56,8 +56,9 @@ describe('published landing page', () => {
     expect(markup.replace('<br>', '')).toContain(`<h1 id="h1">${TAGLINE}</h1>`)
   })
 
-  it('says twice only that the app is not out', () => {
-    const text = markup.replace(/<meta[^>]*>|<style>[\s\S]*?<\/style>/g, '')
+  // The sign-up section has its own words, checked below.
+  it('says twice only that the app is not out, the sign-up section apart', () => {
+    const text = markup.replace(/<meta[^>]*>|<style>[\s\S]*?<\/style>|<section class="sortie"[\s\S]*?<\/section>/g, '')
     const top = OPEN_SCENARIOS === 'all' ? /Bientôt sur iPhone/g : /Les 100 arrivent dans l’app iPhone/g
     expect(text.match(top)).toHaveLength(1)
     expect(text.match(/pas encore dans l’App(\s|&nbsp;)+Store/g)).toHaveLength(1)
@@ -94,6 +95,19 @@ describe('published landing page', () => {
     expect(n).toBe(playableScenarios().length)
     if (OPEN_SCENARIOS === 'all') expect(markup).toContain(`${n} scénarios à jouer sur cette page`)
     expect(markup.replace(/<style>[\s\S]*?<\/style>/g, '')).not.toMatch(/\bIA\b|intelligence artificielle|sur le site<\/a>/i)
+  })
+
+  it('ends on the form "me prévenir", which needs scripts and says so', () => {
+    const at = markup.indexOf('<section class="sortie" id="sortie"')
+    const section = markup.slice(at, markup.indexOf('</section>', at))
+    expect(markup.indexOf('<section', at + 1)).toBe(-1)
+    for (const words of ['Un e-mail le jour de la sortie', 'Un seul message à sa sortie, et c’est tout.', 'Ton e-mail', 'Sur quel téléphone', 'Date de l’examen', 'Facultatif', 'Je veux bien tester l’app avant sa sortie', 'Me prévenir', 'Ton adresse sert à cela et à rien d’autre.']) {
+      expect(section.replace(/\u00a0/g, ' '), words).toContain(words)
+    }
+    expect(section).toContain('<form id="tell" class="js-only"')
+    expect(section).toMatch(/class="nojs-note">[^<]*<a href="\/aide">/)
+    expect(section).not.toMatch(/@|Intéressé|invitation/i)
+    expect(markup.match(/href="#sortie"/g)).toHaveLength(2)
   })
 
   it('claims no App Store download', () => {

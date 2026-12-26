@@ -167,7 +167,7 @@
     <div><dt>Ta voiture</dt><dd><b>Les commandes ne sont pas toujours au même endroit.</b> Cherche-les dans la voiture de ton examen.</dd></div>
     <div><dt>Les questions</dt><dd><b>Celles de la Sécurité routière, édition 2018.</b> Les changements de règle connus sont signalés en note. La carte verte, par exemple, a été supprimée en 2024.</dd></div>
     <div><dt>Qui la fait</dt><dd><b>Un projet indépendant.</b> Aucun lien avec l’État ni avec la Sécurité routière.</dd></div>
-    <div><dt>Où ça en est</dt><dd><b>App iPhone en cours de fabrication.</b> Elle n’est pas encore dans l’App Store. Il faudra iOS&nbsp;17 ou&nbsp;plus.</dd></div>
+    <div><dt>Où ça en est</dt><dd><b>App iPhone en cours de fabrication.</b> Elle n’est pas encore dans l’App Store. Il faudra iOS&nbsp;17 ou&nbsp;plus. <a href="#sortie">Me prévenir de la sortie</a></dd></div>
   </dl>
 </section>
 
@@ -186,6 +186,26 @@
     </div>
     <p id="shared" aria-live="polite"></p>
     <input id="link" type="text" readonly aria-label="Adresse de la page" hidden>
+  </div>
+</section>
+
+<section class="sortie" id="sortie" aria-labelledby="h-sortie">
+  <div class="signup">
+    <h2 id="h-sortie" tabindex="-1">Un e-mail le jour de la sortie</h2>
+    <p id="told">L’app iPhone n’est pas encore dans l’App Store. Un seul message à sa sortie, et c’est tout.</p>
+    <form id="tell" class="js-only" novalidate>
+      <label for="mail">Ton e-mail</label>
+      <input id="mail" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="254" required aria-describedby="heard">
+      <fieldset><legend>Sur quel téléphone ?</legend><label class="chip"><input type="checkbox" name="phone" value="iPhone"><span>iPhone</span></label><label class="chip"><input type="checkbox" name="phone" value="Android"><span>Android</span></label></fieldset>
+      <label for="exam">Date de l’examen <small>Facultatif</small></label>
+      <input id="exam" name="exam" type="date">
+      <label class="tick"><input type="checkbox" name="beta" id="beta"><span>Je veux bien tester l’app avant sa sortie</span></label>
+      <input class="trap" name="site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="primary" type="submit">Me prévenir</button>
+    </form>
+    <p id="heard" aria-live="polite"></p>
+    <p class="fine js-only" id="fine">Ton adresse sert à cela et à rien d’autre. <a href="/confidentialite">Confidentialité</a></p>
+    <p class="nojs-note">Sans JavaScript, ce formulaire ne marche pas. Pour demander ce message, l’adresse de contact est sur la page <a href="/aide">Aide</a>.</p>
   </div>
 </section>
 

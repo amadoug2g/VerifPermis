@@ -16,7 +16,7 @@ L’examinateur lit les deux derniers chiffres du compteur kilométrique. Ce num
 
 ## Ce qui existe aujourd’hui
 
-- **Sur le web** : la page d’accueil permet de jouer des scénarios en entier, sans compte et sans rien enregistrer. Il n’y a pas de correction par une IA en ligne.
+- **Sur le web** : la page d’accueil permet de jouer des scénarios en entier, sans compte et sans rien enregistrer. Il n’y a pas de correction par une IA en ligne. Un formulaire permet de demander un e-mail à la sortie de l’application.
 - **Sur iPhone** : l’application, avec les 100 scénarios et les révisions, est en préparation pour TestFlight. Elle n’est pas sur l’App Store.
 
 ## Les limites
@@ -33,7 +33,7 @@ De la banque des vérifications du permis B publiée par la Délégation à la s
 
 ### Technique
 
-- Site : HTML, CSS et JavaScript sans framework, pages statiques sur Cloudflare Pages.
+- Site : HTML, CSS et JavaScript sans framework, pages statiques sur Cloudflare Pages, avec une seule fonction (`pages/functions/api/tell.js`) pour le formulaire. Elle envoie un e-mail par Resend ; ses secrets `RESEND_KEY`, `MAIL_TO` et `MAIL_FROM` (facultatif) se règlent dans le projet Pages.
 - Application iPhone : SwiftUI.
 - Dans le dépôt, non publié : l’ancien entraînement web (Vite) et sa correction par l’IA (Cloudflare Workers AI).
 

@@ -181,7 +181,7 @@ const data = {
 const demo = OPEN_SCENARIOS !== 'all', n = playable.length;
 const copy = demo ? {
   train: `Essayer les ${n} exemples`,
-  offer: `Essaie ici ${n} scénarios d’exemple. Les 100 arrivent dans l’app iPhone.`,
+  offer: `Essaie ici ${n} scénarios d’exemple. <a href="#sortie">Les 100 arrivent dans l’app iPhone</a>.`,
   anywhere: `${n} scénarios d’exemple sur cette page, sur Android aussi.`,
   search: `${PRODUCT_NAME}, pour les questions orales du permis B. Tourne la clé, essaie ${n} scénarios d’exemple et découvre comment l’app iPhone fait apprendre les 100.`,
   description: `Au permis B, les deux derniers chiffres du compteur choisissent tes trois questions. Essaie ${n} scénarios d’exemple dans ton navigateur.`,
@@ -189,7 +189,7 @@ const copy = demo ? {
   card: `${n} scénarios à essayer ici.<br>Les 100 arrivent sur iPhone.`,
 } : {
   train: 'T’entraîner maintenant',
-  offer: 'Entraîne-toi gratuitement. Bientôt sur iPhone.',
+  offer: 'Entraîne-toi gratuitement. <a href="#sortie">Bientôt sur iPhone</a>.',
   anywhere: `${n} scénarios à jouer sur cette page, sur Android aussi.`,
   search: `${PRODUCT_NAME}, pour s’entraîner gratuitement aux questions orales du permis B. Tourne la clé, joue un vrai scénario et découvre comment apprendre les 100 avant l’examen.`,
   description: `Au permis B, les deux derniers chiffres du compteur choisissent tes trois questions. Joue ${n} scénarios gratuitement dans ton navigateur.`,
