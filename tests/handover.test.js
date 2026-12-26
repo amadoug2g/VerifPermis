@@ -114,10 +114,10 @@ describe('handover', () => {
 describe('landing page on the new address', () => {
   const html = readFileSync(new URL('../public/trois-points/index.html', import.meta.url), 'utf8')
 
-  it('is rewritten to the new addresses', () => {
+  it('names the new address, and leads to no other', () => {
     const out = rewriteLanding(html)
     expect(out).toContain('<link rel="canonical" href="https://100verifs.pages.dev/">')
-    expect(out).toContain('href="/entrainement/"')
+    expect(out).not.toContain('/entrainement')
     expect(out).not.toContain('verif-permis')
   })
 

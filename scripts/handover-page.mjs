@@ -1,6 +1,6 @@
 // The page left at an old address: it sends the learner to the same page of the new one,
-// with their progress in the URL fragment. Used by build-old.mjs (Worker) and
-// build-handover.mjs (former Pages project).
+// with their progress in the URL fragment. Belongs to the retired web trainer: nothing published
+// uses it, the former addresses only redirect (redirects.mjs). Kept, with its tests.
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';

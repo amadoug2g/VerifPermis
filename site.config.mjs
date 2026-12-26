@@ -10,7 +10,9 @@ export const TAGLINE = 'Révise les questions de vérification pour assurer le j
 export const CONTACT = 'amadoug.uk@gmail.com';
 
 // The scenarios the site offers: 'all', or a list of numbers. Nothing is removed from the
-// repository: those left out are only left out of what is built and of what the API grades.
+// repository: those left out are only left out of what is built. On the web that is the landing
+// page, which plays those of the list that have a gesture, two memory questions and no note
+// (landing/playable.mjs). The trainer's code reads the same setting, but it is not published.
 // All hundred until the app is on the App Store. To offer three examples, use instead:
 //   export const OPEN_SCENARIOS = ['01', '12', '15'];
 //   (12: under the bonnet, the landing page's full example; 15: a warning lamp, its first

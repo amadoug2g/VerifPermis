@@ -1,26 +1,11 @@
+# Former address of the Worker "verif-permis": redirects to the new one, nothing else.
 name = "verif-permis"
-main = "worker.js"
 compatibility_date = "2024-11-01"
 
-# A deploy of this Worker publishes the hand-over page, and fails while the new
-# address is not official. `wrangler dev` just builds the trainer.
+# A deploy fails while the new address is not official (scripts/wrangler-build.mjs).
 [build]
 command = "node scripts/wrangler-build.mjs"
-watch_dir = ["src", "public"]
 
-# ── Assets statiques (build Vite) ─────────────────────────────────────────
+# scripts/build-old.mjs writes the _redirects file here.
 [assets]
 directory = "./dist"
-binding = "ASSETS"
-html_handling = "auto-trailing-slash"
-not_found_handling = "single-page-application"
-
-# ── Binding Workers AI (gratuit, 10k neurons/jour) ────────────────────────
-[ai]
-binding = "AI"
-
-# ── Limite par visiteur (déployer workers/limiter en premier) ─────────────
-[[durable_objects.bindings]]
-name = "LIMITER"
-class_name = "Limiter"
-script_name = "troispoints-limiter"

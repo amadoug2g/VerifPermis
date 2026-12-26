@@ -332,7 +332,9 @@
   /* ---------- the end ---------- */
   onceSeen($('night'), () => $('night').classList.add('seen'), 0.25);
   onceSeen($('sig'), () => $('sig').classList.add('ink'), 0.6);
-  $('again').addEventListener('click', () => {
+  // The last button: another scenario, on the table above.
+  $('train').addEventListener('click', (e) => {
+    e.preventDefault();
     another();
     $('points').scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
     focusHeading();

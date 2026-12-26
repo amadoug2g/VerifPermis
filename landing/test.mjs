@@ -2,10 +2,7 @@
 import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
-import { readFile, mkdir, mkdtemp, rm, stat } from 'node:fs/promises';
-import { execFileSync } from 'node:child_process';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { readFile, mkdir, stat } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { extname } from 'node:path';
 
@@ -13,18 +10,19 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const { OPEN_SCENARIOS, PRODUCT_NAME, TAGLINE } = await import('../site.config.mjs');
 const demo = OPEN_SCENARIOS !== 'all';
 const { renderPages } = await import('../scripts/pages.mjs');
+const { PLAY } = await import('../scripts/redirects.mjs');
 const root = fileURLToPath(new URL('dist', import.meta.url));
 const shots = process.argv[2];
 const types = { '.html': 'text/html; charset=utf-8', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.js': 'text/javascript', '.png': 'image/png', '.ico': 'image/x-icon' };
-// the trainer and the two text pages, as build-site serves them next to the landing page
-const trainer = await mkdtemp(join(tmpdir(), 'trainer-'));
-execFileSync(fileURLToPath(new URL('../node_modules/.bin/vite', import.meta.url)), ['build', '--base=/entrainement/', '--outDir', trainer, '--logLevel', 'silent'], { cwd: fileURLToPath(new URL('..', import.meta.url)) });
+// the two text pages and the redirects of the retired trainer, as build-site serves them
 const pages = renderPages();
 const server = createServer(async (req, res) => {
-  const path = req.url.split(/[?#]/)[0].replace(/\/$/, '/index.html');
+  const asked = req.url.split(/[?#]/)[0];
+  if (/^\/entrainement(\/|$)/.test(asked)) return res.writeHead(302, { location: PLAY }).end();
+  const path = asked.replace(/\/$/, '/index.html');
   try {
     const page = pages[path.slice(1) + '.html'];
-    const body = page ?? await readFile(path.startsWith('/entrainement/') ? join(trainer, path.slice('/entrainement/'.length)) : root + path);
+    const body = page ?? await readFile(root + path);
     res.writeHead(200, { 'content-type': types[page ? '.html' : extname(path)] }).end(body);
   }
   catch { res.writeHead(404).end(); }
@@ -67,21 +65,18 @@ async function slides(width) {
 
 // Every page asks its own origin for everything, and late fonts never move the text.
 async function ownOrigin() {
-  for (const path of ['', 'confidentialite', 'aide', 'entrainement/']) {
+  for (const path of ['', 'confidentialite', 'aide']) {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
     const page = await context.newPage();
     const asked = [];
     context.on('request', (r) => asked.push(r.url()));
     await page.goto(url + path, { waitUntil: 'networkidle' });
-    // to the bottom, for whatever loads late, then through the trainer's screens
+    // to the bottom, for whatever loads late
     for (let y = 0; y < 8000; y += 600) await page.mouse.wheel(0, 600);
-    if (path === 'entrainement/') { await page.click('#btn-review'); await page.click('#btn-start-review'); assert.equal(await page.locator('.photo-hint').count(), 0); }
     await page.waitForTimeout(400);
     assert.deepEqual(asked.filter((u) => !u.startsWith(url) && !u.startsWith('data:')), [], `/${path}`);
-    if (path !== 'entrainement/') {
-      const own = await page.evaluate(async () => { await document.fonts.ready; return [...document.fonts].filter((f) => f.status === 'loaded').length; });
-      assert.ok(own >= 2, `/${path}: ${own} fonts loaded`);
-    }
+    const own = await page.evaluate(async () => { await document.fonts.ready; return [...document.fonts].filter((f) => f.status === 'loaded').length; });
+    assert.ok(own >= 2, `/${path}: ${own} fonts loaded`);
     await context.close();
   }
   for (const path of ['', 'aide']) {
@@ -96,7 +91,19 @@ async function ownOrigin() {
     assert.deepEqual(await at(), before, `/${path}: late fonts moved the text`);
     await context.close();
   }
-  return 'no third party, no font shift';
+  // an old link to the trainer arrives on the playable scenario, and finds it at the top
+  for (const [width, height] of [[390, 844], [1440, 900]]) {
+    const context = await browser.newContext({ viewport: { width, height } });
+    const page = await context.newPage();
+    await page.goto(url + 'entrainement/', { waitUntil: 'load' });
+    assert.equal(page.url(), url + '#points');
+    await page.waitForTimeout(3500);
+    const top = await page.locator('#points').evaluate((n) => n.getBoundingClientRect().top);
+    assert.ok(Math.abs(top) <= 2, `${width}: the playable scenario is at ${top}px`);
+    if (shots) await page.screenshot({ path: `${shots}/from-trainer-${width}.png` });
+    await context.close();
+  }
+  return 'no third party, no font shift, the old trainer address arrives on the scenario';
 }
 
 // The key is the page's main action: it and its label show on a first screen, before and after a
@@ -382,7 +389,7 @@ async function journey(width) {
   // every replay draws another scenario, with its own drawing, among those the site offers
   const seen = [await page.textContent('#num')];
   for (let i = 0; i < 6; i++) {
-    await page.click('#again');
+    await page.click('#train');
     seen.push(await page.textContent('#num'));
     assert.ok((await page.locator('.zone').count()) > 4);
     assert.notEqual(seen.at(-1), seen.at(-2));
@@ -394,7 +401,8 @@ async function journey(width) {
   assert.equal(await page.textContent('.end .primary'), demo ? `Essayer les ${OPEN_SCENARIOS.length} exemples` : 'T’entraîner maintenant');
   assert.match(await page.textContent('#h-end'), /Aucun ne te surprendra\.$/);
   assert.equal(await page.locator('.end .primary, .end .ghost').count(), 1);
-  assert.equal(await page.getAttribute('#train', 'href'), '/');
+  assert.equal(await page.getAttribute('#train', 'href'), '#points');
+  assert.equal(await page.locator('a[href="/"], a[href*="entrainement"]').count(), 0);
   // slider
   await page.locator('#days').fill('3');
   assert.ok(+(await page.textContent('#sure')) < 30);
@@ -481,5 +489,4 @@ try {
 } finally {
   await browser.close();
   server.close();
-  await rm(trainer, { recursive: true, force: true });
 }

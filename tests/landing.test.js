@@ -8,6 +8,7 @@ import { resolve, dirname, sep } from 'path'
 import { fileURLToPath } from 'url'
 import { describe, it, expect } from 'vitest'
 import { BASE_URL } from '../landing/base.mjs'
+import { playableScenarios } from '../landing/playable.mjs'
 import { PRODUCT_NAME, TAGLINE, OPEN_SCENARIOS, isOpen } from '../site.config.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../public/trois-points')
@@ -23,8 +24,8 @@ const localFiles = () => {
     refs.push(...(name === 'srcset' ? value.split(',').map(v => v.trim().split(/\s+/)[0]) : [value]))
   }
   for (const [, value] of markup.matchAll(/url\(\s*['"]?([^'")]+)/g)) refs.push(value)
-  // "/" is the trainer, "#..." stays in the page, "data:" and "https:" are not local files.
-  return [...new Set(refs.filter(r => r && !['/', '/confidentialite', '/aide'].includes(r) && !/^(#|%23|data:|https?:)/.test(r)))]
+  // "#..." stays in the page, "data:" and "https:" are not local files.
+  return [...new Set(refs.filter(r => r && !['/confidentialite', '/aide'].includes(r) && !/^(#|%23|data:|https?:)/.test(r)))]
 }
 
 const isFile = (path) => existsSync(path) && statSync(path).isFile()
@@ -82,8 +83,17 @@ describe('published landing page', () => {
     expect(markup).toContain('href="/aide"')
   })
 
-  it('links to the trainer', () => {
-    expect(markup).toMatch(/<a [^>]*href="\/"[^>]*>(T’entraîner maintenant|Essayer les \d+ exemples)<\/a>/)
+  it('leads to its own playable scenario, and never to the retired trainer', () => {
+    expect(markup).toMatch(/<a [^>]*href="#points"[^>]*>(T’entraîner maintenant|Essayer les \d+ exemples)<\/a>/)
+    expect(markup).toContain('id="points"')
+    expect(markup).not.toMatch(/href="(\/|[^"]*entrainement[^"]*)"/)
+  })
+
+  it('gives the true number of scenarios it can play, and promises no AI on the web', () => {
+    const n = JSON.parse(html.match(/"playable":(\[[^\]]*\])/)[1]).length
+    expect(n).toBe(playableScenarios().length)
+    if (OPEN_SCENARIOS === 'all') expect(markup).toContain(`${n} scénarios à jouer sur cette page`)
+    expect(markup.replace(/<style>[\s\S]*?<\/style>/g, '')).not.toMatch(/\bIA\b|intelligence artificielle|sur le site<\/a>/i)
   })
 
   it('claims no App Store download', () => {

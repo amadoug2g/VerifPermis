@@ -87,8 +87,6 @@ h1 { font-size: clamp(1.9rem, 3.9vw, 3.5rem); max-width: 22em; text-align: cente
 .hint { color: var(--soft); }
 .hint.good { color: var(--green); } .hint.bad { color: var(--amber); }
 .next { display: inline-flex; align-items: center; min-height: 44px; color: var(--white); font-weight: 700; text-underline-offset: 5px; }
-.tosite { display: flex; align-items: center; width: fit-content; min-height: 44px; color: var(--soft); text-underline-offset: 5px; }
-#more[hidden] + .tosite { display: none; }
 summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
 .ignition { align-self: start; text-align: center; font-size: .8125rem; color: var(--soft); }
 /* Both labels share one cell: the longer one sets the room, so nothing moves with the state. */
@@ -327,7 +325,6 @@ footer { border-top: 1px solid var(--line); padding: 28px var(--pad) max(28px, e
   .lamp svg { width: 45px; }
   .column { grid-template-columns: minmax(0, 1fr); margin-top: 8px; gap: 8px; text-align: center; padding: 0 8px; }
   .column .ask { order: 1; }
-  .tosite { margin-inline: auto; }
   .ignition { order: 0; display: flex; align-items: center; justify-content: center; gap: 22px; }
   #key { width: 76px; height: 76px; margin: 0; }
   .official { margin: 4px 0; }

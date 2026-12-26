@@ -6,7 +6,8 @@ import { cp, readFile, writeFile, mkdir, rm, readdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { BASE_URL } from './base.mjs';
 import { FONTS, fontHead } from './fonts.mjs';
-import { PRODUCT_NAME, TAGLINE, OPEN_SCENARIOS, isOpen } from '../site.config.mjs';
+import { PRODUCT_NAME, TAGLINE, OPEN_SCENARIOS } from '../site.config.mjs';
+import { playableScenarios } from './playable.mjs';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
@@ -97,10 +98,7 @@ const img = (id, alt, sizes) => `<img src="img/${id}-600.webp" srcset="img/${id}
 
 
 /* ---------- the playable scenarios: 12 first, then others with a gesture, two memory questions and no note ---------- */
-const playable = content.scenarios.filter((s) => {
-  const [a, b, c] = s.questions.map(q);
-  return isOpen(s.number) && a.kind === 'tap' && b.kind === 'recall' && c.kind === 'recall' && ![a, b, c].some((x) => x.note);
-}).map((s) => s.number);
+const playable = playableScenarios();
 const FIRST = '12';
 // The page's own examples: the hero asks scenario 15, the full example is 12.
 for (const n of [FIRST, '15']) if (!playable.includes(n)) throw new Error('scenario ' + n + ' must be open and playable');
@@ -177,12 +175,13 @@ const data = {
   hero: { target: hero.targets[0], why: typo(hero.why) },
   names, name: PRODUCT_NAME, scenarios: scenarios.map((s) => s.map((id) => ids.indexOf(id))), playable, bank, scenes, first: FIRST, numbers: content.scenarios.map((s) => s.number),
 };
-// What the page promises depends on how much the site offers.
-const demo = OPEN_SCENARIOS !== 'all', n = demo ? OPEN_SCENARIOS.length : 100;
+// What the page promises depends on how much the site offers. On the web there is this page
+// only: the number is that of the scenarios it can play.
+const demo = OPEN_SCENARIOS !== 'all', n = playable.length;
 const copy = demo ? {
   train: `Essayer les ${n} exemples`,
   offer: `Essaie ici ${n} scénarios d’exemple. Les 100 arrivent dans l’app iPhone.`,
-  anywhere: `${n} scénarios d’exemple, dans ton navigateur, sur Android aussi.`,
+  anywhere: `${n} scénarios d’exemple sur cette page, sur Android aussi.`,
   search: `${PRODUCT_NAME}, pour les questions orales du permis B. Tourne la clé, essaie ${n} scénarios d’exemple et découvre comment l’app iPhone fait apprendre les 100.`,
   description: `Au permis B, les deux derniers chiffres du compteur choisissent tes trois questions. Essaie ${n} scénarios d’exemple dans ton navigateur.`,
   ogdescription: `${TAGLINE} ${n} scénarios à essayer ici, les 100 dans l’app iPhone.`,
@@ -190,11 +189,11 @@ const copy = demo ? {
 } : {
   train: 'T’entraîner maintenant',
   offer: 'Entraîne-toi gratuitement. Bientôt sur iPhone.',
-  anywhere: 'Dans ton navigateur, sur Android aussi.',
+  anywhere: `${n} scénarios à jouer sur cette page, sur Android aussi.`,
   search: `${PRODUCT_NAME}, pour s’entraîner gratuitement aux questions orales du permis B. Tourne la clé, joue un vrai scénario et découvre comment apprendre les 100 avant l’examen.`,
-  description: 'Au permis B, les deux derniers chiffres du compteur choisissent tes trois questions. Entraîne-toi gratuitement dans ton navigateur.',
-  ogdescription: `${TAGLINE} Les questions orales du permis B, gratuitement, dans ton navigateur.`,
-  card: 'Les questions orales du permis B,<br>gratuitement, dans ton navigateur.',
+  description: `Au permis B, les deux derniers chiffres du compteur choisissent tes trois questions. Joue ${n} scénarios gratuitement dans ton navigateur.`,
+  ogdescription: `${TAGLINE} ${n} scénarios à jouer gratuitement dans ton navigateur.`,
+  card: `${n} scénarios à jouer,<br>gratuitement, dans ton navigateur.`,
 };
 // The slogan is one sentence; where there is room for two lines, it breaks before « pour ».
 const headline = esc(TAGLINE).replace(' pour ', ' <br>pour ');

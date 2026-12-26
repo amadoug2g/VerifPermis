@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url'
 import { build } from 'vite'
 import { CONTACT, OPEN_SCENARIOS, isOpen } from '../site.config.mjs'
 import { openScenarios } from '../scripts/open-scenarios.mjs'
+import { playableScenarios } from '../landing/playable.mjs'
 import { renderPages, lacksContact } from '../scripts/pages.mjs'
 import { handleEvaluate, openKeys } from '../server/evaluate.js'
 import { SCENARIOS } from '../src/data/scenarios.js'
@@ -77,8 +78,11 @@ describe('/api/evaluate', () => {
 
 describe('privacy and help pages', () => {
   it('say how many scenarios the site holds, only when it is a few', () => {
-    expect(renderPages({ open: FEW })['aide.html']).toContain('que 3 scénarios')
-    expect(renderPages({ open: 'all' })['aide.html']).not.toContain('scénarios sur le site')
+    const few = playableScenarios(FEW).length, all = playableScenarios('all').length
+    expect(few).toBeGreaterThan(0)
+    expect(all).toBeGreaterThan(few)
+    expect(renderPages({ open: FEW })['aide.html']).toContain(`jouer ${few} scénarios d’exemple en entier`)
+    expect(renderPages({ open: 'all' })['aide.html']).toContain(`jouer ${all} scénarios en entier`)
   })
 
   it('show a placeholder while there is no contact, and the contact once there is one', () => {

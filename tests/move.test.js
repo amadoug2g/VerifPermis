@@ -1,18 +1,21 @@
 /**
- * move.test.js : the move to the new address. Order of the deployment, the hand-over
- * from both old addresses, and the former name gone from everything a visitor reads.
+ * move.test.js : the move to the new address. Order of the deployment, the hand-over pages
+ * (kept with the retired trainer, no longer published), and the former name gone from
+ * everything a visitor reads. What is published now is checked by retire.test.js.
  */
 import { describe, it, expect, beforeAll, afterAll } from 'vitest'
 import { execFileSync } from 'node:child_process'
 import { readFileSync, readdirSync, mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join, relative } from 'node:path'
+import { writeFile } from 'node:fs/promises'
+import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { runInNewContext } from 'node:vm'
 import { collect, pack, unpack, importInto, hasImported, PARAM } from '../src/utils/handover.js'
 import { NEW_ADDRESS, OLD_ADDRESSES, PAGES_PROJECT } from '../scripts/addresses.mjs'
 import { ensureProject } from '../scripts/ensure-pages-project.mjs'
 import { renderPages } from '../scripts/pages.mjs'
+import { writeHandover } from '../scripts/handover-page.mjs'
 import { PRODUCT_NAME } from '../site.config.mjs'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
@@ -22,13 +25,12 @@ describe('order of the deployment (ci.yml)', () => {
   const ci = read('.github/workflows/ci.yml')
   const steps = [
     'node scripts/ensure-pages-project.mjs',
-    'working-directory: workers/limiter',
     'npm run build:site',
     'working-directory: pages\n',
     `scripts/check-new-address.sh ${NEW_ADDRESS.slice(0, -1)} --official`,
     'npm run build:handover',
     'working-directory: pages-handover',
-    'name: Hand the Worker',
+    'name: Redirect the Worker',
   ]
 
   it('creates and verifies the project, deploys, checks, and only then touches the old addresses', () => {
@@ -116,13 +118,22 @@ const records = (s) => [json(s, 'permis_history').length, json(s, 'permis_attemp
 
 describe('hand-over pages', () => {
   let tmp, worker, pages
-  beforeAll(() => {
+  beforeAll(async () => {
     tmp = mkdtempSync(join(tmpdir(), 'move-'))
     worker = join(tmp, 'worker')
     pages = join(tmp, 'pages')
-    for (const [script, out] of [['build-old', worker], ['build-handover', pages]]) {
-      execFileSync(process.execPath, [join(root, `scripts/${script}.mjs`)], { env: { ...process.env, OUT_DIR: relative(root, out) } })
-    }
+    await writeHandover(worker, { target: NEW_ADDRESS, from: 'worker', home: '/entrainement/', absorb: false }, {
+      'index.html': '/entrainement/',
+      'trois-points/index.html': '/',
+    })
+    await writeHandover(pages, { target: NEW_ADDRESS, from: 'pages', home: '/', absorb: true }, {
+      'index.html': '/',
+      'entrainement/index.html': '/entrainement/',
+      'confidentialite.html': '/confidentialite',
+      'aide.html': '/aide',
+      '404.html': '/',
+    })
+    await writeFile(join(pages, '_headers'), '/*\n  X-Robots-Tag: noindex\n')
   })
   afterAll(() => rmSync(tmp, { recursive: true, force: true }))
 

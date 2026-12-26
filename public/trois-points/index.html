@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>100 Vérifs · Les questions orales du permis B</title>
 <meta name="claude:search" content="100 Vérifs, pour s’entraîner gratuitement aux questions orales du permis B. Tourne la clé, joue un vrai scénario et découvre comment apprendre les 100 avant l’examen.">
-<meta name="description" content="Au permis B, les deux derniers chiffres du compteur choisissent tes trois questions. Entraîne-toi gratuitement dans ton navigateur.">
+<meta name="description" content="Au permis B, les deux derniers chiffres du compteur choisissent tes trois questions. Joue 66 scénarios gratuitement dans ton navigateur.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="100 Vérifs · Les questions orales du permis B">
-<meta property="og:description" content="Révise les questions de vérification pour assurer le jour J. Les questions orales du permis B, gratuitement, dans ton navigateur.">
+<meta property="og:description" content="Révise les questions de vérification pour assurer le jour J. 66 scénarios à jouer gratuitement dans ton navigateur.">
 <meta property="og:url" content="https://100verifs.pages.dev/">
 <meta property="og:image" content="https://100verifs.pages.dev/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -107,8 +107,6 @@ box-shadow: inset 0 2px 0 #c4d0ea80, inset 0 16px 24px #dbe6ff12, inset 0 -12px 
 .hint { color: var(--soft); }
 .hint.good { color: var(--green); } .hint.bad { color: var(--amber); }
 .next { display: inline-flex; align-items: center; min-height: 44px; color: var(--white); font-weight: 700; text-underline-offset: 5px; }
-.tosite { display: flex; align-items: center; width: fit-content; min-height: 44px; color: var(--soft); text-underline-offset: 5px; }
-#more[hidden] + .tosite { display: none; }
 summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
 .ignition { align-self: start; text-align: center; font-size: .8125rem; color: var(--soft); }
 #keylabel { display: grid; }
@@ -324,7 +322,6 @@ h2 { font-size: 1.5rem; }
 .lamp svg { width: 45px; }
 .column { grid-template-columns: minmax(0, 1fr); margin-top: 8px; gap: 8px; text-align: center; padding: 0 8px; }
 .column .ask { order: 1; }
-.tosite { margin-inline: auto; }
 .ignition { order: 0; display: flex; align-items: center; justify-content: center; gap: 22px; }
 #key { width: 76px; height: 76px; margin: 0; }
 .official { margin: 4px 0; }
@@ -396,7 +393,6 @@ h2 { font-size: clamp(1.65rem, 3vw, 2.5rem); }
         <p class="hint js-only" id="hint" aria-live="polite">Touche le bon voyant, juste au-dessus.</p>
         <noscript><details><summary>Voir la réponse</summary><p>La petite burette rouge. Si elle s’allume en roulant, arrête-toi dès que possible et coupe le moteur.</p></details></noscript>
         <a class="next js-only" id="more" href="#points" hidden>Jouer un scénario en entier</a>
-        <a class="tosite js-only" href="/">T’entraîner sur le site</a>
       </div>
       <div class="ignition js-only">
         <button type="button" id="key" aria-describedby="keylabel">
@@ -532,11 +528,10 @@ h2 { font-size: clamp(1.65rem, 3vw, 2.5rem); }
   </div>
   <div class="endtext">
     <h2 id="h-end">Le jour de l’examen, il lira deux chiffres. Aucun ne te surprendra.</h2>
-    <p class="go"><a class="primary" id="train" href="/">T’entraîner maintenant</a></p>
-    <p class="anywhere">Dans ton navigateur, sur Android aussi.</p>
+    <p class="go"><a class="primary" id="train" href="#points">T’entraîner maintenant</a></p>
+    <p class="anywhere">66 scénarios à jouer sur cette page, sur Android aussi.</p>
     <div class="actions js-only">
       <button type="button" class="textlink" id="share">Partager la page</button>
-      <button type="button" class="textlink" id="again">Jouer un autre scénario</button>
     </div>
     <p id="shared" aria-live="polite"></p>
     <input id="link" type="text" readonly aria-label="Adresse de la page" hidden>
@@ -927,7 +922,9 @@ function simulate(scenarios, days, perDay) {
   /* ---------- the end ---------- */
   onceSeen($('night'), () => $('night').classList.add('seen'), 0.25);
   onceSeen($('sig'), () => $('sig').classList.add('ink'), 0.6);
-  $('again').addEventListener('click', () => {
+  // The last button: another scenario, on the table above.
+  $('train').addEventListener('click', (e) => {
+    e.preventDefault();
     another();
     $('points').scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
     focusHeading();

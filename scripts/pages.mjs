@@ -3,8 +3,11 @@
 import { CONTACT, OPEN_SCENARIOS, PRODUCT_NAME } from '../site.config.mjs';
 import { NEW } from './rewrite-landing.mjs';
 import { fontHead } from '../landing/fonts.mjs';
+import { playableScenarios } from '../landing/playable.mjs';
+import { OLD_ADDRESSES } from './addresses.mjs';
+import { PLAY } from './redirects.mjs';
 
-const UPDATED = '25 décembre 2026';
+const UPDATED = '26 décembre 2026';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const typo = (s) => s.replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
 
@@ -50,7 +53,7 @@ footer{border-top:1px solid #2C3138;margin-top:48px;padding-top:12px;padding-bot
 <main>
 ${typo(body)}
 </main>
-<footer><a href="/">Accueil</a><a href="/entrainement/">T’entraîner</a><a href="/confidentialite">Confidentialité</a><a href="/aide">Aide</a></footer>
+<footer><a href="/">Accueil</a><a href="${PLAY}">T’entraîner</a><a href="/confidentialite">Confidentialité</a><a href="/aide">Aide</a></footer>
 </body>
 </html>
 `;
@@ -60,9 +63,11 @@ export const lacksContact = (contact = CONTACT, argv = process.argv) => !contact
 
 export function renderPages({ contact = CONTACT, open = OPEN_SCENARIOS } = {}) {
   const demo = open !== 'all';
+  const n = playableScenarios(open).length;
+  const formerPages = new URL(OLD_ADDRESSES.pages).host;
   const privacy = `<h1>Confidentialité</h1>
 <p>Mise à jour : ${UPDATED}.</p>
-<p><b>En bref : pas de compte, pas de publicité, pas de mesure d’audience. L’app ne collecte rien. Sur le site, une réponse n’est envoyée que si la correction par l’IA est demandée.</b></p>
+<p><b>En bref : pas de compte, pas de publicité, pas de mesure d’audience. L’app ne collecte rien. Le site n’enregistre rien dans ton navigateur et n’envoie aucune réponse.</b></p>
 
 <h2>L’app iPhone</h2>
 <p>Elle n’envoie rien et fonctionne sans réseau. Elle garde sur ton iPhone :</p>
@@ -72,19 +77,22 @@ export function renderPages({ contact = CONTACT, open = OPEN_SCENARIOS } = {}) {
 </ul>
 <p>Le rappel est une notification programmée par l’iPhone lui-même, sans serveur. Si la sauvegarde de l’iPhone est activée, sur iCloud ou sur un ordinateur, elle peut contenir ces données.</p>
 
-<h2>Le site : ce qui reste dans ton navigateur</h2>
-<p>Le site d’entraînement enregistre dans ton navigateur (stockage local) tes scores, ton historique, tes dates de révision, la séance en cours, les réponses soumises à la correction et le thème clair ou sombre. Il ne pose pas de cookie. La page d’accueil n’enregistre rien de nouveau : après un passage par une ancienne adresse, elle reprend seulement la progression qui s’y trouvait.</p>
-<p>Depuis une ancienne adresse du site, la progression passe d’une adresse à l’autre dans la partie du lien située après le signe #, que le navigateur n’envoie à aucun serveur.</p>
+<h2>Le site aujourd’hui</h2>
+<p>La page d’accueil permet de jouer des scénarios. Ce qui y est touché ou coché reste dans la page et disparaît à sa fermeture. Le site ne pose pas de cookie et n’écrit rien dans le stockage de ton navigateur.</p>
 
-<h2>La correction par l’IA</h2>
-<p>Uniquement après un appui sur « Évaluer par l’IA », le site envoie la question, la réponse officielle et le texte saisi à notre serveur, chez Cloudflare. Un modèle d’IA de Cloudflare (Workers AI) les lit pour corriger la réponse. Notre code n’enregistre pas ta réponse sur le serveur. N’écris rien de personnel dans ce champ.</p>
-<p>Pour éviter les abus, le serveur calcule une empreinte (un hachage) de ton adresse IP et compte tes demandes avec. Une empreinte n’est pas anonyme au sens de la loi. Le compteur est effacé juste après la fin de la journée (heure UTC). Sans correction par l’IA, ce compteur n’existe pas.</p>
+<h2>L’ancien entraînement sur le web : ce qui reste chez toi</h2>
+<p>Le site a proposé un entraînement avec des réponses écrites. Il a été retiré. S’il a servi dans ton navigateur, des données y sont encore, sur ton appareil seulement : scores, historique, dates de révision, séance en cours, réponses soumises à la correction et thème clair ou sombre. Plus aucune page du site ne les lit ni ne les envoie.</p>
+<p>Pour les effacer, supprime dans les réglages de ton navigateur les données des sites ${new URL(NEW).host} et, pour les adresses précédentes, ${formerPages} et celle qui finit par workers.dev. Effacer toutes les données de navigation les supprime aussi.</p>
+
+<h2>L’ancienne correction par l’IA</h2>
+<p>Elle est arrêtée : le site n’envoie plus de réponse à une IA. Quand une correction était demandée, la question, la réponse officielle et le texte saisi passaient par notre serveur, chez Cloudflare, et un modèle d’IA de Cloudflare (Workers AI) les lisait. Notre code n’enregistrait pas ta réponse sur le serveur.</p>
+<p>Pour éviter les abus, le serveur comptait les demandes avec une empreinte (un hachage) de l’adresse IP. Une empreinte n’est pas anonyme au sens de la loi. Ce compteur était effacé juste après la fin de la journée (heure UTC).</p>
 
 <h2>L’hébergeur</h2>
 <p>Le site est hébergé par Cloudflare, qui reçoit ton adresse IP pour t’envoyer les pages et tient ses propres journaux techniques, selon ses règles et ses durées.</p>
 
 <h2>Tout effacer</h2>
-<p>Sur l’iPhone, « Remettre à zéro » dans les Réglages de l’app efface ta progression. Supprimer l’app efface tout ce qu’elle a enregistré sur l’appareil. Sur le site, efface les données de ce site dans les réglages de ton navigateur. Le bouton « Effacer » de l’historique ne vide que l’historique.</p>
+<p>Sur l’iPhone, « Remettre à zéro » dans les Réglages de l’app efface ta progression. Supprimer l’app efface tout ce qu’elle a enregistré sur l’appareil. Pour le site, seules les données de l’ancien entraînement peuvent rester : voir plus haut.</p>
 
 <h2>Tes droits</h2>
 <p>Pour voir, corriger ou effacer les données qui te concernent, ou t’opposer à leur traitement, écris à ${contactLine(contact)}.</p>
@@ -96,13 +104,12 @@ export function renderPages({ contact = CONTACT, open = OPEN_SCENARIOS } = {}) {
 <p>Il lit les deux derniers chiffres du compteur kilométrique, de 00 à 99. Ce numéro désigne trois questions : une vérification sur la voiture, une de sécurité routière, une de premiers secours.</p>
 
 <h2>Comment sont comptés les points ?</h2>
-<p>Un point par question, trois au maximum. Dans l’app, pour montrer une pièce, seul le premier essai compte. Pour les réponses à dire, compare avec les points attendus et coche les points cités. Sur le site, note ta réponse ou demande une correction à l’IA, qui peut se tromper.</p>
-${demo ? `
-<h2>Pourquoi n’y a-t-il que ${open.length} scénarios sur le site ?</h2>
-<p>Ce sont des exemples pour essayer. Les 100 arrivent dans l’app iPhone.</p>
-` : ''}
+<p>Un point par question, trois au maximum. Dans l’app, pour montrer une pièce, seul le premier essai compte. Pour les réponses à dire, compare avec les points attendus et coche les points cités. La page d’accueil du site compte de la même façon.</p>
+<h2>Que peut-on faire sur le site ?</h2>
+<p>La <a href="${PLAY}">page d’accueil</a> permet de jouer ${n} scénarios${demo ? ' d’exemple' : ''} en entier, sans compte, et rien n’est enregistré. Les 100 scénarios et les révisions sont dans l’app iPhone, qui n’est pas encore dans l’App Store.</p>
+
 <h2>Comment tout remettre à zéro ?</h2>
-<p>Dans l’app : Réglages, puis « Remettre à zéro ». Sur le site : efface les données du site dans les réglages de ton navigateur.</p>
+<p>Dans l’app : Réglages, puis « Remettre à zéro ». Le site n’enregistre rien. Pour les données de l’ancien entraînement, voir <a href="/confidentialite">Confidentialité</a>.</p>
 
 <h2>Comment marche le rappel ?</h2>
 <p>Il n’existe que dans l’app. Active « Un rappel chaque jour » dans les Réglages et choisis l’heure. S’il ne sonne pas, vérifie que les notifications sont autorisées dans les Réglages de l’iPhone.</p>
@@ -123,7 +130,7 @@ ${demo ? `
 <p>${contactLine(contact)}. ${esc(PRODUCT_NAME)} est un projet indépendant, sans lien avec l’État.</p>`;
 
   return {
-    'confidentialite.html': page('confidentialite', 'Confidentialité', `Permis B : ce que ${PRODUCT_NAME} garde sur ton iPhone et dans ton navigateur, ce qui est envoyé et comment tout effacer.`, privacy),
+    'confidentialite.html': page('confidentialite', 'Confidentialité', `Permis B : ce que ${PRODUCT_NAME} garde sur ton iPhone, ce que fait le site et comment tout effacer.`, privacy),
     'aide.html': page('aide', 'Aide', `Les réponses aux questions sur ${PRODUCT_NAME}, pour le permis B : le tirage, les points, la remise à zéro, les rappels.`, help),
   };
 }
