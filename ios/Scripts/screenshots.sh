@@ -8,6 +8,10 @@ mkdir -p "$OUT"
 xcrun simctl install "$UDID" "$APP"
 xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 >/dev/null 2>&1 || true
 
+floor() { # png: the size under which it is blank, from the width and height of its header
+    od -An -tu1 -j16 -N8 "$1" | awk '{ print int(($1*16777216+$2*65536+$3*256+$4) * ($5*16777216+$6*65536+$7*256+$8) / 25) }'
+}
+
 shoot() { # name seed screen wait [extra]
     name="$1"; seed="$2"; screen="$3"; wait="$4"; shift 4
     xcrun simctl terminate "$UDID" $ID >/dev/null 2>&1 || true
@@ -15,11 +19,12 @@ shoot() { # name seed screen wait [extra]
         -AppleLanguages "(fr)" -AppleLocale fr_FR "$@" >/dev/null
     sleep "$wait"
     # On a loaded machine the app may not have drawn yet, and the picture is black with a
-    # status bar. Such a PNG weighs far less than any real screen: wait and take it again.
+    # status bar. Such a PNG weighs about 0.02 byte a pixel, a sparse sheet five times that:
+    # under one byte for 25 pixels, wait and take it again.
     tries=0
     while :; do
         xcrun simctl io "$UDID" screenshot --type=png "$OUT/$name.png" >/dev/null 2>&1
-        [ "$(wc -c < "$OUT/$name.png")" -ge 200000 ] && return 0
+        [ "$(wc -c < "$OUT/$name.png")" -ge "$(floor "$OUT/$name.png")" ] && return 0
         tries=$((tries + 1))
         if [ "$tries" -ge 15 ]; then
             echo "$name stayed blank" >&2
