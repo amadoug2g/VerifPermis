@@ -67,6 +67,7 @@ describe('the new address', () => {
       for (const [, url] of html.matchAll(/url\(\s*['"]?([^'")]+)/g)) refs.push(url)
       for (const ref of refs) {
         if (/^(data:|mailto:|%23)/.test(ref)) continue
+        if (ref === 'https://signed-ace.vercel.app/') continue // the signature
         if (/^https?:/.test(ref) && !ref.startsWith(NEW_ADDRESS)) throw new Error(`${page}: outside link ${ref}`)
         const url = new URL(ref, `${NEW_ADDRESS}${page === 'index.html' ? '' : page.replace('.html', '')}`)
         const target = file(url.pathname)

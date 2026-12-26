@@ -9,7 +9,8 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--asphalt); -webkit-text-size-adjust: 100%; }
-body { margin: 0; color: var(--white); font: 400 1rem/1.55 var(--sans); overflow-x: clip; }
+/* The body has the background too: the signature kit photographs the page with it. */
+body { margin: 0; background: var(--asphalt); color: var(--white); font: 400 1rem/1.55 var(--sans); overflow-x: clip; }
 h1, h2 { font-weight: 700; line-height: 1.12; letter-spacing: -.015em; margin: 0; text-wrap: balance; }
 h2 { font-size: clamp(1.65rem, 3.3vw, 2.75rem); }
 p { margin: 0; text-wrap: pretty; }
@@ -285,15 +286,11 @@ html:not(.js) .bulbs { display: none; }
 #shared { min-height: 1.5em; }
 #link { width: min(100%, 420px); margin-top: 10px; min-height: 48px; border-radius: 12px; border: 1px solid #4a515c; background: var(--surface); color: var(--white); font: 400 .875rem var(--mono); padding: 0 14px; }
 
-footer { border-top: 1px solid var(--line); padding: 28px var(--pad) max(28px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; color: var(--soft); font-size: .8125rem; }
-.legal { display: flex; justify-content: center; gap: 24px; }
+/* The signature (landing/kit) sits on the left, the small legal line under it. */
+footer { border-top: 1px solid var(--line); padding: 28px var(--pad) max(20px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: flex-start; gap: 4px; color: var(--soft); font-size: .8125rem; }
+footer .ace { margin-bottom: 14px; }
+.legal { display: flex; gap: 24px; }
 .legal a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; color: var(--soft); text-underline-offset: 4px; }
-#sig { width: 110px; height: auto; fill: none; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
-#sig .name { stroke: var(--white); } #sig .accent { stroke: var(--yellow); }
-.js.wake #sig path { stroke-dasharray: 1 1; stroke-dashoffset: 1.001; }
-.js.wake #sig .accent { opacity: 0; }
-.js.wake #sig.ink .name { stroke-dashoffset: 0; transition: stroke-dashoffset 2s ease-in-out .3s; }
-.js.wake #sig.ink .accent { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset .3s ease-out 2.3s, opacity 0s 2.3s; }
 
 /* ---------- narrow ---------- */
 @media (max-width: 900px) {

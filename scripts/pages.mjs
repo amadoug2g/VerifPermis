@@ -90,6 +90,7 @@ export function renderPages({ contact = CONTACT, open = OPEN_SCENARIOS } = {}) {
 
 <h2>L’hébergeur</h2>
 <p>Le site est hébergé par Cloudflare, qui reçoit ton adresse IP pour t’envoyer les pages et tient ses propres journaux techniques, selon ses règles et ses durées.</p>
+<p>La signature en bas de la page d’accueil mène à signed-ace.vercel.app, un autre site de la personne qui fait ${PRODUCT_NAME}, hébergé par Vercel. Dès qu’elle est survolée, touchée ou sélectionnée, ton navigateur prépare cette page : Vercel reçoit alors ton adresse IP.</p>
 
 <h2>Tout effacer</h2>
 <p>Sur l’iPhone, « Remettre à zéro » dans les Réglages de l’app efface ta progression. Supprimer l’app efface tout ce qu’elle a enregistré sur l’appareil. Pour le site, seules les données de l’ancien entraînement peuvent rester : voir plus haut.</p>

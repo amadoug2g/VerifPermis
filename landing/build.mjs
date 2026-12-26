@@ -8,6 +8,7 @@ import { BASE_URL } from './base.mjs';
 import { FONTS, fontHead } from './fonts.mjs';
 import { PRODUCT_NAME, TAGLINE, OPEN_SCENARIOS } from '../site.config.mjs';
 import { playableScenarios } from './playable.mjs';
+import { signature } from './signature.mjs';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
@@ -213,7 +214,8 @@ let html = template.replace(/<!--([a-z]+(?::[\w-]+)*)-->/g, (all, key) => {
 html = html.replace(/>[^<]+</g, typo);
 const minCss = css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n\s*/g, '\n').replace(/\n+/g, '\n');
 const script = scheduleJs + js.replace('/*__DATA__*/null', () => JSON.stringify(data).replace(/</g, '\\u003c'));
-html = html.replace('/*__CSS__*/', () => minCss).replace('/*__JS__*/', () => script);
+// The signature goes in last, so that nothing above can touch a byte of it.
+html = html.replace('/*__CSS__*/', () => minCss).replace('/*__JS__*/', () => script).replace('<signature-kit></signature-kit>', () => signature());
 await writeFile(here('dist/index.html'), html);
 
 /* ---------- the share image ---------- */

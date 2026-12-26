@@ -35,7 +35,7 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--asphalt); -webkit-text-size-adjust: 100%; }
-body { margin: 0; color: var(--white); font: 400 1rem/1.55 var(--sans); overflow-x: clip; }
+body { margin: 0; background: var(--asphalt); color: var(--white); font: 400 1rem/1.55 var(--sans); overflow-x: clip; }
 h1, h2 { font-weight: 700; line-height: 1.12; letter-spacing: -.015em; margin: 0; text-wrap: balance; }
 h2 { font-size: clamp(1.65rem, 3.3vw, 2.75rem); }
 p { margin: 0; text-wrap: pretty; }
@@ -284,15 +284,10 @@ html:not(.js) .bulbs { display: none; }
 .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 28px; margin-top: 16px; }
 #shared { min-height: 1.5em; }
 #link { width: min(100%, 420px); margin-top: 10px; min-height: 48px; border-radius: 12px; border: 1px solid #4a515c; background: var(--surface); color: var(--white); font: 400 .875rem var(--mono); padding: 0 14px; }
-footer { border-top: 1px solid var(--line); padding: 28px var(--pad) max(28px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; color: var(--soft); font-size: .8125rem; }
-.legal { display: flex; justify-content: center; gap: 24px; }
+footer { border-top: 1px solid var(--line); padding: 28px var(--pad) max(20px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: flex-start; gap: 4px; color: var(--soft); font-size: .8125rem; }
+footer .ace { margin-bottom: 14px; }
+.legal { display: flex; gap: 24px; }
 .legal a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; color: var(--soft); text-underline-offset: 4px; }
-#sig { width: 110px; height: auto; fill: none; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
-#sig .name { stroke: var(--white); } #sig .accent { stroke: var(--yellow); }
-.js.wake #sig path { stroke-dasharray: 1 1; stroke-dashoffset: 1.001; }
-.js.wake #sig .accent { opacity: 0; }
-.js.wake #sig.ink .name { stroke-dashoffset: 0; transition: stroke-dashoffset 2s ease-in-out .3s; }
-.js.wake #sig.ink .accent { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset .3s ease-out 2.3s, opacity 0s 2.3s; }
 @media (max-width: 900px) {
 .play, .hundred, .sign { grid-template-columns: minmax(0, 1fr); }
 .play { max-width: 560px; }
@@ -541,12 +536,88 @@ h2 { font-size: clamp(1.65rem, 3vw, 2.5rem); }
 </main>
 
 <footer>
+<!-- acé: one signature for every project. Copy the three parts into the footer of the site, and change only PROJECT and --accent.
+     Text colour: #fff on a dark footer, #000 on a light one. It sits on the left, above the small legal line.
+     Pressing it, you step back: the page becomes the picture that hangs on the wall of signed-ace.vercel.app.
+     That site does the opposite when you visit a project, with the same time and the same curve (820 ms).
+     If the look of its wall changes, `piece` below has to follow. -->
+<style>
+/* acé: signature */
+.ace{--accent:#ffd21f;display:block;width:150px;color:#fff;border-radius:12px;-webkit-tap-highlight-color:transparent}
+.ace svg{display:block;width:100%;height:auto;overflow:visible;fill:none;stroke:currentColor;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.ace .flick{stroke:var(--accent)}.ace path{stroke-dasharray:1.001;stroke-dashoffset:0}
+.ace.wait .ink,.ace.wait .flick{stroke-dashoffset:1.001;opacity:0}
+.ace.write .ink{animation:ace 1.5s cubic-bezier(.45,.05,.35,1) both}.ace.write .flick{animation:ace .22s 1.62s ease-out both,ace-on .01s 1.62s both}
+@media(hover:hover){.ace:hover .flick{animation:ace .3s ease-out}}
+@keyframes ace{from{stroke-dashoffset:1.001}}@keyframes ace-on{from{opacity:0}}
+@media(max-width:640px){.ace{width:120px}}
+.wall{position:fixed;inset:0;z-index:2147483000;overflow:clip;background:linear-gradient(#f3f4f5,#fff 34%)}
+.wall *{pointer-events:none}.wall>i,.wall>i>i{position:absolute;display:block;overflow:clip;font-style:normal}
+.wall>.floor{inset:auto 0 0;overflow:visible;background:linear-gradient(#dfe1e3,#f1f2f3);border-top:1px solid #cfd1d4;box-sizing:border-box}
+.wall .floor::before{content:"";position:absolute;inset:-13px 0 auto;height:12px;background:linear-gradient(#fff,#eceef0);border-top:1px solid #e3e4e6}
+.wall>.frame{overflow:visible}.wall>.pool{filter:blur(22px);border-radius:50%;overflow:visible}.wall .page{position:absolute;left:0;top:0;transform-origin:0 0}.wall>i>.cover{inset:0}
+.wall>.ace{position:absolute;left:0;top:0;transform-origin:0 0}
+/* acé: end */
+</style>
+<a class="ace" id="ace" href="https://signed-ace.vercel.app/" aria-label="Signé acé. Voir mes autres projets"><svg viewBox="6 -36 208 122" aria-hidden="true"><path class="ink" pathLength="1" d="M66 30C52 14 16 26 15 54C14 80 48 76 60 48L67 27C60 50 56 74 70 74C80 74 88 66 94 54M127 39C114 19 94 32 93 54C92 80 122 78 140 58C156 47 170 40 167 29C163 17 142 28 142 52C142 80 176 78 206 46"/><path class="flick" pathLength="1" d="M168 4C176 -6 184 -16 194 -28"/></svg></a>
+<script>
+/* acé: signature */
+{
+const PROJECT='100-verifs'; // its name in the address of the gallery: signed-ace.vercel.app/#two-sofas
+const ace=document.getElementById('ace'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,HOME='https://signed-ace.vercel.app/';
+if(!still){ace.classList.add('wait');const so=new IntersectionObserver(e=>{if(e[0].isIntersecting){ace.classList.replace('wait','write');so.disconnect()}},{threshold:.9});so.observe(ace)} // it writes itself, once
+
+// How each project hangs in the gallery: its pictures (what is inside the frame, and the frame), and how tall its label is on a phone.
+const HANG={
+  'two-sofas':{pool:'linear-gradient(90deg,#f4c17e 45%,#a5c3fa 55%)',label:w=>w<375?224.3:w<390?203:w<430?212.7:187.2,size:(w,h,m)=>{const H=m==='flat'?h*.56:m==='small'?Math.min(h*.28,w*.48):m==='tall'?Math.min(h*.33,w*.48):Math.min(h*.62,w*.38),g=Math.min(34,Math.max(12,w*.022));return[H*5/6.4*2+g,H]},
+    art:(W,H,w)=>{const f=H*5/6.4,p=Math.min(15,Math.max(7,w*.0095));return[
+      {x:0,y:0,w:f,h:H,pad:p,col:'#f4c17e',r:'0',fr:'border-radius:3px;background:linear-gradient(135deg,#d9ab74,#b47f49 55%,#cc9a62);box-shadow:inset 0 0 0 1px #8f6233,inset 2px 2px 2px #f3d2a6,0 2px 3px #0003,0 22px 34px -12px #0005'},
+      {x:W-f,y:0,w:f,h:H,pad:p,col:'#a5c3fa',r:'50% 50% 1px 1px/39% 39% 1px 1px',fr:'border-radius:50% 50% 3px 3px/39% 39% 3px 3px;background:linear-gradient(135deg,#f6f9ff,#c9d6ec 60%,#e6eefb);box-shadow:inset 0 0 0 1px #a9b9d6,inset 2px 2px 2px #fff,0 2px 3px #0003,0 22px 34px -12px #0005'}]}},
+  '100-verifs':{pool:'#39415280',label:w=>w<360?292.5:w<390?269.7:w<430?259.6:238.3,size:(w,h,m)=>{const W=m==='flat'?Math.min(w*.48,h*.92):m==='small'?Math.min(w*.74,h*.4):m==='tall'?Math.min(w*.88,h*.56):Math.min(w*.54,h*.92);return[W,W*.59]},
+    art:(W,H)=>[{x:0,y:0,w:W,h:H,pad:W*.026,padY:W*.026*.59,col:'#0e1013',r:'4px',fr:'border-radius:10px;background:linear-gradient(135deg,#33363c,#08090b 40%,#1c1e22);box-shadow:inset 0 0 0 1px #000,inset 2px 2px 1px #6a6f78,0 2px 3px #0004,0 26px 40px -14px #0007'}]}
+};
+const piece=(w,h,vh)=>{const P=HANG[PROJECT],cl=(a,v,b)=>Math.min(b,Math.max(a,v)),flat=h<=520&&w>=h,small=w<=820&&h<=700,tall=w<=820||w<=h,m=flat?'flat':small?'small':tall?'tall':'',[W,H]=P.size(w,vh,m),floor=flat?44:tall?76:vh*.15;
+  const row=flat||!tall,L=flat?Math.min(w*.38,330):cl(250,w*.23,330),gap=flat?28:cl(28,w*.045,76),t=flat?50:tall?62:76,b=flat?14:tall?26:34;
+  const x=row?(w-W-gap-L)/2:(w-W)/2,y=t+(h-floor-t-b-(row?H:H+24+P.label(w)))/2;
+  return{floor,wide:row,pool:P.pool,art:P.art(W,H,w).map(a=>({...a,x:a.x+x,y:a.y+y}))}};
+
+// A copy of what is on the screen right now, to cut into pictures. The signature is left out: it walks on its own.
+const photo=()=>{const d=document.createElement('div');d.className='page';d.style.cssText=`width:${document.documentElement.clientWidth}px;height:${innerHeight}px;background:${getComputedStyle(document.body).backgroundColor}`;
+  for(const e of document.body.querySelectorAll('section,footer,header')){if(e.parentElement.closest('section,footer,header,.wall'))continue;const r=e.getBoundingClientRect();if(r.bottom<=0||r.top>=innerHeight||!r.height)continue;const c=e.cloneNode(true),f=[...e.querySelectorAll('input,textarea')];
+    c.style.cssText+=`;position:absolute;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;margin:0;box-sizing:border-box`;c.querySelectorAll('input,textarea').forEach((i,n)=>{i.value=f[n].value;i.checked=f[n].checked});c.querySelectorAll('#ace').forEach(a=>a.style.visibility='hidden');d.append(c)}
+  return d};
+
+let gone=null;const leave=()=>{ // everything runs on one clock, so it can also be looked at frame by frame
+  const w=innerWidth,h=innerHeight,ruler=document.createElement('div');ruler.style.cssText='position:fixed;height:100vh;width:0';document.body.append(ruler);const vh=ruler.offsetHeight;ruler.remove(); // on a phone 100vh is taller than what you see
+  const{floor,wide,pool,art}=piece(w,h,vh),wall=document.createElement('div'),all=[],n=art.length,T=820,E='cubic-bezier(.65,0,.15,1)';
+  const add=(p,t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s)e.style.cssText=s;p.append(e);return e},run=(e,k,o={})=>{const a=e.animate(k,{duration:T,easing:E,fill:'both',...o});all.push(a);return a};
+  wall.className='wall';wall.inert=true;add(wall,'i','floor',`height:${floor}px`);const shot=photo();
+  run(add(wall,'i','pool',`left:${w*.0952}px;top:${h-floor+6}px;width:${w*.88*(wide?.62:.92)}px;height:${floor}px;background:${pool}`),[{opacity:0},{opacity:.75}],{duration:T*.5,delay:T*.5,easing:'ease-out'});
+  art.forEach((a,j)=>{ // each part of the page goes to its own frame
+    const py=a.padY??a.pad,x=a.x+a.pad,y=a.y+py,W=a.w-a.pad*2,H=a.h-py*2,cw=w/n,f=add(wall,'i','frame',a.fr),v=add(wall,'i'),pg=j?shot.cloneNode(true):shot;v.append(pg);
+    if(j)pg.querySelectorAll('input,textarea').forEach((i,q)=>{const o=shot.querySelectorAll('input,textarea')[q];i.value=o.value;i.checked=o.checked});
+    const s=Math.max(W/cw,H/h);
+    run(f,[{left:j*cw-a.pad+'px',top:-py+'px',width:cw+a.pad*2+'px',height:h+py*2+'px'},{left:a.x+'px',top:a.y+'px',width:a.w+'px',height:a.h+'px'}]);run(f,[{opacity:0},{opacity:1}],{duration:T*.4,delay:T*.32,easing:'ease-in-out'}); // the frame closes around it on the way
+    run(v,[{left:j*cw+'px',top:'0px',width:cw+(j<n-1?1:0)+'px',height:h+'px',borderRadius:'0'},{left:x+'px',top:y+'px',width:W+'px',height:H+'px',borderRadius:a.r}]);
+    run(pg,[{transform:`translate(${-j*cw}px,0) scale(1)`},{transform:`translate(${-j*cw*s+(W-cw*s)/2}px,${(H-h*s)/2}px) scale(${s})`}]);
+    run(add(v,'i','cover',`background:${a.col}`),[{opacity:0},{opacity:1}],{duration:T*.62,delay:T*.3,easing:'ease-in-out'});
+  });
+  const r=ace.getBoundingClientRect(),me=ace.cloneNode(true),k=62/r.width,to=[Math.min(44,Math.max(18,w*.03)),19.8];me.removeAttribute('id');me.className='ace';me.style.width=r.width+'px';wall.append(me); // the signature goes to its place in the gallery
+  run(me,[{transform:`translate(${r.x}px,${r.y}px) scale(1)`},{transform:`translate(${to[0]}px,${to[1]}px) scale(${k})`}]);
+  run(me,[{color:getComputedStyle(ace).color},{color:'#000'}],{duration:T*.35,delay:T*.35,easing:'linear'});
+  document.body.append(wall);gone=wall;return all};
+const back=()=>{gone?.remove();gone=null};
+const near=()=>{if(near.done)return;near.done=1;for(const[rel,href]of[['preconnect',HOME],['prefetch',HOME]]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}}; // so nobody waits in an empty room
+ace.addEventListener('pointerenter',near);ace.addEventListener('touchstart',near,{passive:true});ace.addEventListener('focus',near);
+ace.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||still||!ace.animate)return;e.preventDefault();if(gone)return;near();const go=()=>location.href=HOME+'#'+PROJECT;try{Promise.all(leave().map(a=>a.finished)).then(go,go)}catch{go()}});
+addEventListener('pageshow',e=>e.persisted&&back());
+window.aceLeave=()=>{back();return leave()}; // for the tests
+}
+/* acé: end */
+</script>
+
   <p>100 Vérifs est un projet indépendant, sans lien avec l’État.</p>
   <p class="legal"><a href="/confidentialite">Confidentialité</a><a href="/aide">Aide</a></p>
-  <svg id="sig" viewBox="6 -36 208 122" role="img" aria-label="Signé acé">
-    <path class="name" pathLength="1" d="M66 30C52 14 16 26 15 54C14 80 48 76 60 48L67 27C60 50 56 74 70 74C80 74 88 66 94 54M127 39C114 19 94 32 93 54C92 80 122 78 140 58C156 47 170 40 167 29C163 17 142 28 142 52C142 80 176 78 206 46"/>
-    <path class="accent" pathLength="1" d="M168 4C176 -6 184 -16 194 -28"/>
-  </svg>
 </footer>
 
 <script>// The app's review schedule (ios/Core/Sources/TroisPointsCore/ReviewScheduler.swift), ported as is.
@@ -921,7 +992,6 @@ function simulate(scenarios, days, perDay) {
 
   /* ---------- the end ---------- */
   onceSeen($('night'), () => $('night').classList.add('seen'), 0.25);
-  onceSeen($('sig'), () => $('sig').classList.add('ink'), 0.6);
   // The last button: another scenario, on the table above.
   $('train').addEventListener('click', (e) => {
     e.preventDefault();
