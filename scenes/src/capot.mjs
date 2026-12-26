@@ -23,7 +23,7 @@ export const parts = [
     'Bouchon bleu au bout d’un col, à l’avant à gauche.', [128, 872, 224, 208], 0.6),
   part('front_bulb', 'le bloc de l’ampoule avant', "Par là, on change l'ampoule du feu avant.",
     'Arrière d’un phare avec un couvercle rond et son câble, au coin avant.', [852, 1088, 250, 222], 0.5, [98, 1088, 250, 222]),
-  part('bonnet_latch', 'le crochet du capot', 'Il retient le capot. Tu le lâches à la main pour ouvrir.',
+  part('bonnet_latch', 'le crochet du capot', 'Il retient le capot. Pour ouvrir, libère-le à la main.',
     'Serrure en métal au milieu de la traverse avant.', [470, 1108, 260, 208], 0.3),
 ];
 

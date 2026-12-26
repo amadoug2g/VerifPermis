@@ -31,7 +31,7 @@
     "id": "light_stalk",
     "scene": "poste",
     "name": "la commande des feux",
-    "role": "Avec elle, tu allumes les feux et tu mets le clignotant.",
+    "role": "Elle sert à allumer les feux et à mettre le clignotant.",
     "look": "Levier à gauche derrière le volant, avec une bague tournante à symboles.",
     "frame": [
       0.0483,
@@ -59,7 +59,7 @@
     "id": "cruise",
     "scene": "poste",
     "name": "le régulateur de vitesse",
-    "role": "Il garde ta vitesse sans que tu accélères.",
+    "role": "Il maintient la vitesse sans toucher à l’accélérateur.",
     "look": "Groupe de boutons sur la branche gauche du volant.",
     "frame": [
       0.2367,
@@ -505,7 +505,7 @@
     "id": "bonnet_latch",
     "scene": "capot",
     "name": "le crochet du capot",
-    "role": "Il retient le capot. Tu le lâches à la main pour ouvrir.",
+    "role": "Il retient le capot. Pour ouvrir, libère-le à la main.",
     "look": "Serrure en métal au milieu de la traverse avant.",
     "frame": [
       0.3917,
@@ -567,7 +567,7 @@
     "id": "indicator_front",
     "scene": "avant",
     "name": "le clignotant avant",
-    "role": "Il annonce que tu vas tourner ou changer de file.",
+    "role": "Il annonce que la voiture va tourner ou changer de file.",
     "look": "Bande orange à l’extrémité extérieure du bloc optique.",
     "frame": [
       0.065,
@@ -675,7 +675,7 @@
     "id": "indicator_rear",
     "scene": "arriere",
     "name": "le clignotant arrière",
-    "role": "Derrière, il annonce que tu vas tourner ou changer de file.",
+    "role": "Derrière, il annonce que la voiture va tourner ou changer de file.",
     "look": "Bloc orange à l’extrémité extérieure du feu arrière.",
     "frame": [
       0.065,
@@ -695,7 +695,7 @@
     "id": "brake_light",
     "scene": "arriere",
     "name": "le feu stop",
-    "role": "Il s’allume quand tu freines.",
+    "role": "Il s’allume au freinage.",
     "look": "Grand bloc rouge au milieu du feu arrière.",
     "frame": [
       0.1825,
@@ -909,7 +909,7 @@
     "id": "mirror",
     "scene": "habitacle",
     "name": "le rétroviseur intérieur",
-    "role": "Tu y vois derrière, à travers la lunette arrière.",
+    "role": "Il permet de voir derrière, à travers la lunette arrière.",
     "look": "Miroir horizontal fixé en haut du pare-brise.",
     "frame": [
       0.37,
@@ -979,7 +979,7 @@
     "id": "vest",
     "scene": "habitacle",
     "name": "le gilet de haute visibilité",
-    "role": "Tu l’enfiles avant de sortir, si la voiture est arrêtée au bord de la route.",
+    "role": "Il s’enfile avant de sortir, quand la voiture est arrêtée au bord de la route.",
     "look": "Tissu jaune à bandes grises plié dans le rangement de la porte.",
     "frame": [
       0.725,

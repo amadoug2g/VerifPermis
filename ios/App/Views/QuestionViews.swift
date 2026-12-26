@@ -364,7 +364,7 @@ struct RecallView: View {
     @ViewBuilder private var written: some View {
         if !session.written.isEmpty {
             VStack(alignment: .leading, spacing: 4) {
-                Text("Ce que tu as écrit").font(.subheadline).foregroundStyle(Color.softText)
+                Text("Ta réponse").font(.subheadline).foregroundStyle(Color.softText)
                 Text(session.written).font(.title3)
             }
             .accessibilityElement(children: .combine)
@@ -403,8 +403,8 @@ struct RecallView: View {
     }
 
     private var tickInstruction: String {
-        if let need = question.need { return need == 1 ? "Coche ce que tu as dit. Un seul suffit." : "Coche ce que tu as dit. \(need) suffisent." }
-        return "Coche ce que tu as dit."
+        if let need = question.need { return need == 1 ? "Coche les points cités. Un seul suffit." : "Coche les points cités. \(need) suffisent." }
+        return "Coche les points cités."
     }
 
     private func tick(_ i: Int, _ point: Point) -> some View {

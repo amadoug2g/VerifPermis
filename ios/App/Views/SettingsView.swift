@@ -101,7 +101,7 @@ struct SettingsView: View {
                 }
                 Button("Annuler", role: .cancel) {}
             } message: {
-                Text("Tu perds tes questions solides, ta date d’examen et le rappel.")
+                Text("Les questions solides, la date d’examen et le rappel seront effacés.")
             }
         }
         .onAppear { if model.debugScreen == "sources" { path = ["sources"] } }

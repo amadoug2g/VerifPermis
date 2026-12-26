@@ -30,7 +30,7 @@ struct OnboardingView: View {
                 }
                 Text("Le jour J, l’inspecteur lit les deux derniers chiffres du compteur. Ça donne tes trois questions, un point chacune.")
                     .font(.title3)
-                Text("Ici, tu touches les pièces de la voiture et tu réponds de mémoire. Ce que tu rates revient.")
+                Text("Ici, touche les pièces de la voiture et réponds de mémoire. Une question ratée revient.")
                     .font(.body)
                     .foregroundStyle(Color.softText)
 
