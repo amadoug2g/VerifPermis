@@ -139,11 +139,11 @@ const field = content.scenarios.map((s, i) => `<li class="s${last[i]}">${s.numbe
 /* ---------- app screenshots, in file name order (the section is left out if there are none) ----------
    landing/img/app-N-*.webp are copies of the app's own captures in ios/Captures (660 px wide). */
 const SCREENS = {
-  home: ['Tu lances le compteur.', 'Tu vois où tu en es et ce qu’il te reste à revoir.', 'Écran d’accueil : une jauge « Prêt à 65 % », le compteur arrêté sur 048501 et les boutons Lancer le compteur, Réviser 32 questions, Les 100 scénarios.'],
-  tap: ['Tu touches la pièce.', 'Cherche-la sur le dessin. Le premier essai compte.', 'Scénario 01, le geste : « Montrez la commande de réglage de hauteur des feux », au-dessus du dessin du poste de conduite.'],
-  'tap-right': ['Tu sais à quoi elle sert.', 'L’app te donne son nom et t’explique pourquoi.', 'Réponse juste, « Oui, un point » : un panneau explique le réglage de hauteur des feux, la commande est entourée sur le dessin.'],
-  'recall-compare': ['Tu compares ta réponse.', 'La réponse officielle est sous tes yeux. Coche ce que tu as dit.', 'Question de sécurité routière : la réponse écrite, le point attendu coché, la réponse officielle et le bouton Valider.'],
-  hundred: ['Tu suis les 100.', 'Plus un scénario est solide, plus sa lampe brille. Touche un numéro pour le lire.', 'Les scénarios 00 à 99 en lampes vertes plus ou moins vives, avec le choix d’une plage de numéros.'],
+  home: ['Lance le compteur.', 'La jauge montre les progrès et ce qui reste à revoir.', 'Écran d’accueil : une jauge « Prêt à 65 % », le compteur arrêté sur 048501 et les boutons Lancer le compteur, Réviser 32 questions, Les 100 scénarios.'],
+  tap: ['Touche la bonne pièce.', 'Elle est quelque part sur le dessin. Le premier essai compte.', 'Scénario 01, le geste : « Montrez la commande de réglage de hauteur des feux », au-dessus du dessin du poste de conduite.'],
+  'tap-right': ['Comprends à quoi elle sert.', 'Son nom et son utilité, en quelques mots.', 'Réponse juste, « Oui, un point » : un panneau explique le réglage de hauteur des feux, la commande est entourée sur le dessin.'],
+  'recall-compare': ['Compare ta réponse.', 'La réponse officielle s’affiche. Coche les points cités.', 'Question de sécurité routière : la réponse écrite, le point attendu coché, la réponse officielle et le bouton Valider.'],
+  hundred: ['Suis les 100 scénarios.', 'Plus un scénario est solide, plus sa lampe brille. Touche un numéro pour le lire.', 'Les scénarios 00 à 99 en lampes vertes plus ou moins vives, avec le choix d’une plage de numéros.'],
 };
 let shots = [];
 try { shots = (await readdir(here('img'))).filter((f) => /^app-.*\.webp$/.test(f)).sort(); } catch { /* none yet */ }
@@ -160,7 +160,7 @@ if (shots.length) {
   appshots = `<section class="shots" aria-labelledby="h-shots">
   <div class="shotshead">
     <h2 id="h-shots">Un scénario sur iPhone.</h2>
-    <p>Du compteur aux 100 lampes, avec une progression d’exemple. La voiture est dessinée&nbsp;: ${parts.length} pièces en huit vues, dont ${new Set(Object.values(content.questions).filter((x) => x.kind === 'tap').flatMap((x) => x.targets)).size} que les questions te demandent de montrer.</p>
+    <p>Du compteur aux 100 lampes, avec une progression d’exemple. La voiture est dessinée&nbsp;: ${parts.length} pièces en huit vues, dont ${new Set(Object.values(content.questions).filter((x) => x.kind === 'tap').flatMap((x) => x.targets)).size} à savoir montrer.</p>
   </div>
   <ol class="screens" id="screens" tabindex="0" aria-label="${list.length} écrans de l’app, flèches gauche et droite pour défiler">${list.join('')}</ol>
   <div class="shotsnav js-only" id="shotsnav">
@@ -183,7 +183,7 @@ const copy = demo ? {
   train: `Essayer les ${n} exemples`,
   offer: `Essaie ici ${n} scénarios d’exemple. Les 100 arrivent dans l’app iPhone.`,
   anywhere: `${n} scénarios d’exemple, dans ton navigateur, sur Android aussi.`,
-  search: `${PRODUCT_NAME}, pour les questions orales du permis B. Tu tournes la clé, tu essaies ${n} scénarios d’exemple et tu vois comment l’app iPhone t’apprend les 100.`,
+  search: `${PRODUCT_NAME}, pour les questions orales du permis B. Tourne la clé, essaie ${n} scénarios d’exemple et découvre comment l’app iPhone fait apprendre les 100.`,
   description: `Au permis B, les deux derniers chiffres du compteur choisissent tes trois questions. Essaie ${n} scénarios d’exemple dans ton navigateur.`,
   ogdescription: `${TAGLINE} ${n} scénarios à essayer ici, les 100 dans l’app iPhone.`,
   card: `${n} scénarios à essayer ici.<br>Les 100 arrivent sur iPhone.`,
@@ -191,7 +191,7 @@ const copy = demo ? {
   train: 'T’entraîner maintenant',
   offer: 'Entraîne-toi gratuitement. Bientôt sur iPhone.',
   anywhere: 'Dans ton navigateur, sur Android aussi.',
-  search: `${PRODUCT_NAME}, pour s’entraîner gratuitement aux questions orales du permis B. Tu tournes la clé, tu joues un vrai scénario et tu vois comment apprendre les 100 avant l’examen.`,
+  search: `${PRODUCT_NAME}, pour s’entraîner gratuitement aux questions orales du permis B. Tourne la clé, joue un vrai scénario et découvre comment apprendre les 100 avant l’examen.`,
   description: 'Au permis B, les deux derniers chiffres du compteur choisissent tes trois questions. Entraîne-toi gratuitement dans ton navigateur.',
   ogdescription: `${TAGLINE} Les questions orales du permis B, gratuitement, dans ton navigateur.`,
   card: 'Les questions orales du permis B,<br>gratuitement, dans ton navigateur.',

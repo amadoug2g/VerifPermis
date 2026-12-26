@@ -62,23 +62,23 @@ export function renderPages({ contact = CONTACT, open = OPEN_SCENARIOS } = {}) {
   const demo = open !== 'all';
   const privacy = `<h1>Confidentialité</h1>
 <p>Mise à jour : ${UPDATED}.</p>
-<p><b>En bref : pas de compte, pas de publicité, pas de mesure d’audience. L’app ne collecte rien. Le site n’envoie ta réponse que si tu demandes la correction par l’IA.</b></p>
+<p><b>En bref : pas de compte, pas de publicité, pas de mesure d’audience. L’app ne collecte rien. Sur le site, une réponse n’est envoyée que si la correction par l’IA est demandée.</b></p>
 
 <h2>L’app iPhone</h2>
 <p>Elle n’envoie rien et fonctionne sans réseau. Elle garde sur ton iPhone :</p>
 <ul>
-<li>ta progression : les questions réussies ou ratées, les révisions prévues, les scénarios faits, la séance en cours et la réponse que tu es en train d’écrire ;</li>
+<li>ta progression : les questions réussies ou ratées, les révisions prévues, les scénarios faits, la séance en cours et la réponse en cours d’écriture ;</li>
 <li>tes réglages : la date de l’examen, le rappel et son heure, les vibrations, la plage de numéros choisie.</li>
 </ul>
-<p>Le rappel est une notification programmée par l’iPhone lui-même, sans serveur. La sauvegarde de ton iPhone, sur iCloud ou sur un ordinateur, peut contenir ces données si tu l’as activée.</p>
+<p>Le rappel est une notification programmée par l’iPhone lui-même, sans serveur. Si la sauvegarde de l’iPhone est activée, sur iCloud ou sur un ordinateur, elle peut contenir ces données.</p>
 
 <h2>Le site : ce qui reste dans ton navigateur</h2>
-<p>Le site d’entraînement enregistre dans ton navigateur (stockage local) tes scores, ton historique, tes dates de révision, la séance en cours, les réponses que tu as fait corriger et le thème clair ou sombre. Il ne pose pas de cookie. La page d’accueil n’enregistre rien de nouveau : elle reprend seulement, si tu arrives d’une ancienne adresse, la progression que tu y avais.</p>
-<p>Si tu viens d’une ancienne adresse du site, ta progression passe d’une adresse à l’autre dans la partie du lien située après le signe #, que le navigateur n’envoie à aucun serveur.</p>
+<p>Le site d’entraînement enregistre dans ton navigateur (stockage local) tes scores, ton historique, tes dates de révision, la séance en cours, les réponses soumises à la correction et le thème clair ou sombre. Il ne pose pas de cookie. La page d’accueil n’enregistre rien de nouveau : après un passage par une ancienne adresse, elle reprend seulement la progression qui s’y trouvait.</p>
+<p>Depuis une ancienne adresse du site, la progression passe d’une adresse à l’autre dans la partie du lien située après le signe #, que le navigateur n’envoie à aucun serveur.</p>
 
 <h2>La correction par l’IA</h2>
-<p>Seulement quand tu appuies sur « Évaluer par l’IA », le site envoie la question, la réponse officielle et ce que tu as écrit à notre serveur, chez Cloudflare. Un modèle d’IA de Cloudflare (Workers AI) les lit pour te corriger. Notre code n’enregistre pas ta réponse sur le serveur. N’écris rien de personnel dans ce champ.</p>
-<p>Pour éviter les abus, le serveur calcule une empreinte (un hachage) de ton adresse IP et compte tes demandes avec. Une empreinte n’est pas anonyme au sens de la loi. Le compteur est effacé juste après la fin de la journée (heure UTC). Si tu n’utilises pas l’IA, ce compteur n’existe pas.</p>
+<p>Uniquement après un appui sur « Évaluer par l’IA », le site envoie la question, la réponse officielle et le texte saisi à notre serveur, chez Cloudflare. Un modèle d’IA de Cloudflare (Workers AI) les lit pour corriger la réponse. Notre code n’enregistre pas ta réponse sur le serveur. N’écris rien de personnel dans ce champ.</p>
+<p>Pour éviter les abus, le serveur calcule une empreinte (un hachage) de ton adresse IP et compte tes demandes avec. Une empreinte n’est pas anonyme au sens de la loi. Le compteur est effacé juste après la fin de la journée (heure UTC). Sans correction par l’IA, ce compteur n’existe pas.</p>
 
 <h2>L’hébergeur</h2>
 <p>Le site est hébergé par Cloudflare, qui reçoit ton adresse IP pour t’envoyer les pages et tient ses propres journaux techniques, selon ses règles et ses durées.</p>
@@ -87,8 +87,8 @@ export function renderPages({ contact = CONTACT, open = OPEN_SCENARIOS } = {}) {
 <p>Sur l’iPhone, « Remettre à zéro » dans les Réglages de l’app efface ta progression. Supprimer l’app efface tout ce qu’elle a enregistré sur l’appareil. Sur le site, efface les données de ce site dans les réglages de ton navigateur. Le bouton « Effacer » de l’historique ne vide que l’historique.</p>
 
 <h2>Tes droits</h2>
-<p>Tu peux demander à voir, corriger ou effacer les données qui te concernent, ou t’opposer à leur traitement : ${contactLine(contact)}.</p>
-<p>Si la réponse ne te convient pas, tu peux saisir la CNIL (cnil.fr).</p>`;
+<p>Pour voir, corriger ou effacer les données qui te concernent, ou t’opposer à leur traitement, écris à ${contactLine(contact)}.</p>
+<p>Réponse insatisfaisante ? La CNIL (cnil.fr) peut être saisie.</p>`;
 
   const help = `<h1>Aide</h1>
 
@@ -96,7 +96,7 @@ export function renderPages({ contact = CONTACT, open = OPEN_SCENARIOS } = {}) {
 <p>Il lit les deux derniers chiffres du compteur kilométrique, de 00 à 99. Ce numéro désigne trois questions : une vérification sur la voiture, une de sécurité routière, une de premiers secours.</p>
 
 <h2>Comment sont comptés les points ?</h2>
-<p>Un point par question, trois au maximum. Dans l’app, pour montrer une pièce, seul le premier essai compte. Pour les réponses à dire, tu compares avec les points attendus et tu coches ceux que tu as dits. Sur le site, tu te notes toi-même ou tu demandes à l’IA, qui peut se tromper.</p>
+<p>Un point par question, trois au maximum. Dans l’app, pour montrer une pièce, seul le premier essai compte. Pour les réponses à dire, compare avec les points attendus et coche les points cités. Sur le site, note ta réponse ou demande une correction à l’IA, qui peut se tromper.</p>
 ${demo ? `
 <h2>Pourquoi n’y a-t-il que ${open.length} scénarios sur le site ?</h2>
 <p>Ce sont des exemples pour essayer. Les 100 arrivent dans l’app iPhone.</p>
@@ -111,13 +111,13 @@ ${demo ? `
 <p>Écris-nous avec le numéro du scénario et la question : ${contactLine(contact)}.</p>
 
 <h2>Une règle a changé ?</h2>
-<p>Les questions viennent de la banque de la Sécurité routière, édition 2018. Quand nous savons qu’une règle a changé, une note le dit dans l’app. Si tu en repères une autre, écris-nous. Pour l’examen, demande à ton moniteur.</p>
+<p>Les questions viennent de la banque de la Sécurité routière, édition 2018. Quand nous savons qu’une règle a changé, une note le dit dans l’app. Une autre à signaler ? Écris-nous. Pour l’examen, demande à ton moniteur.</p>
 
 <h2>Quels iPhone sont compatibles ?</h2>
 <p>L’app n’est pas encore dans l’App Store. Elle marchera sur les iPhone avec iOS 17 ou plus. Pas de version iPad dédiée.</p>
 
 <h2>Et le jour de l’examen ?</h2>
-<p>Dans l’app, les révisions s’arrêtent la veille. Elle ne remplace pas ton moniteur : les commandes changent de place d’une voiture à l’autre, alors repère-les dans celle avec laquelle tu passes.</p>
+<p>Dans l’app, les révisions s’arrêtent la veille. Elle ne remplace pas ton moniteur : les commandes changent de place d’une voiture à l’autre, alors repère-les dans la voiture de ton examen.</p>
 
 <h2>Nous écrire</h2>
 <p>${contactLine(contact)}. ${esc(PRODUCT_NAME)} est un projet indépendant, sans lien avec l’État.</p>`;

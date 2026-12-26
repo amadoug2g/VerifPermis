@@ -56,7 +56,7 @@ const historyPanel = new HistoryPanel({
 const DEMO = SCENARIOS.length < 100
 const note = document.getElementById('demo-note')
 note.textContent = DEMO
-  ? `Ici, tu essaies ${SCENARIOS.length} scénarios d’exemple. Les 100 arrivent dans l’app iPhone.`
+  ? `Ici, ${SCENARIOS.length} scénarios d’exemple à essayer. Les 100 arrivent dans l’app iPhone.`
   : 'L’app iPhone arrive bientôt.'
 note.classList.remove('hidden')
 if (DEMO) {

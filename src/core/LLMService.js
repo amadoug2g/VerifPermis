@@ -14,12 +14,12 @@
 const MOCK_POOL = {
   correct: [
     "Oui, c'est ça.",
-    "Tu as l'essentiel.",
+    "L'essentiel y est.",
     "C'est bon pour le point.",
   ],
   partial: [
     "Il manque un détail de la réponse officielle.",
-    "Tu y es presque, sois plus précis.",
+    "Presque. Il manque un peu de précision.",
     "L'idée est là, mais il faut dire comment on fait.",
   ],
   incorrect: [

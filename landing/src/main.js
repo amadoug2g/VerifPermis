@@ -181,7 +181,7 @@
       follow(next);
     });
     show(...heading(KINDS[i - 1], q.ask), el('p', { className: 'rule' }, q.rule), list, ok);
-    say.textContent = 'Coche ce que tu as dit.';
+    say.textContent = 'Coche les points cités.';
     boxes[0].focus({ preventScroll: true });
   };
   const result = () => {
