@@ -1,20 +1,19 @@
 /**
  * The interface does not narrate "tu + verb": imperatives and descriptions instead.
- * "ton", "ta", "tes" and "te" are fine. The tagline, approved as it is, is the one exception.
+ * "ton", "ta", "tes" and "te" are fine.
  * Questions and answers are content, checked elsewhere.
  */
 import { describe, it, expect } from 'vitest'
 import { readFileSync, readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { TAGLINE } from '../site.config.mjs'
 import { renderPages } from '../scripts/pages.mjs'
 import { MESSAGES, CORRECT_COMMENT } from '../server/evaluate.js'
 
 const read = (p) => readFileSync(fileURLToPath(new URL(`../${p}`, import.meta.url)), 'utf8')
 // "tu" as a word of its own, or inverted ("peux-tu").
 const TU = /(?<![\p{L}])tu(?![\p{L}])/giu
-const found = (text) => [...text.replaceAll(TAGLINE, '').matchAll(TU)]
-  .map((m) => text.replaceAll(TAGLINE, '').slice(Math.max(0, m.index - 40), m.index + 40).replace(/\s+/g, ' '))
+const found = (text) => [...text.matchAll(TU)]
+  .map((m) => text.slice(Math.max(0, m.index - 40), m.index + 40).replace(/\s+/g, ' '))
 // What a reader can get from markup: text and attributes, not styles, scripts or comments.
 const markup = (html) => html.replace(/<!--[\s\S]*?-->|<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>/g, ' ')
 const code = (js) => js.replace(/\/\*[\s\S]*?\*\/|(?<![:\\'"`])\/\/.*$/gm, ' ')
@@ -61,6 +60,6 @@ describe('no "tu" as a subject', () => {
   it('catches it', () => {
     expect(found('Tu lances le compteur.')).toHaveLength(1)
     expect(found('Peux-tu venir ?')).toHaveLength(1)
-    expect(found(`${TAGLINE} Ta voiture, tes feux, turbo.`)).toEqual([])
+    expect(found('Ta voiture, tes feux, turbo.')).toEqual([])
   })
 })

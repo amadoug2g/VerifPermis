@@ -99,6 +99,28 @@ async function ownOrigin() {
   return 'no third party, no font shift';
 }
 
+// The headline is long: the dashboard and the key still show on a first screen, before and after a
+// press, and it takes three lines on a phone, two at most on a wide one.
+async function firstScreen(width, height) {
+  const t = await open(width, { viewport: { width, height } });
+  await t.page.locator('#car:not(.off):not(.test)').waitFor({ timeout: 9000 });
+  await t.page.waitForTimeout(1900);
+  const lines = await t.page.locator('h1').evaluate((n) => Math.round(n.getBoundingClientRect().height / parseFloat(getComputedStyle(n).lineHeight)));
+  assert.ok(lines <= (width > 700 ? 2 : 3), `${width}: headline on ${lines} lines`);
+  if (width < 700) {
+    for (const when of ['on', 'off']) {
+      for (const s of ['.binnacle', '#key']) {
+        const box = await t.page.locator(s).boundingBox();
+        assert.ok(box.y + box.height <= height, `${width}x${height} key ${when}: ${s} ends at ${box.y + box.height}`);
+      }
+      await t.page.click('#key');
+      await t.page.waitForTimeout(900);
+    }
+  }
+  await t.context.close();
+  return `${width}x${height} headline on ${lines} lines`;
+}
+
 // The smallest common phone: the question itself still shows without scrolling.
 async function shortPhone() {
   const t = await open(360, { viewport: { width: 360, height: 740 } });
@@ -431,7 +453,7 @@ async function noScript() {
 
 if (shots) await mkdir(shots, { recursive: true });
 try {
-  const results = await Promise.all([journey(360), journey(390), journey(768), journey(1440), ownOrigin(), slides(430), shortPhone(), keyboard(), noScript(), ...[360, 390, 768, 1440].map(stillness)]);
+  const results = await Promise.all([journey(360), journey(390), journey(768), journey(1440), ownOrigin(), slides(430), shortPhone(), ...[[375, 667], [390, 844], [768, 900], [1440, 900]].map(([w, h]) => firstScreen(w, h)), keyboard(), noScript(), ...[360, 390, 768, 1440].map(stillness)]);
   console.log(results.join('\n'));
   assert.ok((await stat(root + '/og.jpg')).size > 10_000);
 } finally {

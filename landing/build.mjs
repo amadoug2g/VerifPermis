@@ -225,8 +225,8 @@ await og.setContent(`<!DOCTYPE html><meta charset="utf-8"><style>${faces.join(''
 <style>body{margin:0;width:1200px;height:630px;overflow:hidden;background:#0E1013;color:#F5F6F7;font-family:B612,sans-serif;position:relative}
 img{position:absolute;right:-70px;top:-135px;width:680px;-webkit-mask-image:radial-gradient(60% 50% at 50% 56%,#000 62%,transparent)}
 div{position:absolute;left:72px;top:72px;width:560px}p{margin:0}h1{font-size:88px;margin:56px 0 24px;letter-spacing:-2px;line-height:1}
-.s{font-size:30px;line-height:1.4;color:#A9B0BA}.l{display:flex;gap:28px;filter:drop-shadow(0 0 8px #FF453A99)}</style>
-<img src="${rearUrl}"><div><p class="l">${ogLamps}</p><h1>${esc(PRODUCT_NAME)}</h1><p class="s">${esc(TAGLINE)}<br>${copy.card}</p></div>`, { waitUntil: 'load' });
+.s{font-size:30px;line-height:1.4;color:#A9B0BA}.t{color:#F5F6F7;text-wrap:balance;margin-bottom:22px}.l{display:flex;gap:28px;filter:drop-shadow(0 0 8px #FF453A99)}</style>
+<img src="${rearUrl}"><div><p class="l">${ogLamps}</p><h1>${esc(PRODUCT_NAME)}</h1><p class="s t">${esc(TAGLINE)}</p><p class="s">${copy.card}</p></div>`, { waitUntil: 'load' });
 await og.evaluate(() => Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 4000))]));
 await og.screenshot({ path: here('dist/og.jpg'), type: 'jpeg', quality: 88 });
 await browser.close();
