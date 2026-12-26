@@ -42,7 +42,7 @@ export const MESSAGES = {
   invalid: 'Demande non valide.',
   too_long: `Ta réponse est trop longue (${MAX_ANSWER} caractères maximum).`,
   unknown_question: 'Je ne connais pas cette question. Recharge la page.',
-  rate_minute: 'Tu vas un peu vite. Attends une minute, ou compare avec la réponse officielle.',
+  rate_minute: 'Trop de demandes d’un coup. Attends une minute, ou compare avec la réponse officielle.',
   rate_day: 'Plus de corrections par l’IA pour toi aujourd’hui. Compare avec la réponse officielle, l’IA revient demain.',
   daily_quota: 'L’IA a fini son quota gratuit du jour. Compare avec la réponse officielle, l’IA revient demain.',
   busy: 'L’IA ne répond pas pour le moment. Compare avec la réponse officielle.',

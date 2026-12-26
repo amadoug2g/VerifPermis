@@ -8,6 +8,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { TAGLINE } from '../site.config.mjs'
 import { renderPages } from '../scripts/pages.mjs'
+import { MESSAGES, CORRECT_COMMENT } from '../server/evaluate.js'
 
 const read = (p) => readFileSync(fileURLToPath(new URL(`../${p}`, import.meta.url)), 'utf8')
 // "tu" as a word of its own, or inverted ("peux-tu").
@@ -50,6 +51,11 @@ describe('no "tu" as a subject', () => {
       if (f === 'src/core/LLMService.js') source = source.replace(/function buildEvalPrompt[\s\S]*?(?=export function parseEvalResponse)/, '')
       expect(found(source), f).toEqual([])
     }
+  })
+
+  // The rest of server/ is prompt and grading text, which nobody reads on screen.
+  it('in what the API answers to a visitor', () => {
+    for (const [code, text] of Object.entries({ ...MESSAGES, correct: CORRECT_COMMENT })) expect(found(text), code).toEqual([])
   })
 
   it('catches it', () => {
