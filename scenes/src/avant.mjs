@@ -14,7 +14,7 @@ export const parts = [
     'Petites buses à l’arrière du capot, près du pare-brise.', [272, 684, 156, 140], 0.6, [772, 684, 156, 140]),
   part('bonnet', 'le capot', 'Dessous, il y a le moteur et les niveaux.',
     'Large panneau peint entre le pare-brise et la calandre.', [445, 692, 310, 140], 0.3),
-  part('indicator_front', 'le clignotant avant', 'Il annonce que tu vas tourner ou changer de file.',
+  part('indicator_front', 'le clignotant avant', 'Il annonce que la voiture va tourner ou changer de file.',
     'Bande orange à l’extrémité extérieure du bloc optique.', [78, 832, 140, 140], 0.4, [982, 832, 140, 140]),
   part('headlamp', 'le feu avant', 'Il éclaire la nuit et quand on voit mal.',
     'Lentille ronde au milieu du bloc optique.', [219, 832, 140, 140], 0.6, [841, 832, 140, 140]),

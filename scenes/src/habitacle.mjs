@@ -5,7 +5,7 @@ const zone = (x, y, w, h) => [+(x / 1200).toFixed(4), +(y / 1500).toFixed(4), +(
 const part = (id, name, role, look, frame, corner) => ({ id, scene: 'habitacle', name, role, look, frame: zone(...frame), corner });
 
 export const parts = [
-  part('mirror', 'le rétroviseur intérieur', 'Tu y vois derrière, à travers la lunette arrière.',
+  part('mirror', 'le rétroviseur intérieur', 'Il permet de voir derrière, à travers la lunette arrière.',
     'Miroir horizontal fixé en haut du pare-brise.', [444, 150, 312, 164], 0.4),
   part('headrest', "l'appui-tête", 'En cas de choc, il limite le mouvement de la nuque.',
     'Coussin sur deux tiges, au sommet du siège avant gauche.', [168, 462, 296, 232], 0.4),
@@ -15,7 +15,7 @@ export const parts = [
     'Petit appareil avec un embout, dans le vide-poche central.', [488, 900, 224, 210], 0.4),
   part('documents', 'les documents du véhicule', 'Permis, certificat d’immatriculation, assurance : on te les demande au contrôle.',
     'Pochette avec des papiers, dans la boîte à gants ouverte.', [786, 692, 324, 214], 0.2),
-  part('vest', 'le gilet de haute visibilité', 'Tu l’enfiles avant de sortir, si la voiture est arrêtée au bord de la route.',
+  part('vest', 'le gilet de haute visibilité', 'Il s’enfile avant de sortir, quand la voiture est arrêtée au bord de la route.',
     'Tissu jaune à bandes grises plié dans le rangement de la porte.', [870, 958, 290, 208], 0.3),
   part('isofix', 'les fixations Isofix', 'Elles tiennent solidement un siège enfant.',
     'Deux ancrages métalliques dans le pli de la banquette arrière.', [130, 1218, 390, 190], 0.3),

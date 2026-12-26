@@ -94,7 +94,7 @@ struct ResultView: View {
     }
 
     private var sentence: String {
-        guard exam else { return session.missed.isEmpty ? "Tu as tout retrouvé." : "Le reste reviendra." }
+        guard exam else { return session.missed.isEmpty ? "Tout est retrouvé." : "Le reste reviendra." }
         switch session.score {
         case 3: return "3 sur 3. Pareil le jour J."
         case 2: return "2 sur 3."

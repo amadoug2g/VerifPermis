@@ -14,13 +14,13 @@
 
 > Le jour de l'examen, l'inspecteur lit les deux derniers chiffres du compteur et te pose trois questions sur la voiture. Trois points à prendre.
 >
-> Ici, tu tires un numéro et tu réponds comme le jour J.
+> Ici, tire un numéro et réponds comme le jour J.
 >
-> Le geste : tu touches la bonne pièce sur le dessin.
-> La sécurité routière et les premiers secours : tu réponds de mémoire, à voix haute ou par écrit, puis tu coches ce que tu as dit.
-> Ce que tu rates revient, posé autrement, jusqu'à ce que ça rentre.
+> Le geste : touche la bonne pièce sur le dessin.
+> La sécurité routière et les premiers secours : réponds de mémoire, à voix haute ou par écrit, puis coche les points cités.
+> Une question ratée revient, posée autrement, jusqu'à ce que ça rentre.
 >
-> Les 100 scénarios. Une jauge qui te dit où tu en es. Ta date d'examen, si tu en as une.
+> Les 100 scénarios, une jauge pour suivre ton niveau, et ta date d'examen si elle est fixée.
 >
 > Gratuit, sans compte, sans publicité, sans connexion.
 >

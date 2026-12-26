@@ -10,9 +10,9 @@ const part = (id, name, role, look, frame, corner, mir) => ({
 export const parts = [
   part('wiper_rear', "l'essuie-glace arrière", 'Il essuie la vitre arrière.',
     'Une lame sombre au bas de la vitre arrière.', [430, 560, 340, 144], 0.3),
-  part('indicator_rear', 'le clignotant arrière', 'Derrière, il annonce que tu vas tourner ou changer de file.',
+  part('indicator_rear', 'le clignotant arrière', 'Derrière, il annonce que la voiture va tourner ou changer de file.',
     'Bloc orange à l’extrémité extérieure du feu arrière.', [78, 738, 140, 148], 0.4, [982, 738, 140, 148]),
-  part('brake_light', 'le feu stop', 'Il s’allume quand tu freines.',
+  part('brake_light', 'le feu stop', 'Il s’allume au freinage.',
     'Grand bloc rouge au milieu du feu arrière.', [219, 738, 140, 148], 0.4, [841, 738, 140, 148]),
   part('position_rear', 'le feu de position arrière', 'La nuit, il montre que ta voiture est là.',
     'Fine signature rouge du côté intérieur du feu arrière.', [360, 738, 140, 148], 0.4, [700, 738, 140, 148]),
