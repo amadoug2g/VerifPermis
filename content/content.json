@@ -34,7 +34,7 @@
       "ask": "Mettez le rétroviseur intérieur en position « nuit ».",
       "reask": "De nuit, les phares de la voiture de derrière éblouissent. Que manipuler dans l’habitacle ?",
       "answer": "Basculer le rétroviseur en position « nuit ». Si le véhicule a un système automatique, l’indiquer.",
-      "why": "La vue vers l’arrière reste là, avec moins de lumière dans les yeux.",
+      "why": "Derrière, tout reste visible, avec moins de lumière dans les yeux.",
       "scene": "habitacle",
       "targets": [
         "mirror"
@@ -227,7 +227,7 @@
       "kind": "tap",
       "theme": "exterieur",
       "ask": "Contrôlez l’état, la propreté et le fonctionnement des feux de détresse à l’avant et à l’arrière.",
-      "reask": "Signal de détresse allumé, place au tour de la voiture. À l’avant, quels feux regarder ?",
+      "reask": "Signal de détresse allumé, tour de la voiture. À l’avant, quels feux regarder ?",
       "answer": "Vérification des feux, propres, en bon état et qui fonctionnent (toute anomalie doit être signalée).",
       "why": "La détresse, ce sont les clignotants qui s’allument tous en même temps.",
       "scene": "avant",
@@ -595,7 +595,7 @@
       "kind": "tap",
       "theme": "exterieur",
       "ask": "Avec l’assistance de l’accompagnateur, contrôlez l’état, la propreté et le fonctionnement des feux de stop.",
-      "reask": "Quelqu’un se place derrière la voiture pendant un coup de frein. Que doit-il regarder ?",
+      "reask": "Voiture à l’arrêt, quelqu’un se place derrière pendant un appui sur le frein. Que doit-il regarder ?",
       "answer": "Vérification des feux, propres, en bon état et qui fonctionnent (toute anomalie doit être signalée).",
       "why": "Invisibles depuis le siège, ils préviennent pourtant celui qui suit que la voiture ralentit.",
       "scene": "arriere",
@@ -897,7 +897,7 @@
       "kind": "recall",
       "theme": "securite",
       "ask": "Quelles sont les précautions à prendre en cas d’installation d’un porte-vélo ?",
-      "reask": "Deux vélos accrochés à l’arrière. Quelques pas de recul : que faut-il vérifier ?",
+      "reask": "Deux vélos accrochés à l’arrière. Avant de partir, que faut-il vérifier ?",
       "answer": "La plaque d’immatriculation et les feux doivent être visibles.",
       "why": "Derrière toi, on doit toujours pouvoir lire ta plaque et te voir freiner ou tourner.",
       "points": [
@@ -968,7 +968,7 @@
       "ask": "En plus de l’attestation d’assurance, quels sont les deux autres documents obligatoires à présenter en cas de contrôle par les forces de l’ordre ?",
       "reask": "Au contrôle, l’assurance vient d’être présentée. D’après l’examen, que sortir d’autre ?",
       "answer": "Le certificat d’immatriculation et le permis de conduire. Le terme « carte grise » est accepté.",
-      "why": "Le but : identifier la voiture et vérifier le droit de la conduire.",
+      "why": "Ces deux documents identifient la voiture et prouvent le droit de la conduire.",
       "points": [
         {
           "text": "Le certificat d’immatriculation (carte grise)",
@@ -1404,7 +1404,7 @@
       "ask": "Sans actionner la commande du régulateur, comment le désactiver rapidement ?",
       "reask": "Régulateur en marche, ça ralentit devant. Que faire avec les pieds ?",
       "answer": "En appuyant sur la pédale de frein ou d’embrayage.",
-      "why": "Le réflexe habituel suffit : la voiture comprend que la main est reprise.",
+      "why": "Le réflexe habituel suffit : un appui sur la pédale coupe le régulateur.",
       "points": [
         {
           "text": "Appuyer sur la pédale de frein",
@@ -1572,7 +1572,7 @@
       "ask": "Quelle est la conséquence en cas de panne des feux de stop ?",
       "reask": "Coup de frein, mais rien ne s’allume derrière. Quelles conséquences pour celui qui suit, et pour toi ?",
       "answer": "Un manque d’information pour les usagers suiveurs et un risque de collision.",
-      "why": "Il comprend trop tard que la voiture ralentit.",
+      "why": "Celui qui suit comprend trop tard que la voiture ralentit.",
       "points": [
         {
           "text": "Les suiveurs ignorent que la voiture freine",
