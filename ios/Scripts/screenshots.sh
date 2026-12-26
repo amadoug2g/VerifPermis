@@ -62,6 +62,17 @@ shoot 24-sources mid sources 2.5 -still
 shoot 25-answer-high mid scene-voyants-right 2.5 -still
 shoot 26-answer-several mid scene-arriere-right 2.5 -still
 
+# The exam is behind: the question on the home screen, what follows each score, and the mails.
+shoot 27-exam-card past home 2.5 -still
+shoot 28-score-3 past score-3 3 -still
+shoot 29-score-2 past score-2 3 -still
+shoot 30-score-1 past score-1 3 -still
+shoot 31-score-0 past score-0 3 -still
+shoot 32-new-date past postpone 3 -still
+shoot 33-settings-exam past settings 3 -still
+shoot 34-report-no-mail mid exam-report 4 -still
+shoot 35-result-no-mail past score-2-mail 4.5 -still
+
 # A gesture on every drawing, before and after the right touch.
 [ -n "$ZONES" ] || exit 0
 for scene in poste voyants console capot avant arriere cote habitacle; do

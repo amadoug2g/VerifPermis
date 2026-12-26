@@ -157,9 +157,66 @@ final class FlowTests: XCTestCase {
         add(shot)
     }
 
+    func testReportAQuestionWithNoMailAccount() {
+        let app = launch(["-seed", "mid", "-screen", "exam-tap", "-still"])
+        // Not while the question is open.
+        XCTAssertTrue(element(app, "ask").waitForExistence(timeout: 10))
+        XCTAssertFalse(app.buttons["report"].exists)
+        app.terminate()
+
+        for screen in ["exam-tap-right", "exam-choice-right", "exam-verdict", "reader-answer"] {
+            let app = launch(["-seed", "mid", "-screen", screen, "-still"])
+            let report = app.buttons["report"]
+            XCTAssertTrue(report.waitForExistence(timeout: 10), screen)
+            for _ in 0..<6 where !report.isHittable { app.swipeUp() }
+            report.tap()
+            XCTAssertTrue(element(app, "mail-by-hand").waitForExistence(timeout: 5), screen)
+            press(app, "copy-message")
+            XCTAssertTrue(app.buttons["Message copié"].waitForExistence(timeout: 5))
+            press(app, "close-mail")
+            XCTAssertTrue(report.waitForExistence(timeout: 5))
+            app.terminate()
+        }
+    }
+
+    func testResultAfterTheExam() {
+        let app = launch(["-seed", "past", "-still"])
+        XCTAssertTrue(element(app, "result-card").waitForExistence(timeout: 10))
+        // The card blocks nothing.
+        XCTAssertTrue(app.buttons["launch"].exists)
+        press(app, "score-2")
+        XCTAssertTrue(element(app, "result-score").waitForExistence(timeout: 5))
+        press(app, "send-result")
+        XCTAssertTrue(element(app, "mail-by-hand").waitForExistence(timeout: 5))
+        press(app, "close-mail")
+        press(app, "close-result")
+        XCTAssertTrue(element(app, "result-card").waitForNonExistence(timeout: 5))
+        press(app, "settings")
+        press(app, "my-result")
+        press(app, "change-result")
+        press(app, "score-3")
+        XCTAssertTrue(app.staticTexts["3 sur 3"].waitForExistence(timeout: 5))
+    }
+
+    func testExamPostponedOrNeverAsked() {
+        var app = launch(["-seed", "past", "-still"])
+        press(app, "postponed")
+        press(app, "save-date")
+        XCTAssertTrue(element(app, "result-card").waitForNonExistence(timeout: 5))
+        app.terminate()
+
+        app = launch(["-seed", "past", "-still"])
+        press(app, "never-ask")
+        XCTAssertTrue(element(app, "result-card").waitForNonExistence(timeout: 5))
+        app.terminate()
+        app = launch(["-keep", "-still"])
+        XCTAssertTrue(app.buttons["launch"].waitForExistence(timeout: 10))
+        XCTAssertFalse(element(app, "result-card").exists)
+    }
+
     /// Apple's own audit of what is on screen. Findings are written to the log for reading.
     func testAccessibilityAudit() throws {
-        for screen in ["home", "exam-tap", "exam-compare", "settings"] {
+        for screen in ["home", "exam-tap", "exam-compare", "settings", "score-2"] {
             let app = launch(["-seed", "mid", "-screen", screen, "-still"])
             _ = app.buttons.firstMatch.waitForExistence(timeout: 10)
             try app.performAccessibilityAudit { issue in

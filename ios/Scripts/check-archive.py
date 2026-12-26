@@ -23,7 +23,7 @@ def expect(key, value):
 expect("CFBundleIdentifier", "com.playgroundagc.CentVerifs")
 expect("CFBundleDisplayName", "100 Vérifs")
 expect("CFBundleShortVersionString", "1.0")
-expect("CFBundleVersion", "1")
+expect("CFBundleVersion", "2")
 expect("ITSAppUsesNonExemptEncryption", False)
 expect("UIDeviceFamily", [1])
 # A generated Info.plist writes the iPhone orientations under a device-specific key.

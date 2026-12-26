@@ -1,4 +1,5 @@
 import Foundation
+import MessageUI
 import Observation
 import TroisPointsCore
 
@@ -10,12 +11,22 @@ final class AppModel {
     /// Animations off, for screenshots.
     let still: Bool
     @ObservationIgnored private let store: ProgressStore
+    @ObservationIgnored private let notices: any Notices
+    @ObservationIgnored private var planned: DateComponents?
+    /// Counts the returns to the foreground, so that what depends on today's date is drawn again.
+    private var wakes = 0
+    /// Whether the Mail app can compose: asked each time, an account may have been added.
+    @ObservationIgnored var canSendMail: @MainActor () -> Bool = { MFMailComposeViewController.canSendMail() }
 
     private(set) var progress: Logbook {
         didSet {
             guard progress != oldValue else { return }
+            var stamped = progress
+            stamped.stamp(library.scenarios, today: today)
+            if stamped != progress { progress = stamped }
             try? store.save(progress)
             Haptics.on = progress.preferences.haptics
+            plan()
         }
     }
 
@@ -26,14 +37,20 @@ final class AppModel {
     /// Where screenshots and UI tests want to land.
     var debugScreen: String?
 
-    init(library: ContentLibrary, store: ProgressStore, clock: AppClock, still: Bool = false) {
+    init(library: ContentLibrary, store: ProgressStore, clock: AppClock, still: Bool = false, notices: any Notices = SystemNotices()) {
         self.library = library
         self.store = store
         self.clock = clock
         self.still = still
-        var progress = store.load().progress
+        self.notices = notices
+        let saved = store.load().progress
+        var progress = saved
         progress.drop(missingFrom: library)
+        progress.stamp(library.scenarios, today: clock.today)
         self.progress = progress
+        if progress != saved { try? store.save(progress) }
+        planned = progress.resultNotice(now: clock.now(), calendar: clock.calendar)
+        notices.planResult(planned)
         Haptics.on = progress.preferences.haptics
         inSession = progress.session.map { !$0.paused } ?? false
     }
@@ -58,11 +75,56 @@ final class AppModel {
     var session: ExamSession? { progress.session }
     var question: Question? { session?.item.flatMap { library.questions[$0.question] } }
     var daysToExam: Int? {
+        _ = wakes
         guard let exam = progress.preferences.exam, exam >= today else { return nil }
         return exam.number - today.number
     }
     var solidCount: Int { progress.cards.values.filter(\.isSolid).count }
     func share(_ scenario: Scenario) -> Double { Readiness.share(scenario, cards: progress.cards) }
+
+    var examPassed: Bool {
+        _ = wakes
+        return progress.examPassed(today: today)
+    }
+    var asksResult: Bool {
+        _ = wakes
+        return progress.asksResult(today: today)
+    }
+
+    // MARK: the exam and the mails
+
+    func wake() {
+        wakes += 1
+        plan()
+    }
+
+    private func plan() {
+        let when = progress.resultNotice(now: clock.now(), calendar: clock.calendar)
+        guard when != planned else { return }
+        planned = when
+        notices.planResult(when)
+    }
+
+    /// A score from 0 to 3, or nil to stop asking about this exam.
+    func answerExam(_ score: Int?) {
+        edit { $0.answerExam(score) }
+    }
+
+    func moveExam(to day: Day) {
+        edit { $0.preferences.exam = day }
+    }
+
+    func problemMail(_ question: Question, scenario number: String?, system: String) -> Mail {
+        let scenario = number.flatMap { library.scenario($0) } ?? library.scenarios.first { $0.questions.contains(question.id) }
+        let info = Bundle.main.infoDictionary
+        return Mail.problem(question, scenario: scenario,
+                            version: info?["CFBundleShortVersionString"] as? String ?? "",
+                            build: info?["CFBundleVersion"] as? String ?? "", system: system)
+    }
+
+    func resultMail(score: Int) -> Mail {
+        Mail.result(score: score, figures: progress.examDayFigures, scenarios: library.scenarios.count)
+    }
 
     // MARK: actions
 

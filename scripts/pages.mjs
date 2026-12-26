@@ -67,15 +67,24 @@ export function renderPages({ contact = CONTACT, open = OPEN_SCENARIOS } = {}) {
   const formerPages = new URL(OLD_ADDRESSES.pages).host;
   const privacy = `<h1>Confidentialité</h1>
 <p>Mise à jour : ${UPDATED}.</p>
-<p><b>En bref : pas de compte, pas de publicité, pas de mesure d’audience. L’app ne collecte rien. Le site n’enregistre rien dans ton navigateur et n’envoie aucune réponse.</b></p>
+<p><b>En bref : pas de compte, pas de publicité, pas de mesure d’audience. L’app n’envoie rien d’elle-même. Le site n’enregistre rien dans ton navigateur et n’envoie aucune réponse.</b></p>
 
 <h2>L’app iPhone</h2>
-<p>Elle n’envoie rien et fonctionne sans réseau. Elle garde sur ton iPhone :</p>
+<p>Elle n’envoie rien d’elle-même et fonctionne sans réseau. Elle garde sur ton iPhone :</p>
 <ul>
 <li>ta progression : les questions réussies ou ratées, les révisions prévues, les scénarios faits, la séance en cours et la réponse en cours d’écriture ;</li>
-<li>tes réglages : la date de l’examen, le rappel et son heure, les vibrations, la plage de numéros choisie.</li>
+<li>tes réglages : la date de l’examen, le rappel et son heure, les vibrations, la plage de numéros choisie ;</li>
+<li>autour de l’examen : la préparation et le nombre de scénarios faits au jour de la date saisie et, après l’examen, le résultat aux vérifications s’il est noté.</li>
 </ul>
-<p>Le rappel est une notification programmée par l’iPhone lui-même, sans serveur. Si la sauvegarde de l’iPhone est activée, sur iCloud ou sur un ordinateur, elle peut contenir ces données.</p>
+<p>Le rappel, et la question sur le résultat le lendemain de l’examen, sont des notifications programmées par l’iPhone lui-même, sans serveur. Si la sauvegarde de l’iPhone est activée, sur iCloud ou sur un ordinateur, elle peut contenir ces données.</p>
+
+<h2>Les mails envoyés depuis l’app</h2>
+<p>L’app propose deux mails préremplis : « Signaler un problème » sous une réponse, et « Envoyer mon résultat » après l’examen. Rien ne part sans un envoi de ta part, et tout le texte est visible avant.</p>
+<ul>
+<li>Un signalement contient le numéro du scénario et de la question, le texte de la question, son identifiant, la version de l’app et celle d’iOS. Rien sur ta progression ni sur tes réponses.</li>
+<li>Un résultat contient le score sur 3, la préparation et le nombre de scénarios faits au jour de l’examen, et ton commentaire s’il y en a un.</li>
+</ul>
+<p>Avec le mail, nous recevons ton adresse et, le cas échéant, ta signature. Elle sert à traiter le message et à répondre ; un résultat sert à vérifier que l’app prépare vraiment à l’examen. Les mails arrivent dans une boîte Gmail (Google). Ils sont gardés le temps de les traiter, puis supprimés. Suppression plus tôt sur demande, à la même adresse.</p>
 
 <h2>Le site aujourd’hui</h2>
 <p>La page d’accueil permet de jouer des scénarios. Ce qui y est touché ou coché reste dans la page et disparaît à sa fermeture. Le site ne pose pas de cookie et n’écrit rien dans le stockage de ton navigateur.</p>
@@ -114,8 +123,8 @@ export function renderPages({ contact = CONTACT, open = OPEN_SCENARIOS } = {}) {
 <h2>Comment marche le rappel ?</h2>
 <p>Il n’existe que dans l’app. Active « Un rappel chaque jour » dans les Réglages et choisis l’heure. S’il ne sonne pas, vérifie que les notifications sont autorisées dans les Réglages de l’iPhone.</p>
 
-<h2>Une réponse te paraît fausse ?</h2>
-<p>Écris-nous avec le numéro du scénario et la question : ${contactLine(contact)}.</p>
+<h2>Comment signaler un problème ?</h2>
+<p>Dans l’app, touche « Signaler un problème » sous la réponse, pendant une séance ou dans « Les scénarios ». Un mail prérempli s’ouvre : ajoute le message et envoie-le. Sans compte dans l’app Mail, l’adresse et le texte sont à copier. Sans l’app, écris à ${contactLine(contact)} avec le numéro du scénario et la question.</p>
 
 <h2>Une règle a changé ?</h2>
 <p>Les questions viennent de la banque de la Sécurité routière, édition 2018. Quand nous savons qu’une règle a changé, une note le dit dans l’app. Une autre à signaler ? Écris-nous. Pour l’examen, demande à ton moniteur.</p>

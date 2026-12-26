@@ -14,6 +14,7 @@ struct HomeView: View {
     @State private var rolling = false
     @State private var launching = false
     @State private var explaining = false
+    @State private var sheet: ExamSheet?
 
     var body: some View {
         GeometryReader { geo in
@@ -21,6 +22,9 @@ struct HomeView: View {
             ScrollView {
                 VStack(spacing: 0) {
                     header
+                    if model.asksResult {
+                        ResultCard(sheet: $sheet).padding(.top, 12)
+                    }
                     Spacer(minLength: compact ? 4 : 16)
                     cluster(width: geo.size.width, height: geo.size.height)
                     Spacer(minLength: compact ? 12 : 24)
@@ -34,6 +38,7 @@ struct HomeView: View {
         }
         .foregroundStyle(Color.panelText)
         .sheet(isPresented: $explaining) { ReadinessSheet() }
+        .sheet(item: $sheet) { ExamSheetView(sheet: $0) }
         .onAppear(perform: appear)
         .onChange(of: model.readiness) { _, new in move(to: Double(new) / 100) }
     }
@@ -58,7 +63,10 @@ struct HomeView: View {
 
     private func cluster(width: CGFloat, height: CGFloat) -> some View {
         // With very large text the dial gives its room to the words and the button.
-        let side = type.isAccessibilitySize ? min(width - 48, max(140, height * 0.24)) : min(width - 48, 340, max(200, height * 0.42))
+        // The question about the exam takes some of the dial's room too.
+        let side = type.isAccessibilitySize ? min(width - 48, max(140, height * 0.24))
+            : model.asksResult ? min(width - 48, 300, max(150, height * 0.27))
+            : min(width - 48, 340, max(200, height * 0.42))
         let drum = min(72, (width - 48 - 40) / 4.2)
         return VStack(spacing: 14) {
             ReadinessGauge(value: needle)
@@ -139,6 +147,11 @@ struct HomeView: View {
             }
         }
         if model.debugScreen == "home-explain" { explaining = true }
+        if let screen = model.debugScreen, screen.hasPrefix("score-"), let score = Int(screen.split(separator: "-")[1]) {
+            model.answerExam(score)
+            sheet = .result
+        }
+        if model.debugScreen == "postpone" { sheet = .newDate }
     }
 
     private func move(to target: Double) {

@@ -23,3 +23,29 @@ enum Reminder {
         UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [id])
     }
 }
+
+/// The one-off question of the evening after the exam. It never asks for a permission: it is only
+/// planned while the daily reminder, already allowed, is on.
+protocol Notices: Sendable {
+    /// Replaces what was planned. Nil cancels.
+    func planResult(_ when: DateComponents?)
+}
+
+struct SystemNotices: Notices {
+    static let id = "exam-result"
+
+    func planResult(_ when: DateComponents?) {
+        let center = UNUserNotificationCenter.current()
+        center.removePendingNotificationRequests(withIdentifiers: [Self.id])
+        guard let when else { return }
+        let content = UNMutableNotificationContent()
+        content.title = "100 Vérifs"
+        content.body = "Aux vérifications, combien de points sur 3 ?"
+        content.sound = .default
+        center.add(UNNotificationRequest(identifier: Self.id, content: content, trigger: UNCalendarNotificationTrigger(dateMatching: when, repeats: false)))
+    }
+}
+
+struct NoNotices: Notices {
+    func planResult(_ when: DateComponents?) {}
+}

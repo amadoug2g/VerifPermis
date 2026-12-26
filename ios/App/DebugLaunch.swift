@@ -25,7 +25,9 @@ extension AppModel {
             if !arguments.contains("-keep"), let seed = value("-seed") {
                 try? store.save(Seed.progress(seed, library: library, today: clock.today))
             }
-            let model = AppModel(library: library, store: store, clock: clock, still: arguments.contains("-still"))
+            let model = AppModel(library: library, store: store, clock: clock, still: arguments.contains("-still"), notices: NoNotices())
+            // The simulator has no mail account: screens and tests get that case every time.
+            model.canSendMail = { false }
             if let screen = value("-screen") { model.show(screen) }
             return model
         }
@@ -42,8 +44,9 @@ enum Seed {
         p.onboarded = true
         p.lastSweep = today
         p.odometer = 48_501
-        guard name == "mid" else { return p }
-        p.preferences.exam = today + 23
+        guard name == "mid" || name == "past" else { return p }
+        // "past": the same weeks of work, and an exam two days ago.
+        p.preferences.exam = name == "past" ? today - 2 : today + 23
         // A believable few weeks of work, the same every time.
         for (i, scenario) in library.scenarios.enumerated() where (i * 7 + 3) % 10 < 8 {
             for (j, id) in scenario.questions.enumerated() {
@@ -56,6 +59,7 @@ enum Seed {
             }
             p.played[scenario.number] = 1
         }
+        if name == "past", let exam = p.preferences.exam { p.stamp(library.scenarios, today: exam) }
         return p
     }
 }
@@ -124,7 +128,7 @@ extension AppModel {
         switch screen {
         case "exam-tap", "exam-choice": break
         case "exam-tap-wrong": act { s, q in s.tap(wrongPart(q), on: q) }
-        case "exam-tap-right", "exam-choice-right": answerGeste(right: true)
+        case "exam-tap-right", "exam-choice-right", "exam-report": answerGeste(right: true)
         case "exam-tap-shown": answerGeste(right: false)
         case "exam-recall", "exam-write", "exam-compare", "exam-verdict":
             answerGeste(right: true); next()

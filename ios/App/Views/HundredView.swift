@@ -165,6 +165,8 @@ struct ReaderView: View {
                     }
                     .accessibilityElement(children: .combine)
                     .accessibilityIdentifier("answer")
+                    ReportLink(question: question, scenario: scenario?.number)
+                        .id(question.id)
                 }
                 if question.kind == .tap, let scene = question.scene {
                     SceneView(parts: model.library.parts(in: scene), scene: scene,
