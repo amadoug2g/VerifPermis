@@ -9,7 +9,7 @@ xcrun simctl install "$UDID" "$APP"
 xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 >/dev/null 2>&1 || true
 
 floor() { # png: the size under which it is blank, from the width and height of its header
-    od -An -tu1 -j16 -N8 "$1" | awk '{ print int(($1*16777216+$2*65536+$3*256+$4) * ($5*16777216+$6*65536+$7*256+$8) / 25) }'
+    od -An -tu1 -j16 -N8 "$1" | awk 'NF == 8 { print int(($1*16777216+$2*65536+$3*256+$4) * ($5*16777216+$6*65536+$7*256+$8) / 25) }'
 }
 
 shoot() { # name seed screen wait [extra]
