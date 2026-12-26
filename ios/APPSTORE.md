@@ -4,11 +4,11 @@
 
 **Titre** (21 sur 30) : `100 Vérifs : permis B`
 
-**Sous-titre** (29 sur 30) : `Tire un numéro, réponds juste`
+**Sous-titre** (29 sur 30) : `Les questions de vérification`
 
-**Mots-clés** (sans espace après les virgules) :
+**Mots-clés** (83 sur 100, sans espace après les virgules) :
 
-`vérifications,examen,conduite,voiture,moteur,voyant,auto-école,secours,sécurité,question,compteur`
+`examen,conduite,voiture,moteur,voyant,auto-école,secours,sécurité,compteur,révision`
 
 **Description** :
 

@@ -2,16 +2,14 @@
 // car or the danger. Official questions and answers are quoted as published and are not checked.
 import { describe, it, expect } from 'vitest'
 import { readFileSync, readdirSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
+import { TAGLINE } from '../site.config.mjs'
 
 const root = new URL('../', import.meta.url)
 const read = (path) => readFileSync(new URL(path, root), 'utf8')
 
-// The one approved exception.
-const TAGLINE = 'Tire un numéro. Tu sais répondre.'
 // "tu" as a word, inverted ("règles-tu") or clipped ("t’as", "t’es").
 const TU = /(?<!\p{L})(tu|t[’'](as|es))(?!\p{L})/iu
-const offenders = (entries) => entries.filter(([, text]) => TU.test(text.replaceAll(TAGLINE, '')))
+const offenders = (entries) => entries.filter(([, text]) => TU.test(text))
 
 const swiftFiles = (dir) => readdirSync(new URL(dir, root), { recursive: true })
   .filter((f) => f.endsWith('.swift'))
@@ -47,8 +45,12 @@ describe('no "tu" in the copy', () => {
     const files = [...swiftFiles('ios/App'), ...swiftFiles('ios/Core/Sources')]
     expect(files.length).toBeGreaterThan(10)
     const entries = files.flatMap((f) => literals(read(f)).map((text) => [f, text]))
-    expect(entries.map(([, text]) => text)).toContain(`"${TAGLINE}"`)
     expect(offenders(entries)).toEqual([])
+  })
+
+  it('and the app shows the slogan of the site', () => {
+    const app = read('ios/App/Views/OnboardingView.swift').replaceAll('\\u{00A0}', '\u00a0')
+    expect(app).toContain(`Text("${TAGLINE}")`)
   })
 
   it('in the App Store description', () => {
