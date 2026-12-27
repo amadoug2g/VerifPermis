@@ -69,10 +69,10 @@ shoot 26-answer-several mid scene-arriere-right 2.5 -still
 
 # The exam is behind: the question on the home screen, what follows each score, and the mails.
 shoot 27-exam-card past home 2.5 -still
-shoot 28-score-3 past score-3 3 -still
-shoot 29-score-2 past score-2 3 -still
-shoot 30-score-1 past score-1 3 -still
-shoot 31-score-0 past score-0 3 -still
+shoot 28-score-3 past score-3 4.5 -still
+shoot 29-score-2 past score-2 4.5 -still
+shoot 30-score-1 past score-1 4.5 -still
+shoot 31-score-0 past score-0 4.5 -still
 shoot 32-new-date past postpone 3 -still
 shoot 33-settings-exam past settings 3 -still
 shoot 34-report-no-mail mid exam-report 4 -still

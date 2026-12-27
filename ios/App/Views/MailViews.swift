@@ -65,6 +65,8 @@ private struct MailByHand: View {
                 .foregroundStyle(Color.softText)
             Text(Mail.contact)
                 .font(.headline)
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
                 .textSelection(.enabled)
             Button(copied == "address" ? "Adresse copiée" : "Copier l’adresse") { copy(Mail.contact, as: "address") }
                 .buttonStyle(BareButton())
