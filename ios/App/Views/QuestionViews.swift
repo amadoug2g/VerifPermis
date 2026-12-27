@@ -78,16 +78,16 @@ struct TapView: View {
             // On a large screen the drawing does not move once answered: the answer comes in a panel,
             // wherever it leaves the lit parts in view.
             let edge = roomy && revealed ? panelEdge : nil
-            page(roomy: roomy, floating: roomy && revealed && edge != .none)
+            page(roomy: roomy, floating: roomy && revealed && edge != .nowhere)
                 .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { pageHeight = $0 }
                 .overlay(alignment: edge == .top ? .top : .bottom) {
-                    if roomy && revealed && edge != .none { panel }
+                    if roomy && revealed && edge != .nowhere { panel }
                 }
                 .coordinateSpace(.named("tap"))
         }
     }
 
-    private enum PanelEdge { case top, bottom, none }
+    private enum PanelEdge { case top, bottom, nowhere }
 
     private var panelEdge: PanelEdge {
         guard panelHeight > 0, picture.height > 0 else { return .bottom }
@@ -96,7 +96,7 @@ struct TapView: View {
         let lowest = picture.minY + (zones.map { $0.y + $0.height }.max() ?? 1) * picture.height
         if pageHeight - panelHeight >= lowest + 8 { return .bottom }
         if panelHeight <= highest - 8 { return .top }
-        return .none
+        return .nowhere
     }
 
     private func page(roomy: Bool, floating: Bool) -> some View {
@@ -113,7 +113,10 @@ struct TapView: View {
                     hint.hidden()
                 } else {
                     feedback.id("feedback")
-                    if revealed { variation }
+                    if revealed {
+                        variation
+                        report
+                    }
                 }
             }
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { textHeight = $0 }
@@ -133,6 +136,7 @@ struct TapView: View {
         VStack(alignment: .leading, spacing: 12) {
             feedback
             variation
+            report
             NextButton(session: session)
         }
         .padding(16)
@@ -149,6 +153,10 @@ struct TapView: View {
         Text("Dans ta voiture, ça peut être ailleurs.")
             .font(.footnote)
             .foregroundStyle(Color.softText)
+    }
+
+    private var report: some View {
+        ReportLink(question: question, scenario: session.scenarioNumber)
     }
 
     private var hint: some View {
@@ -228,6 +236,7 @@ struct ChoiceView: View {
                 Text(question.answer).font(.headline)
                 if let note = question.note { Text(note).font(.footnote).foregroundStyle(Color.softText) }
                 Text(question.why).foregroundStyle(Color.softText)
+                ReportLink(question: question, scenario: session.scenarioNumber)
             }
         } actions: {
             if outcome != nil { NextButton(session: session) }
@@ -457,6 +466,7 @@ struct RecallView: View {
                 .padding(.top, 8)
             official
             Text(question.why).foregroundStyle(Color.softText)
+            ReportLink(question: question, scenario: session.scenarioNumber)
         }
     }
 }

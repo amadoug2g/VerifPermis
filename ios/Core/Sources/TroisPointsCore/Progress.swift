@@ -23,6 +23,9 @@ public struct Logbook: Codable, Hashable, Sendable {
     /// Times each scenario was run to the end.
     public var played: [String: Int] = [:]
     public var lastScenario: String?
+    // Added by build 2. Optional, so that a file written by build 1 reads as it is.
+    public var atExam: ExamSnapshot?
+    public var result: ExamResult?
     public init() {}
 
     // MARK: rules

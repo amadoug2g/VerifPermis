@@ -13,6 +13,7 @@ struct SettingsView: View {
     @State private var confirming = false
     @State private var refused = false
     @State private var path: [String] = []
+    @State private var sheet: ExamSheet?
 
     private var preferences: Preferences { model.progress.preferences }
     private var french: Locale { Locale(identifier: "fr_FR") }
@@ -24,12 +25,28 @@ struct SettingsView: View {
                     VStack(alignment: .leading, spacing: 0) {
                         section("Examen")
                         Toggle("J’ai une date d’examen", isOn: hasDate).rowStyle()
-                        if preferences.exam != nil {
-                            DatePicker("Date", selection: examDate, in: model.clock.now()..., displayedComponents: .date)
-                                .environment(\.locale, french)
+                        if model.examPassed, let exam = preferences.exam {
+                            // A date gone by is shown, not edited: the picker would move it to today.
+                            row("Date", value: exam.date(calendar: model.clock.calendar).formatted(.dateTime.day().month().year().locale(french)))
                                 .rowStyle()
+                            Button { sheet = .result } label: {
+                                row("Mon résultat", value: model.progress.examAnswer?.score.map { "\($0) sur 3" } ?? "À noter")
+                            }
+                            .buttonStyle(.plain)
+                            .rowStyle()
+                            .accessibilityIdentifier("my-result")
+                            Button { sheet = .newDate } label: { row("Nouvelle date d’examen", value: "") }
+                                .buttonStyle(.plain)
+                                .rowStyle()
+                                .accessibilityIdentifier("new-date")
+                        } else {
+                            if preferences.exam != nil {
+                                DatePicker("Date", selection: examDate, in: model.clock.now()..., displayedComponents: .date)
+                                    .environment(\.locale, french)
+                                    .rowStyle()
+                            }
+                            note("Tes révisions s’arrêtent la veille de l’examen.")
                         }
-                        note("Tes révisions s’arrêtent la veille de l’examen.")
 
                         section("Rappel")
                         Toggle("Un rappel chaque jour", isOn: reminder).rowStyle().accessibilityIdentifier("reminder")
@@ -94,6 +111,7 @@ struct SettingsView: View {
                 }
             }
             .navigationDestination(for: String.self) { _ in SourcesView() }
+            .sheet(item: $sheet) { ExamSheetView(sheet: $0) }
             .confirmationDialog("Tout remettre à zéro ?", isPresented: $confirming, titleVisibility: .visible) {
                 Button("Effacer ma progression", role: .destructive) {
                     model.reset()
@@ -123,6 +141,22 @@ struct SettingsView: View {
         .rowStyle()
         .accessibilityHint("S’ouvre dans le navigateur")
         .accessibilityIdentifier(path)
+    }
+
+    private func row(_ title: String, value: String) -> some View {
+        ViewThatFits(in: .horizontal) {
+            HStack {
+                Text(title).fixedSize()
+                Spacer()
+                Text(value).foregroundStyle(Color.softText).fixedSize()
+            }
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                Text(value).foregroundStyle(Color.softText)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .contentShape(.rect)
     }
 
     private func section(_ title: String) -> some View {
@@ -186,7 +220,7 @@ struct SourcesView: View {
                 Text("Les explications, les questions posées autrement, les points à cocher et les dessins sont faits pour cette application.")
                 Text("100\u{00A0}Vérifs n’est pas un service de l’État. Une règle a pu changer depuis cette édition. Un doute ? Demande à ton moniteur.")
                 Hairline()
-                Text("Tout reste sur ton iPhone. Pas de pub, pas de pistage. Ça marche sans réseau.")
+                Text("Tout reste sur ton iPhone. Rien ne part sans un mail envoyé par toi. Pas de pub, pas de pistage. Ça marche sans réseau.")
                     .foregroundStyle(Color.softText)
             }
             .padding(20)

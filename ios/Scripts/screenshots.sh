@@ -8,6 +8,10 @@ mkdir -p "$OUT"
 xcrun simctl install "$UDID" "$APP"
 xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 >/dev/null 2>&1 || true
 
+floor() { # png: the size under which it is blank, from the width and height of its header
+    od -An -tu1 -j16 -N8 "$1" | awk 'NF == 8 { print int(($1*16777216+$2*65536+$3*256+$4) * ($5*16777216+$6*65536+$7*256+$8) / 25) }'
+}
+
 shoot() { # name seed screen wait [extra]
     name="$1"; seed="$2"; screen="$3"; wait="$4"; shift 4
     xcrun simctl terminate "$UDID" $ID >/dev/null 2>&1 || true
@@ -15,11 +19,12 @@ shoot() { # name seed screen wait [extra]
         -AppleLanguages "(fr)" -AppleLocale fr_FR "$@" >/dev/null
     sleep "$wait"
     # On a loaded machine the app may not have drawn yet, and the picture is black with a
-    # status bar. Such a PNG weighs far less than any real screen: wait and take it again.
+    # status bar. Such a PNG weighs about 0.02 byte a pixel, a sparse sheet five times that:
+    # under one byte for 25 pixels, wait and take it again.
     tries=0
     while :; do
         xcrun simctl io "$UDID" screenshot --type=png "$OUT/$name.png" >/dev/null 2>&1
-        [ "$(wc -c < "$OUT/$name.png")" -ge 200000 ] && return 0
+        [ "$(wc -c < "$OUT/$name.png")" -ge "$(floor "$OUT/$name.png")" ] && return 0
         tries=$((tries + 1))
         if [ "$tries" -ge 15 ]; then
             echo "$name stayed blank" >&2
@@ -61,6 +66,17 @@ shoot 24-sources mid sources 2.5 -still
 # A lit part high on the drawing and several parts at once, to see where the answer panel goes.
 shoot 25-answer-high mid scene-voyants-right 2.5 -still
 shoot 26-answer-several mid scene-arriere-right 2.5 -still
+
+# The exam is behind: the question on the home screen, what follows each score, and the mails.
+shoot 27-exam-card past home 2.5 -still
+shoot 28-score-3 past score-3 4.5 -still
+shoot 29-score-2 past score-2 4.5 -still
+shoot 30-score-1 past score-1 4.5 -still
+shoot 31-score-0 past score-0 4.5 -still
+shoot 32-new-date past postpone 3 -still
+shoot 33-settings-exam past settings 3 -still
+shoot 34-report-no-mail mid exam-report 4 -still
+shoot 35-result-no-mail past score-2-mail 4.5 -still
 
 # A gesture on every drawing, before and after the right touch.
 [ -n "$ZONES" ] || exit 0
